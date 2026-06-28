@@ -599,6 +599,14 @@
 }
 
 @media (max-width: 768px) {
+  /* Global word wrapping for long compound words (especially Sanskrit) */
+  * {
+    overflow-wrap: anywhere;
+  }
+  .lang-sa {
+    word-break: break-word;
+    white-space: normal;
+  }
   code {
     word-break: break-word;
     white-space: pre-wrap;
@@ -608,7 +616,7 @@
     overflow-x: auto !important;
     overflow-y: hidden !important;
   }
-  .paper-content p, .paper-content h1, .paper-content h2, .paper-content h3 {
+  p, h1, h2, h3, h4, h5, h6, span, a, div {
     word-break: break-word;
     overflow-wrap: anywhere;
   }
