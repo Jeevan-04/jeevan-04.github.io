@@ -595,15 +595,3 @@
     border: 0;
   }
 }
-
-
-@media (max-width: 768px) {
-  .layout-split {
-    flex-direction: column;
-  }
-  .toc-sidebar {
-    width: 100%;
-    position: static;
-    margin-bottom: var(--spacing-lg);
-  }
-}

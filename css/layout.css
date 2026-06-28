@@ -74,8 +74,30 @@
 }
 
 @media (max-width: 768px) {
+  .layout-split {
+    display: flex;
+    flex-direction: column;
+  }
   .toc-sidebar {
-    display: none; /* Hide floating sidebar on mobile, or keep it smaller */
+    display: block;
+    position: static;
+    width: 100%;
+    max-height: none;
+    border-left: 1px solid var(--color-sandstone-light);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-lg);
+  }
+  .toc-sidebar:hover {
+    width: 100%;
+  }
+  .toc-sidebar-inner {
+    opacity: 1;
+    pointer-events: auto;
+    white-space: normal;
+    min-width: auto;
+  }
+  .toc-sidebar::before {
+    display: none;
   }
 }
 
