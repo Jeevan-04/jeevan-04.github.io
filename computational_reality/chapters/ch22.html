@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 22: The Oracle (Prediction) — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 22</span>
+            <h1>The Oracle (Branch Prediction)</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We established that the CPU executes the future.
+            </p>
+            <p>
+                But code has forks. Loops finish. If-statements choose paths.
+            </p>
+            <p>
+                When the pipeline reaches a branch, it faces an existential crisis. It doesn't know the answer yet.
+            </p>
+            <p>
+                If it waits, the factory creates a bubble (Idle Silicon).
+            </p>
+            <p>
+                So it doesn't wait. It guesses.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Surprise</h2>
+            <p>
+                Modern CPUs are statistically obsessed. They remember the last time you ran this code.
+            </p>
+            <p>
+                "This loop ran 100 times before? I bet it runs a 101st time."
+            </p>
+            <p>
+                On predictable code, accuracy reaches 95–99%. On chaotic branches, it collapses.
+            </p>
+            <p>
+                When it is wrong, the cost is brutal. A misprediction doesn't just waste execution — it starves the
+                <strong>Frontend</strong>. Fetch and Decode stall while the machine finds the correct path.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Two Questions, Not One</h2>
+            <p>
+                Every branch forces the CPU to answer two separate questions:
+            </p>
+            <ol>
+                <li><strong>Direction:</strong> Will this branch be taken?</li>
+                <li><strong>Target:</strong> If taken, where does it go?</li>
+            </ol>
+            <p>
+                The first is guessed by history. The second is guessed by memory. Both must be correct to avoid a flush.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Correct Guess &rarr; 0 Cost | Wrong Guess &rarr; Pipeline Flush (20+ Cycles)
+            </div>
+            <div id="sim-ch22" class="sim-embed" data-scenario="branch-oracle" data-title="Lab 22: The 2-Bit Counter">
+                <!-- Injected by PredictionRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> A Loop runs 4 times (Taken) then exits (Not Taken).
+                <br>
+                The predictor learns "TAKEN" quickly.
+                <br>
+                But on the 5th step, it confidently predicts "TAKEN" again. It is wrong.
+                <br>
+                <strong>The Pipeline Flushes.</strong> All the speculative work is deleted.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Trees Revisited</h2>
+            <p>
+                Remember Chapter 19? We said Trees were slow because of pointer chasing.
+            </p>
+            <p>
+                There is a second reason they are slow: <strong>They are unpredictable.</strong>
+            </p>
+            <p>
+                In a Binary Search Tree (or a Binary Search on an array), you go Left or Right at every node based on
+                data. This is a nightmare for the Oracle. It is <strong>data-dependent and history-resistant</strong>.
+            </p>
+            <p>
+                A linear scan (for loop) is predictable. The CPU loves it. This is why <code>O(N)</code> sometimes beats
+                <code>O(log N)</code>.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why not just execute BOTH paths?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Some architectures (like Itanium) tried this (Predication). But if you have nested branches (If
+                        inside an If), the number of paths explodes exponentially ($2^N$). You run out of silicon very
+                        fast.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can we remove branches entirely?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Yes. This is called <strong>Branchless Programming</strong>. Instead of saying
+                        <code>if (x > 0) y = 1 else y = 0</code>, you use bitwise math: <code>y = (x > 0)</code>. It
+                        guarantees constant speed but is harder to write.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>Prediction works when the past resembles the future.</strong></p>
+            <p>
+                But some algorithms are designed to destroy history.
+            </p>
+            <p>
+                When input becomes adversarial, the Oracle doesn’t just fail — it turns against you. And suddenly, Big-O
+                lies.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch21.html" class="footer-link">&laquo; Ch21: Illusion of Order</a>
+            <span class="nav-separator">|</span>
+            <a href="ch23.html" class="footer-link disabled">Ch23: When Oracle Fails &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

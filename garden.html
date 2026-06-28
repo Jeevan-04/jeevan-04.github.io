@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Epistemic Garden — Jeevan Naidu</title>
+  <meta name="description" content="A digital garden recording essays, reading logs, and research updates on knowledge representation.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="garden.html" class="nav-link active">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="episteme-lab.html" class="nav-link">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+                <a href="contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+        <a href="https://nirukti.org" target="_blank" class="nav-link">
+          <span class="lang-en">Nirukti</span>
+          <span class="lang-sa">निरुक्ति</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+    <main>
+      <section class="mb-lg">
+        <h1>
+          <span class="lang-en">The Epistemic Garden</span>
+          <span class="lang-sa">विचारोद्यानम्</span>
+        </h1>
+        <p class="marginal-note">
+          <span class="lang-en">A space for conceptual logs, essays, and thoughts. Currently undergoing restructuring.</span>
+          <span class="lang-sa">विचाराणां, लेखानां, संवादानां च क्षेत्रम्। सम्प्रति अत्र परिष्करणकार्यं प्रचलति।</span>
+        </p>
+      </section>
+
+      <div style="margin-block-start: var(--spacing-xl);">
+        <a href="every-abstraction-has-a-cost.html" style="text-decoration: none; display: block; border: 1px solid var(--color-sandstone-light); background: #ffffff; padding: var(--spacing-md); margin-block-end: var(--spacing-md); transition: transform 0.2s ease, box-shadow 0.2s ease;" class="essay-card">
+          <style>
+            .essay-card:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba(142, 130, 120, 0.15);
+            }
+          </style>
+          <h3 style="font-size: 1.3rem; margin: 0; color: var(--color-ink);">
+            <span class="lang-en">Every Abstraction Has a Cost</span>
+            <span class="lang-sa">प्रत्येकममूर्तीकरणस्य मूल्यमस्ति</span>
+          </h3>
+          <div style="font-family: var(--font-code); font-size: 0.85rem; color: var(--color-copper); margin-block-start: var(--spacing-xs);">
+            <span class="lang-en">June 28, 2026 &mdash; Essay</span>
+            <span class="lang-sa">२८ जून २०२६ &mdash; लेखः</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Scroll triggered self-drawing Pushpika signature divider -->
+      <div class="signature-divider">
+        <canvas data-motif="kolam-sig" width="320" height="120" style="display: block; margin: 2.5rem auto 1.5rem; max-width: 100%; height: auto;" aria-label="Procedural Pushpika Signature Divider"></canvas>
+      </div>
+
+    </main>
+
+        <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/archive.js"></script>
+  
+</body>
+</html>

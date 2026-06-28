@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 19: Hierarchy (Trees) — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 19</span>
+            <h1>Hierarchy (Trees)</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We have traded order for speed (Hashes). But probability cannot reason. It cannot say "Give me all users
+                older than 18."
+            </p>
+            <p>
+                To regain meaning, we must organize data again. We build a Tree.
+            </p>
+            <p>
+                But for the machine, a tree is just a beautiful nightmare.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Price of Meaning</h2>
+            <p>
+                A Binary Tree is a structure where every decision cuts the world in half. It is theoretically perfect:
+                <code>log(N)</code> steps.
+            </p>
+            <p>
+                But physically, every step is a <strong>Dependent Load</strong>. You cannot find the child until you
+                have loaded the parent.
+            </p>
+            <p>
+                The CPU cannot prefetch. It cannot guess. It must wait.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Branch Penalty</h2>
+            <p>
+                Trees do not just cause cache misses. They cause <strong>branch mispredictions</strong>.
+            </p>
+            <p>
+                Every comparison is a fork: Left or Right? The CPU guesses. If it guesses wrong, it throws away its work
+                and restarts the pipeline.
+            </p>
+            <p>
+                This is why a tree search can be slower than a linear scan even when <code>log(N)</code> is smaller than
+                <code>N</code>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Maintenance</h2>
+            <p>
+                Trees are expensive to keep balanced. Every insertion may trigger node splits, pointer rewrites, cache
+                invalidations, and coherence storms.
+            </p>
+            <p>
+                Trees give you meaning, but they demand constant repair.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency &uarr;&uarr;&uarr; (Chains) | Bandwidth &darr; (Wasted) | Coherence &darr; (Pointer Chasing)
+            </div>
+            <div id="sim-ch19" class="sim-embed" data-scenario="tree-hierarchy" data-title="Lab 19: Depth vs Width">
+                <!-- Injected by TreeRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> Compare <strong>Binary Tree</strong> vs <strong>B-Tree</strong>.
+                <br>
+                The Binary Tree forces many small jumps (Pointer Hell). The B-Tree loads a wide block of keys at once
+                (Cache Heaven).
+                <br>
+                <strong>Fan-out beats Depth.</strong>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Four Lenses</h2>
+            <p>
+                Let's audit the Tree.
+            </p>
+            <ul>
+                <li><strong>Cache Locality (The Solution):</strong> Naive Binary Trees are bad. <strong>B-Trees</strong>
+                    are the answer. By stuffing 4 (or 100) keys into a single node, we fit exactly one Cache Line (or
+                    Page). A fat B-Tree node turns branching into scanning, which the CPU can vector (SIMD).</li>
+                <li><strong>TLB Pressure (Medium):</strong> Deep trees touch many pages. Shallow B-Trees touch few.</li>
+                <li><strong>Prefetching (Dependent):</strong> This is the definition of a "Pointer Chase." The
+                    prefetcher is helpless because the next address <em>is data inside the current node</em>.</li>
+                <li><strong>Coherence (Locking):</strong> Modifying the root locks the entire tree. Hot paths near the
+                    root become contention points. This is why we have specific "Concurrent Trees" that do not rebalance
+                    strictly.</li>
+            </ul>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why do databases use B-Trees?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because accessing the Disk is slow (milliseconds). We want to load as much info as possible in
+                        one go. A B-Tree node can be 4KB (one page), holding hundreds of keys. A Binary Tree node holds
+                        1.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is log(N) always fast?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. <code>log2(N)</code> involves many physical steps. <code>log100(N)</code> (B-Tree) involves
+                        very few updates. CPU cycles are cheap; Memory Latency is expensive. We spend cycles scanning a
+                        fat node to save on fetching a cold pointer.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why do textbooks still teach Binary Search Trees?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because they are mathematically clean and easy to draw on a whiteboard. Real machines do not
+                        operate on whiteboards. They operate on cache lines, pipelines, and pages. Binary Trees are a
+                        teaching tool, not a performance tool.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>We have rebuilt the world.</strong> Structure exists. But structure does nothing by itself. To
+                make it move, we need time, prediction, and illusion.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch18.html" class="footer-link">&laquo; Ch18: Probability</a>
+            <span class="nav-separator">|</span>
+            <a href="ch20.html" class="footer-link">Ch20: The Factory &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

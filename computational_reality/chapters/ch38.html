@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 38: Using Memory to Cheat — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 38</span>
+            <h1>Using Memory to Cheat</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We tend to think of memory as a passive bucket. You put data in, you take data out.
+            </p>
+            <p>
+                But memory is <strong>State</strong>. And state leaves footprints.
+            </p>
+            <p>
+                The most dangerous footprint is <strong>Time</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Time Is Information</h2>
+            <p>
+                As we saw in Chapter 10, a Cache Hit takes 1-4 cycles. A Cache Miss takes 100+ cycles.
+            </p>
+            <p>
+                If I can measure how long it takes you to access a piece of data, I can tell if you have accessed it
+                recently.
+            </p>
+            <p>
+                I don't need to read your memory. I just need to hold a stopwatch.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Cache state persists even after execution. Latency reveals history.
+            </div>
+            <div id="sim-ch38" class="sim-embed" data-scenario="side-channel-sim" data-title="Lab 38: The Side Channel">
+                <!-- Injected by SideChannelRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>The Victim:</strong> Click "Run Speculative Code". The CPU secretly accesses an index (based
+                on a value you can't see).
+                <br>
+                2. <strong>The Attack:</strong> Determining the secret. Click "0", then "1", then "2"...
+                <br>
+                3. <strong>The Leak:</strong> Most will be SLOW (Miss). One will be FAST (Hit). The fast one is the
+                secret. You stole it.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Speculation Leaves Footprints</h2>
+            <p>
+                This is the mechanism behind vulnerabilities like Spectre.
+            </p>
+            <p>
+                Even when the CPU "undoes" a speculative branch (because the guess was wrong), it does
+                <strong>not</strong> undo the changes to the Cache.
+            </p>
+            <p>
+                The data brought into the cache remains there. It is a ghost of a future that never happened. But the
+                ghost is real, and we can measure it.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Is this a bug in Intel/AMD chips?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. It is a fundamental consequence of <strong>Optimization</strong>. If you want a fast CPU,
+                        you want caches. If you want caches, you want things accessed recently to be faster. That speed
+                        difference is Information. You cannot have one without the other.
+                    </p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>Can we just "Clear the Cache" on every context switch?</summary>
+                <div class="faq-answer">
+                    <p>
+                        We could, and some security patches do exactly that (flushing buffers). But the performance cost
+                        is catastrophic (sometimes 30% slower). We are trading Speed for Security.
+                    </p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>How does the Browser stop this?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Browsers like Chrome intentionally reduced the precision of <code>performance.now()</code>. If
+                        your stopwatch is too blurry, you cannot distinguish between a Cache Hit (3 cycles) and a Cache
+                        Miss (100 cycles). They blinded the attacker.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>Security is not broken. Abstractions are.</strong></p>
+            <p>
+                This is not a bug in the chip. It is the cost of performance.
+            </p>
+            <p>
+                If we want shared caches, speculative execution, and high speed, we must accept that state leaks.
+            </p>
+            <p>
+                But if memory can be used to cheat correctness, it can also be used to cheat speed.
+            </p>
+            <p>
+                It is time to talk about Arithmetic Intensity.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch37.html" class="footer-link">&laquo; Ch37: When Learning Breaks</a>
+            <span class="nav-separator">|</span>
+            <a href="ch39.html" class="footer-link disabled">Ch39: Arithmetic Intensity &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

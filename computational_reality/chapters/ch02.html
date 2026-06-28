@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 02: Frozen Logic — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 02</span>
+            <h1>Frozen Logic</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In the previously chapter, we built a switch. A single switch is useful for controlling flow, but it
+                cannot <em>think</em>. To think, we need to make decisions based on multiple inputs. We need <span
+                    class="term"
+                    data-tooltip="A formalized system of reasoning/decision making. In computers, implemented via boolean operations.">Logic</span>.
+            </p>
+            <p>
+                We could wire transistors together manually every time we want to make a decision, but that is akin to
+                rebuilding a car engine every time you want to drive to the store. Instead, we "freeze" useful patterns
+                of transistors into blocks we call <span class="term"
+                    data-tooltip="A device that performs a basic logical operation (AND, OR, NOT) on one or more binary inputs.">Gates</span>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Universal Joint: NAND</h2>
+            <p>
+                It turns out that you can build <em>any</em> digital logic circuit using only one type of gate: the
+                <strong>NAND</strong> (Not-AND) gate. It is the universal atomic unit of our digital reality.
+            </p>
+            <p>
+                A NAND gate outputs <strong>0</strong> only if both inputs are <strong>1</strong>. Otherwise, it outputs
+                <strong>1</strong>.
+            </p>
+            <p>
+                Physically, a <span class="term"
+                    data-tooltip="Complementary Metal-Oxide-Semiconductor. Uses both PMOS and NMOS transistors to minimize power.">CMOS</span>
+                NAND gate requires <strong>4 transistors</strong> (2 <span class="term"
+                    data-tooltip="Positive-Channel MOS. Conducts when Gate is LOW (0). used to pull voltage UP.">PMOS</span>,
+                2 <span class="term"
+                    data-tooltip="Negative-Channel MOS. Conducts when Gate is HIGH (1). Used to pull voltage DOWN.">NMOS</span>).
+            </p>
+            <p>
+                This is our unit of cost. Every abstraction you build on top of this costs you transistors, which means
+                it costs you capacitance, which means it costs you <strong>time</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Complexity: The Half Adder</h2>
+            <p>
+                Let's try to do math. The simplest possible addition is adding two single-bit numbers, \(A\) and \(B\).
+            </p>
+            <ul>
+                <li>\(0 + 0 = 00\)</li>
+                <li>\(0 + 1 = 01\)</li>
+                <li>\(1 + 0 = 01\)</li>
+                <li>\(1 + 1 = 10\) (This is 2 in binary)</li>
+            </ul>
+            <p>
+                To implement this, we need two outputs:
+                <br>
+                1. The <strong>Sum</strong> (the 1s place). This requires an <strong>XOR</strong> (Exclusive OR)
+                operation.
+                <br>
+                2. The <strong>Carry</strong> (the 2s place). This requires an <strong>AND</strong> operation.
+            </p>
+            <p>
+                This circuit is called a <strong>Half Adder</strong>. And it reveals a painful truth: <strong>XOR is
+                    hard.</strong>
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div id="sim-ch02" class="sim-embed" data-scenario="logic-gates">
+                <!-- Injected by LogicRenderer -->
+            </div>
+            <div class="sim-caption">
+                Observe the structure of the XOR gate compared to the AND gate. Each extra gate increases depth. Depth
+                increases delay. Delay limits clock speed.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Analysis</h2>
+            <p>
+                Look at the simulator. The <strong>AND</strong> gate (Carry) is relatively simple (NAND + NOT = 6
+                transistors).
+            </p>
+            <p>
+                The <strong>XOR</strong> gate (Sum) is a monster. To build it from our universal NAND blocks, we need
+                <strong>4 NAND gates</strong> arranged effectively. That's 16 transistors.
+            </p>
+            <p>
+                When you write <code>a ^ b</code> in code, it feels the same as <code>a & b</code>. But physically, the
+                XOR takes longer to settle and burns more energy. The abstraction of code hides the weight of the logic.
+            </p>
+            <p>
+                The slowest chain of transistors that must settle before the output is valid is called the
+                <strong>Critical Path</strong>.
+                The clock must wait for this path. If the XOR has not settled when the clock ticks, the machine will
+                sample the wrong value.
+                This is why complex logic forces slower clocks or deeper pipelines.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <h3>Hypotheses</h3>
+
+            <details class="faq-item">
+                <summary>Why not just build a dedicated XOR transistor?</summary>
+                <div class="faq-answer">
+                    <p>
+                        We try! There are "pass-transistor" logic styles that can implement XOR more efficiently than
+                        strictly CMOS NAND-based logic. But often, standardizing the manufacturing process to print
+                        billions of identical, simple transistors is cheaper than designing specialized physical
+                        structures for every possible logic gate. Regularity beats nuance at scale.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>If NAND is universal, why do CPUs use AND, OR, XOR at all?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Universality means possible, not optimal. Building everything out of NAND minimizes design
+                        complexity, not execution speed. Real CPUs use richer gate libraries because fewer transistors
+                        on the critical path means higher clock speeds. Universality is for theory; performance is for
+                        engineering.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why does XOR appear everywhere if it’s so expensive?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because XOR has a unique property: it detects difference. Addition, subtraction, parity checks,
+                        checksums, cryptography, and hash functions all rely on XOR. We use it because it solves
+                        problems no simpler gate can, and we accept the physical cost.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is multiplication just a lot of adders?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Yes. A binary multiplier is essentially a grid of adders and shifters. This is why
+                        multiplication has historically been slower than addition and why modern CPUs dedicate enormous
+                        silicon area to optimized multiply units.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why not make everything combinational and remove clocks?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Fully combinational machines exist in theory, but they are unusable in practice. Without clocks,
+                        you cannot define when a value is ‘done’. The result would oscillate, glitch, and race
+                        unpredictably. The clock is not for speed—it is for agreement.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is the relationship between logic and heat?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Every time a transistor switches, it charges or discharges capacitance. That energy is lost as
+                        heat. More gates and deeper logic mean more switching, more energy, and more heat. This is why
+                        modern CPUs are power-limited before they are transistor-limited.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Does reversible logic solve this?</summary>
+                <div class="faq-answer">
+                    <p>
+                        In theory, reversible logic can avoid information loss and reduce heat. In practice, it requires
+                        vastly more hardware, precise timing, and error correction. Today’s computers trade
+                        thermodynamic efficiency for reliability and simplicity.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can we run it backwards?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. Looking at the AND gate, if the output is 0, the inputs could be (0,0), (0,1), or (1,0). You
+                        cannot recover the input state from the output state. This loss of information is physically
+                        linked to the generation of heat (Landauer's Principle). Logic that forgets must pay a
+                        thermodynamic tax.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch01.html" class="footer-link">&laquo; Ch01: The Switch</a>
+            <span class="nav-separator">|</span>
+            <a href="ch03.html" class="footer-link disabled">Ch03: Numbers That Betray &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 25: Why Looking Hurts — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 25</span>
+            <h1>Why Looking Hurts</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We enter the final phase: <strong>Algorithms</strong>.
+            </p>
+            <p>
+                The simplest algorithm is <strong>Search</strong>. Find <code>X</code> in a pile of <code>N</code>
+                things.
+            </p>
+            <p>
+                Complexity Theory says this is <code>O(N)</code>. You look at N things.
+            </p>
+            <p>
+                Physics says: it depends on <strong>where</strong> those things are.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Walking</h2>
+            <p>
+                If your data is in an Array (Contiguous), the CPU can see the pattern. It engages the Prefetcher
+                (Chapter 12).
+            </p>
+            <p>
+                It pulls data <em>before</em> you ask for it. The cost of "looking" drops to <strong>nearly
+                    zero</strong> (a few cycles, hidden by overlap).
+            </p>
+            <p>
+                If your data is in a Linked List (Scattered), the CPU is blind. It cannot predict the next address. It
+                must wait for memory (Latency). The cost explodes (20-100 cycles).
+            </p>
+            <p>
+                <code>O(N)</code> Array is fast. <code>O(N)</code> List is slow. They are the same Big-O. They are
+                different Physics.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Contiguous = Prefetcher Win. Scattered = Latency Loss.
+            </div>
+            <div id="sim-ch25" class="sim-embed" data-scenario="linear-search" data-title="Lab 25: The Cost of Looking">
+                <!-- Injected by SearchRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                Compare scanning 20 items.
+                <br>
+                <strong>Array:</strong> Total Cycles ~20.
+                <br>
+                <strong>List:</strong> Total Cycles ~400.
+                <br>
+                Looking hurts when you have to walk far to see the next item.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Bandwidth is Finite</h2>
+            <p>
+                Even if it's fast, looking at <em>everything</em> consumes <strong>Memory Bandwidth</strong>.
+            </p>
+            <p>
+                Every byte you read clogs the bus. If you have 10GB of data, a Linear Scan saturates the link between
+                CPU and RAM.
+            </p>
+            <p>
+                While you scan, nothing else runs fast — not networking, not rendering, not the OS itself.
+            </p>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>Brute force is expensive.</strong></p>
+            <p>
+                We cannot afford to scan memory forever. We are bound by the speed of light and the width of the bus.
+            </p>
+            <p>
+                To go faster, we must stop Looking. We must start Ignoring.
+            </p>
+            <p>
+                But Ignoring is not free. To ignore safely, we must make decisions. Decisions introduce branches. And
+                branches bring the Oracle back into the game.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Why not just use a Hash Map (O(1))?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Hash Maps are <code>O(1)</code> on average, but that "1" is expensive. It involves hashing the
+                        key (math) and jumping to a random bucket (Latency/Cache Miss). For small N (e.g., < 100), a
+                            linear scan of an Array (1 cycle per item) is often faster than a single Hash Map lookup
+                            (100+ cycles). </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch24.html" class="footer-link">&laquo; Ch24: The CPU Learns You</a>
+            <span class="nav-separator">|</span>
+            <a href="ch26.html" class="footer-link disabled">Ch26: Why Halving Works &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

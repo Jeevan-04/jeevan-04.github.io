@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computational Reality - The Book — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <h1>Computational Reality</h1>
+        <span class="chapter-subtitle">A Bottom Up View of the Machine</span>
+
+        <p>
+            Welcome to the machine.
+        </p>
+        <p>
+            This is not a book about code. This is a book about the physics of information.
+            We will trace the journey of a single bit from a miserable existence as a trapped electron in a
+            capacitor, through the violence of the Arithmetic Logic Unit, across the frozen wastelands of
+            Main Memory, and finally to the glowing output of your screen.
+        </p>
+
+        <div class="box box-measure">
+            <span class="box-label">The Pedagogy of Pain</span>
+            <p>
+                We do not learn by reading definitions. We learn by seeing things break.
+                Every chapter in this book includes a <strong>Live Simulator</strong> that proves
+                the physics. You will not just read about a Cache Miss; you will watch the CPU stall
+                and feel the cost of distance.
+            </p>
+        </div>
+
+        <h2>Table of Contents</h2>
+
+        <div class="syllabus-map">
+            <h3>Part 0: The Preamble</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch00.html">00. The Lie</a>
+                    <span class="desc">Why code is a high-level abstraction that betrays you.</span>
+                </li>
+            </ul>
+
+            <h3>Part I: The Switch</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch01.html">01. The Switch</a>
+                    <span class="desc">Managing electricity with the MOSFET.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch02.html">02. The Logic Gate</a>
+                    <span class="desc">Freezing time to create certainty.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch03.html">03. The Clock</a>
+                    <span class="desc">The heartbeat that synchronizes chaos.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch04.html">04. Memory (State)</a>
+                    <span class="desc">Trapping electrons to store the past.</span>
+                </li>
+            </ul>
+
+            <h3>Part II: The Wiring</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch05.html">05. The Bus</a>
+                    <span class="desc">The cost of moving information.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch06.html">06. The Adder</a>
+                    <span class="desc">Making rock think.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch07.html">07. The Program Counter</a>
+                    <span class="desc">The illusion of sequence.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch08.html">08. The Instruction</a>
+                    <span class="desc">Decoding the machine's language.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch09.html">09. The CPU</a>
+                    <span class="desc">Putting it all together.</span>
+                </li>
+            </ul>
+
+            <h3>Part III: The Operating System</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch10.html">10. The Hierarchy</a>
+                    <span class="desc">Why distance is time. L1, L2, L3, RAM.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch11.html">11. The Cache Line</a>
+                    <span class="desc">The atomic unit of data movement.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch12.html">12. The Watcher (Prefetch)</a>
+                    <span class="desc">Predicting future memory access.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch13.html">13. Translation (Virtual Memory)</a>
+                    <span class="desc">The lie of virtual address space.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch14.html">14. Coherence (MESI)</a>
+                    <span class="desc">The cost of sharing truth between cores.</span>
+                </li>
+            </ul>
+
+            <h3>Part IV: Negotiation</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch15.html">15. Gravity (Stacks)</a>
+                    <span class="desc">The path of least resistance (Hot Cache).</span>
+                </li>
+                <li>
+                    <a href="chapters/ch16.html">16. Waiting Lines (Queues)</a>
+                    <span class="desc">Buffering against bursty reality.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch17.html">17. Fragmentation (Lists)</a>
+                    <span class="desc">The cost of scattering data.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch18.html">18. Probability (Hashes)</a>
+                    <span class="desc">Trading space for constant time.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch19.html">19. Hierarchy (Trees)</a>
+                    <span class="desc">Organizing chaos for search.</span>
+                </li>
+            </ul>
+
+            <h3>Part V: The CPU</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch20.html">20. The Factory</a>
+                    <span class="desc">Throughput vs Latency.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch20-5.html">20.5. I-Cache</a>
+                    <span class="desc">Feeding the beast with instructions.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch21.html">21. Illusion of Order</a>
+                    <span class="desc">Out-of-Order execution and hazards.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch22.html">22. The Oracle</a>
+                    <span class="desc">Branch Prediction mechanics.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch23.html">23. When Oracle Fails</a>
+                    <span class="desc">The cost of misprediction flushes.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch24.html">24. The CPU Learns You</a>
+                    <span class="desc">Dynamic branch history.</span>
+                </li>
+            </ul>
+
+            <h3>Part VI: Algorithms</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch25.html">25. Why Looking Hurts</a>
+                    <span class="desc">Linear search and cache misses.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch26.html">26. Why Halving Works</a>
+                    <span class="desc">Logarithmic physical reach.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch27.html">27. Why Order Fails</a>
+                    <span class="desc">Sorting, swapping, and entropy.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch28.html">28. Why Distance Lies</a>
+                    <span class="desc">Pointer chasing vs Arrays.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch29.html">29. When Structure Collapses</a>
+                    <span class="desc">Graph traversal costs.</span>
+                </li>
+            </ul>
+
+            <h3>Part VII: Entropy</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch30.html">30. Entropy Always Wins</a>
+                    <span class="desc">Memory fragmentation mechanics.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch31.html">31. Divide and Suffer</a>
+                    <span class="desc">Allocators and free lists.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch32.html">32. The Page Is the Atom</a>
+                    <span class="desc">OS-level memory management.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch33.html">33. Thrashing</a>
+                    <span class="desc">When disk becomes RAM.</span>
+                </li>
+            </ul>
+
+            <h3>Part VIII: The Front-End Lie</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch34.html">34. The Other Cache</a>
+                    <span class="desc">Instruction locality matters.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch35.html">35. Decode Is Not Free</a>
+                    <span class="desc">The CISC tax and Micro-ops.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch36.html">36. The History Tables</a>
+                    <span class="desc">Prediction is just memory.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch37.html">37. When Learning Breaks</a>
+                    <span class="desc">Adversarial patterns and randomness.</span>
+                </li>
+            </ul>
+
+            <h3>Part IX: Using Memory to Cheat</h3>
+            <ul>
+                <li>
+                    <a href="chapters/ch38.html">38. Using Memory to Cheat</a>
+                    <span class="desc">Side channels and timing attacks.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch39.html">39. Arithmetic Intensity</a>
+                    <span class="desc">Why GPUs win: Computation per byte.</span>
+                </li>
+                <li>
+                    <a href="chapters/ch40.html">40. Libraries Are Weapons</a>
+                    <span class="desc">Crystallized performance (BLAS).</span>
+                </li>
+                <li>
+                    <a href="chapters/ch41.html">41. Nothing Is Free</a>
+                    <span class="desc">The Triangle of Doom.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-nav">
+            <span></span>
+            <a href="chapters/ch00.html" class="footer-link">Start Reading: 00. The Lie <span
+                    class="small-arrow">→</span></a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 33: Thrashing — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 33</span>
+            <h1>Thrashing</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                Virtual Memory promises that you have infinite RAM.
+            </p>
+            <p>
+                But this check is written against the <strong>Hard Disk</strong> (or SSD). And the Disk is the slowest
+                bank in the universe.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cliff</h2>
+            <p>
+                As long as your program's "Working Set" (the pages it is currently touching) fits in Physical RAM,
+                everything is fine.
+            </p>
+            <p>
+                But the moment you touch <code>RAM_SIZE + 1</code> pages, you fall off a cliff.
+            </p>
+            <p>
+                To bring in the new page, the OS must <strong>Swap Out</strong> an old page to disk.
+                To read a byte, you must wait milliseconds (millions of cycles).
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Swapping = The CPU is Dead.
+            </div>
+            <div id="sim-ch33" class="sim-embed" data-scenario="thrashing-sim" data-title="Lab 33: Disc Thrashing">
+                <!-- Injected by ThrashingRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Fill RAM:</strong> Click Page 1, 2, 3. Fast.
+                <br>
+                2. <strong>Overflow:</strong> Click Page 4. RAM is full. Watch the Disk LED. CPU halts.
+                <br>
+                3. <strong>Thrash:</strong> Now click Page 1 again. It was evicted! We have to swap it back in.
+                <br>
+                If you toggle between 4 pages in a 3-page RAM, your computer does 0 work. It only swaps.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Why SSD Doesn't Save You</h2>
+            <p>
+                Modern NVMe SSDs are fast. They can read in 100 microseconds.
+            </p>
+            <p>
+                But 100 microseconds is still <strong>400,000 CPU Cycles</strong>.
+            </p>
+            <p>
+                Compared to RAM (100 cycles), it is still 4,000x slower. Swapping to an SSD is like walking to the moon
+                instead of walking to Mars. You are still dead.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Why does my computer freeze when RAM is full?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because the Window Manager, the Mouse Driver, and the Browser are all fighting for RAM. When the
+                        OS has to swap in the code just to move the mouse cursor, the UI freezes. This is Thrashing.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>Part VII Conclusion.</strong></p>
+            <p>
+                We have seen Entropy. We have seen the OS slice time and fragment space.
+            </p>
+            <p>
+                We now know that "Performance" is a negotiation with a hostile environment.
+            </p>
+            <p>
+                But valid code eventually runs. Instructions eventually execute.
+            </p>
+            <p>
+                What happens inside the decoding chamber? What happens before the code even runs?
+            </p>
+            <p>
+                It is time to look at Execution Reality.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch32.html" class="footer-link">&laquo; Ch32: The Page Is the Atom</a>
+            <span class="nav-separator">|</span>
+            <a href="ch34.html" class="footer-link">Ch34: The Other Cache &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

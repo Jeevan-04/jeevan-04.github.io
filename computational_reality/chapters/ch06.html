@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 06: Where Values Live — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 06</span>
+            <h1>Where Values Live</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In the last chapter, we saw that bits are just raw material. But where do we put them?
+            </p>
+            <p>
+                If you write <code>int a = 10;</code> in C, where does <code>10</code> strictly exist?
+            </p>
+            <p>
+                It lives on <strong>The Stack</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Dumbest Allocator</h2>
+            <p>
+                The Stack is the backbone of all function calls, yet it is incredibly primitive. It is just a pointer
+                called <span class="term"
+                    data-tooltip="A register (SP) that points to the top of the current stack frame.">SP</span> (Stack
+                Pointer).
+            </p>
+            <p>
+                <strong>Allocation (Push)</strong>: Decrement SP. Write data.
+                <br>
+                <strong>Deallocation (Pop)</strong>: Increment SP.
+            </p>
+            <p>
+                That's it. No searching for free space. No garbage collection. Just moving a pointer. This speed is why
+                90% of your program's variables live here.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency &darr; (L1 Cache Hit) | Throughput &uarr; (One Instruction) | Energy &darr; (Minimal) | Waste
+                &uarr; (Ghosts)
+            </div>
+            <div id="sim-ch06" class="sim-embed" data-scenario="stack-frame">
+                <!-- Injected by StackRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> PUSH values onto the stack. Then POP them. Notice that when you POP, the
+                value <strong>does not disappear</strong>. It just sits there, waiting to be overwritten.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Ghost</h2>
+            <p>
+                When you "return" from a function, your variables are not deleted. The Stack Pointer simply moves back
+                up. The data—your passwords, your keys, your embarrassing logs—remains in memory until the next function
+                call overwrites it.
+            </p>
+            <p>
+                This leads to the class of bugs called <strong>Buffer Overflows</strong> and <strong>Uninitialized
+                    Memory</strong> usage. If you read from an uninitialized variable, you are reading the ghost of the
+                previous function's state.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>What a Stack Frame Really Contains</h2>
+            <p>
+                A stack frame is not just your variables.
+                It also stores:
+            </p>
+            <ul>
+                <li>The return address (Where to go back to)</li>
+                <li>Saved registers (Restoring the previous state)</li>
+                <li>Alignment padding (Wasted air)</li>
+            </ul>
+            <p>
+                Overwriting any of these changes control flow.
+                This is not a bug. It is how the machine works.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why does the Stack grow downwards?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Pure history. In early architectures, the Heap started at the bottom (low addresses) and grew
+                        up, while the Stack started at the top (high addresses) and grew down. This maximized the shared
+                        free space between them. If they met in the middle, you ran out of RAM (Stack Overflow).
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is a Stack Overflow?</summary>
+                <div class="faq-answer">
+                    <p>
+                        It happens when you PUSH too much—usually due to infinite recursion. The Stack Pointer moves
+                        lower and lower until it hits the end of the reserved memory region (or collides with the
+                        Heap/Code). The CPU triggers a fault, and your program crashes.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why can't I return a pointer to a stack variable?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because as soon as the function returns, the Stack Pointer moves. That memory is now marked as
+                        "free". The next interrupt or function call will ruthlessly overwrite it. Your pointer now
+                        points to garbage (or worse, a new, valid variable that you will corrupt).
+                    </p>
+                </div>
+            </details>
+
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        Assuming local variables are "private". They are just data sitting in RAM. If you pass the
+                        address
+                        of a local variable to another thread or function, they can modify it even after you return.
+                        This
+                        leads to <strong>Use-After-Return</strong> bugs.
+                    </p>
+                    <p>
+                        <strong>Modern systems add guard pages and red zones to detect stack corruption — but this is a
+                            patch, not a fix.</strong>
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>This works — until we scale it.</strong> The Stack is fast, but it is tiny. If we need more
+                space, we
+                must leave this safe haven.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch05.html" class="footer-link">&laquo; Ch05: Bits Mean Nothing</a>
+            <span class="nav-separator">|</span>
+            <a href="ch07.html" class="footer-link disabled">Ch07: Indirection Is a Tax &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

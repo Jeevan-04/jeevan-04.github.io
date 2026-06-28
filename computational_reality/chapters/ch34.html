@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 34: The Other Cache — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 34</span>
+            <h1>The Other Cache</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We have spent 30 chapters optimizing <strong>Data</strong>. We aligned our structs, we avoided linked
+                lists, we respected the cache line.
+            </p>
+            <p>
+                But there is a second stream of data flowing into the CPU that is just as critical: <strong>The Code
+                    Itself</strong>.
+            </p>
+            <p>
+                Instructions are not ghosts. They are bytes. They live in RAM. They must be fetched, cached, and fed
+                into
+                the pipeline.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The I-Cache</h2>
+            <p>
+                Every CPU has a split personality. It has a <strong>D-Cache</strong> (for your data) and an
+                <strong>I-Cache</strong> (for your instructions).
+            </p>
+            <p>
+                <strong>The 32KB Cap:</strong> While your D-Cache might be huge, the I-Cache is typically tiny (often
+                just 32KB). That can hold a few thousand instructions. <strong>Code size matters.</strong>
+            </p>
+            <p>
+                If your program is huge ("Code Bloat"), it won't fit.
+            </p>
+            <p>
+                When you call a function that hasn't run in a while, <strong>the CPU knows what it wants to do next —
+                    but the bytes aren't here yet.</strong> It stalls. It waits for RAM.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Code Locality matters. Jumping = Misses.
+            </div>
+            <div id="sim-ch34" class="sim-embed" data-scenario="icache-sim" data-title="Lab 34: The Fetch">
+                <!-- Injected by ICacheRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Linear Scan:</strong> Click "Step (Linear)". Watch the IPC (Instructions Per Cycle). It stays
+                high because the cache predicts the next line.
+                <br>
+                2. <strong>Spaghetti Code:</strong> Click "Step (Jump)". You are calling random functions all over
+                memory. The Cache Miss rate spikes. The IPC crashes.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Abstraction</h2>
+            <p>
+                We love small functions. We love "Clean Code" strategies that break logic into tiny, reusable pieces.
+            </p>
+            <p>
+                But physically, a function call is a <strong>Jump</strong>.
+            </p>
+            <p>
+                If you have a loop that calls 5 different functions, and each function lives in a different page of
+                memory, you are thrashing the I-Cache.
+            </p>
+            <p>
+                <strong>Why Loops are King:</strong> A tight loop (e.g., matrix multiplication) fits entirely inside the
+                I-Cache. The CPU fetches the code once and re-runs it millions of times at full speed (High IPC).
+            </p>
+            <p>
+                Spaghetti code forces the CPU to constantly evict and fetch new blocks. It turns the front-end into a
+                revolving door.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Why is "Inline" faster?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Inlining copies the function body directly into the caller. This removes the Jump. It improves
+                        spatial locality (the code is right there). The CPU loves linear code.
+                    </p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>Is Java/C# Bytecode checked?</summary>
+                <div class="faq-answer">
+                    <p>
+                        JIT (Just-In-Time) compilers try to compile "Hot Paths" into contiguous blocks of machine code
+                        to solve exactly this problem. They try to linearize your spaghetti logic.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>The CPU has the bytes.</strong></p>
+            <p>
+                We fetched them successfully. We avoided the stall.
+            </p>
+            <p>
+                But even if we have them, we have a new problem: <strong>Bandwidth</strong>. The CPU can only decode 4
+                or 5 instructions per cycle.
+            </p>
+            <p>
+                If your instructions are complex, or variable length, this decoding becomes the bottleneck.
+            </p>
+            <p>
+                The CPU doesn't know what they mean yet. It must <strong>Decode</strong> them.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch33.html" class="footer-link">&laquo; Ch33: Thrashing</a>
+            <span class="nav-separator">|</span>
+            <a href="ch35.html" class="footer-link disabled">Ch35: Decode Is Not Free &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 39: Arithmetic Intensity — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 39</span>
+            <h1>Arithmetic Intensity</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We often believe that algorithms are slow because they do "too much computation."
+            </p>
+            <p>
+                This is a lie. ALUs are astonishingly fast. Memory is astonishingly slow.
+            </p>
+            <p>
+                Most algorithms are not computing. They are <strong>Waiting</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Formula: Ops per Byte</h2>
+            <p>
+                The fundamental metric of performance is not Big-O. It is <strong>Arithmetic Intensity (AI)</strong>.
+            </p>
+            <p>
+                <code>AI = FLOPs / Bytes Fetched</code>
+            </p>
+            <p>
+                If you fetch 8 bytes (a double) and do 1 addition, your AI is 0.125. You are Memory Bound. The ALUs
+                spend 99% of their time idle.
+            </p>
+            <p>
+                To utilize a modern CPU or GPU, you need an AI of 10, 20, or 50. You must reuse every byte you touch
+                dozens of times.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Reuse Data = Computation is Free.
+            </div>
+            <div id="sim-ch39" class="sim-embed" data-scenario="intensity-sim" data-title="Lab 39: The Roofline">
+                <!-- Injected by IntensityRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Vector Add (1 Op/Byte):</strong> Memory is red-lining (100%). Compute is barely awake. You
+                are blocked by bandwidth.
+                <br>
+                2. <strong>Matrix Mul (16 Ops/Byte):</strong> Memory is relaxed. Compute is red-lining (100%). You are
+                finally using the silicon you paid for.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Why GPUs Win</h2>
+            <p>
+                GPUs are not "Magic." They simply demand High Intensity.
+            </p>
+            <p>
+                Deep Learning works on GPUs because Matrix Multiplication (and Convolutions) allow for massive data
+                reuse. You load a weight once, and multiply it against 1000 pixels.
+            </p>
+            <p>
+                If you tried to run a Linked List traversal on a GPU, it would be slower than a 1990s CPU. It has no
+                reuse.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>So Big-O doesn't matter?</summary>
+                <div class="faq-answer">
+                    <p>
+                        It matters for scaling (N=1,000 vs N=1,000,000). But for <strong>Performance</strong> (Seconds),
+                        Arithmetic Intensity matters more. An O(N^2) algorithm with high reuse might run faster than an
+                        O(N) algorithm that thrashes memory, for small N.
+                    </p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>Why is Python so slow then?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because Python has very low Arithmetic Intensity. Every addition requires dereferencing
+                        pointers, type-checking objects, and fetching attributes. It fetches 100 bytes of interpreter
+                        overhead to do 1 byte of math.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>The fastest code does not do less work.</strong></p>
+            <p>
+                It does <strong>more</strong> work per byte.
+            </p>
+            <p>
+                Writing code that achieves this high intensity is incredibly hard. It requires blocking, tiling,
+                stride-awareness, and vectorization.
+            </p>
+            <p>
+                Luckily, someone has already done it for you.
+            </p>
+            <p>
+                It is time to look at Libraries.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch38.html" class="footer-link">&laquo; Ch38: Using Memory to Cheat</a>
+            <span class="nav-separator">|</span>
+            <a href="ch40.html" class="footer-link disabled">Ch40: Libraries Are Weapons &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

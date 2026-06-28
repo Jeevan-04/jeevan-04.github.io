@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 10: The Hierarchy — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 10</span>
+            <h1>The Hierarchy</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We have spent the last few chapters pretending that "Memory" is a single, uniform bucket. We write to
+                it,
+                we read from it, and it obeys.
+            </p>
+            <p>
+                This was a lie.
+            </p>
+            <p>
+                In reality, Memory is a machine defined by a single, brutal constraint: <strong>Distance</strong>.
+            </p>
+            <p>
+                Light travels at 30 centimeters per nanosecond. A modern CPU runs at 4 GHz, meaning it ticks every 0.25
+                nanoseconds. In the time between two ticks, light travels only 7.5 centimeters. And inside silicon,
+                light moves even slower.
+            </p>
+            <p>
+                If your data is further away than 7.5cm, the CPU <em>physically cannot</em> access it in one cycle. It
+                must wait.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Latency Ladder</h2>
+            <p>
+                To hide this distance, we build layers. Small, fast memory close to the CPU, and large, slow memory far
+                away.
+            </p>
+            <p>
+                This is the <strong>Memory Hierarchy</strong>. It is not a feature. It is a desperate attempt to pretend
+                that the universe allows random access.
+            </p>
+            <p>
+                Programming books often talk about "nanoseconds". But humans can't feel nanoseconds. Let's translate
+                this into human time.
+            </p>
+            <p>
+                <strong>If 1 CPU Cycle was 1 Second...</strong>
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency &uarr;&uarr;&uarr; (Distance) | Throughput &darr; (Waiting) | Energy &uarr; (Moving Data) |
+                Waste &uarr; (Copies)
+            </div>
+            <div id="sim-ch10" class="sim-embed" data-scenario="memory-hierarchy">
+                <!-- Injected by HierarchyRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> Click the levels (L1, L2, RAM, Disk). See how "far" the data really is in
+                human terms.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Hopelessness of RAM</h2>
+            <p>
+                Look at the gap between L1 Cache (3 seconds) and Main RAM (4 minutes).
+            </p>
+            <p>
+                When your program has a "Cache Miss"—when it has to go to Main RAM—the CPU essentially stops working. It
+                sits there, twiddling its thumbs, for hundreds of cycles. It is like an F1 driver stopping mid-race to
+                get out and make a coffee.
+            </p>
+            <p>
+                And Disk? Disk is a journey to Mars. If your program touches the disk (Swap), it is effectively dead.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Isn’t this just "cache vs RAM"? Why make it dramatic?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because most programmers still think latency is a number, not a distance. If you don’t
+                        internalize
+                        distance, you will keep designing algorithms that teleport data. The drama is the correction.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why can’t CPUs just wait less?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because waiting is not a software decision. When a cache miss happens, the core is literally
+                        starved of electrons carrying information. No amount of clever code can change geometry.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>If RAM is so slow, why don’t we just put everything in cache?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because cache is built from SRAM, and SRAM is physically huge. If L1 cache were the size of RAM,
+                        your CPU would be the size of a city block and melt instantly.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is latency the only problem?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. Latency is the first problem. Bandwidth, energy, and contention show up immediately after.
+                        Distance creates all of them.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        They think "fast computer" means "fast memory." In reality, memory is always slow. CPUs survive
+                        by lying to you.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>This works — until we miss.</strong> We have built a hierarchy to hide the latency. But this
+                introduces a new problem: Granularity. You can't just fetch one byte anymore.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch09.html" class="footer-link">&laquo; Ch09: Shape Betrays Speed</a>
+            <span class="nav-separator">|</span>
+            <a href="ch11.html" class="footer-link">Ch11: The Cache Line &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

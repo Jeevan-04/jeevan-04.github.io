@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 15: Gravity (Stacks) — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 15</span>
+            <h1>Gravity (Stacks)</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We enter Phase IV. Programming books usually introduce data structures as "Abstract Data Types" or
+                "Containers".
+            </p>
+            <p>
+                This is a lie.
+            </p>
+            <p>
+                A Data Structure is not a container. It is a <strong>negotiation</strong> with the machine. You promise
+                to restrict your behavior, and in exchange, the machine grants you speed.
+            </p>
+            <p>
+                The <strong>Stack</strong> is the strictest negotiation of all.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Contract: Gravity</h2>
+            <p>
+                The Stack enforces a brutal rule: You can only touch the top. You cannot move sideways. You cannot jump
+                to the bottom. Gravity pulls everything down.
+            </p>
+            <p>
+                Why would anyone accept such a limited tool? Because in exchange, the machine gives you
+                <strong>everything</strong>.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Cache &uarr;&uarr;&uarr; (Hot Top) | TLB &uarr;&uarr;&uarr; (Same Page) | Prefetch &uarr;&uarr; (Linear)
+                | Coherence &uarr;&uarr; (Private)
+            </div>
+            <div id="sim-ch15" class="sim-embed" data-scenario="stack-frame" data-title="Lab 15: Gravity">
+                <!-- Injected by StackRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> PUSH and POP. Notice that the "Hot" data (Top) is always close to where you
+                were before. You never jump far.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Four Lenses</h2>
+            <p>
+                Let's audit the Stack against our hardware realities.
+            </p>
+            <ul>
+                <li><strong>Cache Locality (The Win):</strong> The "Top" of the stack is always hot. If you push X, then
+                    push Y, they sit next to each other in the same Cache Line. You almost never miss.</li>
+                <li><strong>TLB Pressure (The Win):</strong> A Stack grows linearly on one page. It reuses the same
+                    translation entry thousands of times. Zero page walks.</li>
+                <li><strong>Prefetching (The Win):</strong> Can the hardware guess what's next? Yes. It's either the
+                    next slot down or the previous slot up. Trivial.</li>
+                <li><strong>Coherence (The Win):</strong> Stacks are almost always thread-local. Core A's stack is
+                    invisible to Core B. No MESI traffic. No bus wars.</li>
+            </ul>
+            <p>
+                The Stack is the closest thing to a survivor the memory hierarchy allows. It is the only structure that
+                the machine truly loves.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>What Gravity Forbids</h2>
+            <p>
+                The Stack is fast because it forbids freedom.
+            </p>
+            <ul>
+                <li><strong>No Search:</strong> You cannot find arbitrary elements. You are blind to everything but the
+                    Top.</li>
+                <li><strong>No Waiting:</strong> You cannot delay consumption. Last In must be First Out.</li>
+                <li><strong>No Sharing:</strong> The stack resists coordination. It is private by definition.</li>
+                <li><strong>No Reordering:</strong> History is irreversible.</li>
+            </ul>
+            <p>
+                These are not design flaws. They are the price of speed.
+            </p>
+            <p>
+                The stack is not just for data. It is how the CPU remembers where it was. Without the stack, there is no
+                call, no return, no recursion, no structured execution.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why do recursive functions crash the stack?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because the contract of "Gravity" assumes you will eventually stop falling. The Stack has finite
+                        physical space (often 1MB-8MB). Infinite recursion breaks the negotiated limit.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why are "Stack Allocations" faster than "Heap Allocations"?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Malloc (Heap) has to search for free space (O(N) or worse) and update metadata. Alloca (Stack)
+                        just subtracts a number from a register (SP). One instruction vs thousands.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why not put everything on the stack?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because the stack assumes strict lifetime ordering. If data must outlive its creator, be shared,
+                        or be accessed out of order, the stack contract breaks. The machine gives speed only if you give
+                        up freedom.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        They think the Stack is small because RAM is expensive. No. The Stack is small because it *must*
+                        stay hot in L1 cache to be fast. If the stack were 100GB, you would lose the locality benefit.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>This works — until we need to wait.</strong> The Stack implies "Last In, First Out". But the real
+                world often works "First In, First Out". We need a Line.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch14.html" class="footer-link">&laquo; Ch14: Coherence</a>
+            <span class="nav-separator">|</span>
+            <a href="ch16.html" class="footer-link disabled">Ch16: Waiting Lines &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

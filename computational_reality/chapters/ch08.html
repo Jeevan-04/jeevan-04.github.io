@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 08: Contiguity Is Power — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 08</span>
+            <h1>Contiguity Is Power</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We have seen that Pointers are slow because they force the CPU to wait for memory. But the story is more
+                subtle. The CPU hates fetching <em>single</em> bytes.
+            </p>
+            <p>
+                When you ask for 1 byte, the CPU actually fetches an entire block (usually 64 bytes) called a
+                <strong>Cache Line</strong>. It grabs the neighbors, assuming you will need them soon.
+            </p>
+            <p>
+                This leads to the golden rule of performance: <strong>Put things next to each other.</strong>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Array vs. The List</h2>
+            <p>
+                This is why <strong>Arrays</strong> are the fastest data structure in existence. They are contiguous.
+                When you read <code>A[0]</code>, the hardware accidentally fetches <code>A[1]</code>..<code>A[15]</code>
+                for free.
+            </p>
+            <p>
+                <strong>Linked Lists</strong> are the opposite. A Linked List is a collection of pointers scattering
+                your data across memory like confetti. To read 10 items in a list, you might trigger 10 separate cache
+                misses. To read 10 array items, you might trigger only 1.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency &darr; (Prefetch works) | Throughput &uarr;&uarr; (Burst Mode) | Energy &darr; (Fewer
+                transactions) | Waste &darr; (Used the whole line)
+            </div>
+            <div id="sim-ch08" class="sim-embed" data-scenario="burst-mode">
+                <!-- Injected by ArrayRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> Read 4 items from an Array (Contiguous) vs a Linked List (Scattered). Watch
+                the "Bus Transactions" counter. The Array gets 4 items for the price of 1 fetch.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Data Oriented Design</h2>
+            <p>
+                This physical reality spawned a movement called <strong>Data Oriented Design</strong> (used by Unity,
+                Unreal, etc.).
+            </p>
+            <p>
+                Object-Oriented Programming (OOP) encourages you to think in isolated "Objects" (often scattered in
+                heap). Data Oriented Design says: "Stop thinking about objects. Think about tight streams of data." If
+                you align your data with the hardware's hunger for contiguous blocks, you get 10x-100x performance
+                improvements for free.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why is a Cache Line 64 bytes?</summary>
+                <div class="faq-answer">
+                    <p>
+                        It is a tradeoff. If it were smaller (e.g., 4 bytes), we would have to pay the "latency tax" too
+                        often. If it were larger (e.g., 1024 bytes), we would waste bandwidth transferring data we might
+                        not use. 64 bytes is the sweet spot for modern workloads.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Does this mean Java/C# objects are always slow?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Often, yes, due to "pointer chasing". However, modern Garbage Collectors try to move related
+                        objects closer together in memory (Compaction) to recover some spatial locality. But they can
+                        never beat a raw C array.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is Prefetching?</summary>
+                <div class="faq-answer">
+                    <p>
+                        The CPU notices patterns. If you access Address 100, then 104, then 108... the Prefetcher
+                        guesses you want 112 next and silently fetches it before you ask. This works perfectly for
+                        Arrays. It fails miserably for Linked Lists.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can contiguity hurt performance?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Yes. If two threads modify different variables that live on the same cache line, they constantly
+                        invalidate each other’s cache. This is called <strong>False Sharing</strong> and it can destroy
+                        parallel performance.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        Thinking "Big O" logic applies equally to lists and arrays. In theory, iterating both is O(N).
+                        In reality, the list stops for a cache miss at every step, making it 100x slower.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>This works — until we scale it.</strong> Contiguity is powerful, but memory is finite.
+                Eventually, we run out of contiguous space and must face the chaos of the Heap.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch07.html" class="footer-link">&laquo; Ch07: Indirection Is a Tax</a>
+            <span class="nav-separator">|</span>
+            <a href="ch09.html" class="footer-link disabled">Ch09: Shape Betrays Speed &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

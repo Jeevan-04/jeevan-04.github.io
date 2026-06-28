@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 13: Translation Costs — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 13</span>
+            <h1>Translation Costs</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We have talked about memory as if we interact with it directly. We assumed that valid logical pointers
+                map directly to metal.
+            </p>
+            <p>
+                They don't.
+            </p>
+            <p>
+                Every address your program sees is a **Virtual Address**. It is a lie. Before the CPU can fetch even a
+                single byte, it must translate this Virtual Address into a **Physical Address**.
+            </p>
+            <p>
+                This translation happens for <em>every single instruction</em> that touches memory.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Hidden Tax</h2>
+            <p>
+                To perform this translation, the CPU consults a "Page Table" capable of mapping Gigabytes of RAM. But
+                the
+                Page Table is huge. It lives in slow RAM.
+            </p>
+            <p>
+                If we had to read RAM to find out where RAM is, we would double our latency.
+            </p>
+            <p>
+                To survive, the CPU uses a tiny cache called the <strong>TLB (Translation Lookaside Buffer)</strong>. It
+                remembers recent translations.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency &darr; (Hidden by TLB) | Throughput &uarr; (If Hits) | Energy &uarr; (Table Walk) | Waste &uarr;
+                (Page Faults)
+            </div>
+            <div id="sim-ch13" class="sim-embed" data-scenario="memory-tlb">
+                <!-- Injected by TlbRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Sequential Access:</strong> You stay on the same "Page" for a long time. The TLB Hits. Fast.
+                <br>
+                2. <strong>Random Access:</strong> You are jumping to new Pages constantly. The TLB Misses. The CPU must
+                "Walk" the Page Table (Slow).
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Fragmentation</h2>
+            <p>
+                This is the final nail in the coffin for Linked Lists and pointer-heavy structures.
+            </p>
+            <p>
+                A Linked List doesn't just suffer from Cache Misses (data not loaded). It suffers from <strong>TLB
+                    Misses</strong> (address unknowns).
+            </p>
+            <p>
+                If your nodes are scattered across thousands of memory pages, the TLB overflows. The CPU spends more
+                time
+                looking up *where* data is than actually reading it. A TLB miss is not just slow — it stalls the
+                pipeline while the page walk completes.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why can’t virtual addresses just equal physical addresses?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because isolation would vanish. One bug could overwrite the OS, other processes, or secrets.
+                        Virtual memory is a security boundary first, a performance cost second.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why is the TLB so small?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because it must be incredibly fast. A large TLB would itself become slow and defeat its purpose.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is a TLB miss worse than a cache miss?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Often, yes. A TLB miss can trigger multiple memory accesses before the real data fetch even
+                        begins.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why do huge pages help performance?</summary>
+                <div class="faq-answer">
+                    <p>
+                        They reduce translation pressure. Fewer pages means fewer TLB entries needed, which stabilizes
+                        execution.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        They treat pointer-heavy code as "just memory access." In reality, it’s address lookup plus data
+                        fetch, multiplied by fragmentation.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>This works — until we share.</strong> We have conquered latency, granularity, prediction, and
+                translation. But we are still alone. What happens when two cores want the same memory?</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch12.html" class="footer-link">&laquo; Ch12: The Watcher</a>
+            <span class="nav-separator">|</span>
+            <a href="ch14.html" class="footer-link">Ch14: Coherence &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

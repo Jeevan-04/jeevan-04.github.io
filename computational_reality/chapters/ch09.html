@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 09: Shape Betrays Speed — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 09</span>
+            <h1>Shape Betrays Speed</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We know that Contiguity is power. But simply packing variables together isn't enough. You have to pack
+                them in the <em>right shape</em>.
+            </p>
+            <p>
+                The CPU is a bit of a diva. It doesn't like picking up a 4-byte Integer if it sits at Address 0x1001. It
+                wants it at 0x1000 or 0x1004.
+            </p>
+            <p>
+                This preference is called <strong>Alignment</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Air</h2>
+            <p>
+                If you define a structure like this:
+            </p>
+            <pre><code>struct Bad {
+    char a;  // 1 byte
+    int b;   // 4 bytes
+    char c;  // 1 byte
+};</code></pre>
+            <p>
+                You might think this takes 1 + 4 + 1 = 6 bytes.
+            </p>
+            <p>
+                <strong>You are wrong.</strong> It takes 12 bytes.
+            </p>
+            <p>
+                Because the Integer <code>b</code> demands a 4-byte aligned address, the compiler inserts 3 bytes of
+                invisible "Padding" after <code>a</code>. And to keep the array aligned, it adds 3 more bytes after
+                <code>c</code>. You are paying for 50% air.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency N/A | Throughput &uarr; (Vectors/SIMD) | Energy &darr; (Fewer Fetches) | Waste &darr; (Padding
+                Removed)
+            </div>
+            <div id="sim-ch09" class="sim-embed" data-scenario="struct-packer">
+                <!-- Injected by StructRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> Reorder the fields to minimize the size of the Struct. Drag the rows
+                (conceptually) or click the buttons "Bad Layout" vs "Good Layout".
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Tetris for Memory</h2>
+            <p>
+                This is Memory Tetris. By simply reordering your variables (biggest to smallest), you can eliminate
+                padding.
+            </p>
+            <pre><code>struct Good {
+    int b;   // 4 bytes
+    char a;  // 1 byte
+    char c;  // 1 byte
+    // Padding: 2 bytes
+};</code></pre>
+            <p>
+                This takes 8 bytes. We saved 33% memory just by moving lines of code. In a game with 1 million
+                particles, that is Megabytes of saved RAM and significantly fewer cache misses.
+            </p>
+            <p>
+                Aligned data allows CPUs to load and operate on many values at once using <strong>SIMD
+                    instructions</strong>.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why does the CPU care about alignment?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because the memory bus connects to the CPU with, say, 64 wires. It reads address 0x00 to 0x3F in
+                        one go. If your Integer straddles the boundary (starts at 0x3E and ends at 0x41), the hardware
+                        has to perform <strong>two</strong> fetches and stitch the bytes together. This is complex and
+                        slow, so many CPUs (like ARM) simply crash or throw an exception if you try it.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I turn off padding?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Yes, in C you can use <code>#pragma pack(1)</code>. This forces the compiler to squeeze
+                        everything together. But be warned: accessing these unaligned variables will be slower, and on
+                        some mobile phones, your app will instantly crash (SIGBUS).
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Do Java/Python classes have padding?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Yes. Objects usually have a header (8-16 bytes overhead) and then fields. The JVM often reorders
+                        fields automatically to minimize waste, so you don't have to worry about it as much as in
+                        C/C++/Rust. But the memory overhead per object is massive compared to a raw struct.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        Ignoring padding. You define a struct, measure `sizeof`, and are shocked it is 50% larger than
+                        the
+                        sum of its parts. This invisible waste destroys cache performance.
+                    </p>
+                    <p>
+                        <em>Teaser:</em> Two independent variables in the same cache line can slow each other down —
+                        even on different cores. This is called <strong>False Sharing</strong>.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+
+        <div class="hard-ending">
+            <p><strong>This works — until we scale it.</strong> We have optimized the single struct. Now we must ask:
+                how do
+                we organize millions of them?</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch08.html" class="footer-link">&laquo; Ch08: Contiguity Is Power</a>
+            <span class="nav-separator">|</span>
+            <a href="ch10.html" class="footer-link">Ch10: The Hierarchy &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

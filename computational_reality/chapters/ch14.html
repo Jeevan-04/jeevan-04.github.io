@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 14: Coherence (MESI) — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 14</span>
+            <h1>Coherence</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We have explored memory in isolation. But modern computers are not isolated. They have multiple Cores.
+            </p>
+            <p>
+                Each Core has its <em>own</em> L1 Cache. This creates a terrifying problem:
+                <strong>Disagreement</strong>.
+            </p>
+            <p>
+                If Core A loads "Variable X" and Core B loads "Variable X", they now have two independent copies. If
+                Core
+                A writes to X, Core B holds a lie.
+            </p>
+            <p>
+                To fix this, the cores talk. They scream at each other over a shared fabric. Usually, they use a
+                language called
+                <strong>MESI</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Protocol from Hell</h2>
+            <p>
+                MESI stands for the states a cache line can be in:
+            </p>
+            <ul>
+                <li><strong>M (Modified):</strong> I changed this. It is dirty. You cannot have it.</li>
+                <li><strong>E (Exclusive):</strong> I have it. I haven't changed it yet. But you don't have it.</li>
+                <li><strong>S (Shared):</strong> We both have it. Read-only.</li>
+                <li><strong>I (Invalid):</strong> My copy is trash. I must re-fetch.</li>
+            </ul>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency &darr; (Hit E/M) | Throughput &darr;&darr; (Bus Contention) | Energy &uarr;&uarr; (Snooping)
+            </div>
+            <div id="sim-ch14" class="sim-embed" data-scenario="cache-coherence">
+                <!-- Injected by MesiRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Core A Read:</strong> Gets 'E' (Exclusive).
+                <br>
+                2. <strong>Core B Read:</strong> A downgrades to 'S'. B gets 'S'. Both Shared.
+                <br>
+                3. <strong>Core A Write:</strong> A invalidates B. A gets 'M'. B gets 'I'.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Sharing</h2>
+            <p>
+                Look at the simulator. Every time one core writes, the other is forced to <strong>Invalidate</strong>.
+                Its cache line dies.
+            </p>
+            <p>
+                This is why multi-threaded programming is slow if you share data. If two threads fight over the same
+                atomic integer, they are playing "Ping Pong" with the cache line. The data spends more time on the Bus
+                than in the CPU.
+            </p>
+            <p>
+                This is called <strong>False Sharing</strong> if the variables are different but sit in the same 64-byte
+                line. The hardware doesn't care. The line is the unit of war.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why does every core need its own cache?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because a shared cache would serialize access and destroy throughput. Local caches are
+                        mandatory — coherence is the price.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is MESI optional?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. Without coherence, multi-core systems would silently compute incorrect results.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why does writing shared data hurt more than reading it?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Writes require ownership. Ownership requires invalidation. Invalidation triggers communication.
+                        Communication is slow.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is false sharing in one sentence?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Different variables. Same cache line. Same war.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        They think threads are independent. They are not. They are electrically coupled through cache
+                        lines.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>Phase III Complete.</strong> We have seen the Machine beneath Memory. It is hostile. It hates
+                sharing, it hates random access, and it hates pointers.</p>
+            <p>Now that we know the rules of the metal, we can look at our high-level tools with fresh eyes. It is time
+                to dissect <strong>Data Structures</strong>.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch13.html" class="footer-link">&laquo; Ch13: Translation Costs</a>
+            <span class="nav-separator">|</span>
+            <a href="ch15.html" class="footer-link">Ch15: Gravity (Stacks) &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

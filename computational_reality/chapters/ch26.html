@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 26: Why Halving Works — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 26</span>
+            <h1>Why Halving Works</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In Chapter 25, we learned that looking at everything is too slow.
+            </p>
+            <p>
+                To go faster, we must <strong>Ignore</strong> data.
+            </p>
+            <p>
+                If the data is sorted, we can check the middle element. If it is too low, we ignore the entire left
+                half. We cut the universe in half with one operation.
+            </p>
+            <p>
+                This is <strong>Binary Search</strong> (<code>O(log N)</code>).
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cost of Decisions</h2>
+            <p>
+                But ignoring is not free. Every "cut" is a <strong>Branch</strong>.
+            </p>
+            <p>
+                A Linear Scan (Array) is a predictable stroll. The CPU prefetches everything.
+            </p>
+            <p>
+                A Binary Search is a series of erratic jumps. Every step depends on the previous result, so the CPU
+                cannot overlap work or look ahead.
+            </p>
+            <p>
+                The Branch Predictor struggles. The Prefetcher gives up. Each step costs <strong>tens of cycles</strong>
+                (often more than the data access itself).
+            </p>
+            <p>
+                Binary search touches one value per cache line, wasting the other 63 bytes every time.
+            </p>
+            <p>
+                On modern CPUs, a bad branch can cost more than reading 100 contiguous values. This creates a
+                <strong>Crossover Point</strong>.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Linear = Cheap but Many Steps. Binary = Expensive but Few Steps.
+            </div>
+            <div id="sim-ch26" class="sim-embed" data-scenario="binary-search" data-title="Lab 26: The Crossover Point">
+                <!-- Injected by BinarySearchRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>N=16 (Small):</strong> Linear Scan (~16 cycles) beats Binary Search (~80 cycles). The
+                "Decisions" cost more than the "Walking".
+                <br>
+                2. <strong>N=256 (Large):</strong> Binary Search (~160 cycles) crushes Linear Scan (~256 cycles). The
+                "Walking" becomes unbearable.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Trap of Structure</h2>
+            <p>
+                Binary Search works because the data is <strong>Sorted</strong>.
+            </p>
+            <p>
+                But maintaining a sorted array is expensive. Inserting a new item requires shifting everything
+                (<code>O(N)</code>), which brings us back to the Bandwidth problem.
+            </p>
+            <p>
+                To get fast Search <em>and</em> fast Insertion, we <strong>desperately invent</strong> Linked Structures
+                (Trees).
+            </p>
+            <p>
+                And that is where memory exacts its revenge.
+            </p>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>We traded Bandwidth for Latency.</strong></p>
+            <p>
+                Binary Search saves Bandwidth (we read less). But it increases Latency (we jump more).
+            </p>
+            <p>
+                Now we need a structure that supports dynamic data. We will build a <strong>Tree</strong>.
+            </p>
+            <p>
+                And we will find that order fails when memory gets scattered.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Is Binary Search always faster than Linear Search?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. As shown in the Lab, for small N (e.g., < 64), Linear Scan wins. The cost of Branch
+                            Mispredictions (flushing the pipeline) in Binary Search outweighs the benefit of ignoring
+                            data. Linear Scan is "dumb" but extremely easy for the hardware to optimize. </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch25.html" class="footer-link">&laquo; Ch25: Why Looking Hurts</a>
+            <span class="nav-separator">|</span>
+            <a href="ch27.html" class="footer-link disabled">Ch27: Why Order Fails &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

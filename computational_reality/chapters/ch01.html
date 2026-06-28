@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. The Switch - Computational Reality — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <span class="chapter-subtitle">PART I — PHYSICAL ORIGINS</span>
+        <h1>The Switch</h1>
+
+        <p>
+            At the bottom of the stack, there is no code. There are no functions. There are no "If" statements.
+        </p>
+        <p>
+            There is only <span class="term"
+                data-tooltip="Electrical pressure. The potential difference that pushes electrons. Measured in Volts.">Voltage</span>
+            and
+            <span class="term" data-tooltip="The current snapshot of all memory, registers, and signals.">State</span>.
+        </p>
+        <p>
+            Imagine you are holding a single electron. To you, it is just a unit of charge. But to a computer engineer,
+            an electron is a problem. It is chaotic, it creates heat, and it moves probabilistically. To build a machine
+            that can "think," we have to force this chaotic matter to behave. We have to beat it into submission.
+        </p>
+
+        <h2>The Valve of Reality</h2>
+        <p>
+            We do this using a device called the <strong>MOSFET</strong> (Metal-Oxide-Semiconductor Field-Effect
+            Transistor). Forget the name. Think of it as a <strong>Valve</strong>.
+        </p>
+        <p>
+            the same, but instead of water, we use electrons, and instead of a hand turning a handle, we use an electric
+            field (<span class="term"
+                data-tooltip="The field created by the Gate that attracts electrons to form a channel.">Voltage</span>)
+            to squeeze the pipe shut.
+            <br>
+            <em>(Note: The electrons do not flow into the gate; the field alone controls the channel.)</em>
+        </p>
+
+        <!-- SIMULATOR EMBED -->
+        <div id="sim-ch01" class="sim-embed" data-scenario="transistor-switch">
+            <div class="sim-header">
+                <span class="sim-title">Lab 01: The N-Type Switch</span>
+                <div class="sim-controls">
+                    <button onclick="window.sim.input('sim-ch01', {type: 'APPLY_VOLTAGE', value: 5})">APPLY 5V</button>
+                    <button onclick="window.sim.input('sim-ch01', {type: 'APPLY_VOLTAGE', value: 0})">RESET</button>
+                </div>
+            </div>
+            <!-- Rendered by JS -->
+        </div>
+
+        <p>
+            Try the switch above. When you apply <strong>5 Volts</strong> to the Gate, the valve opens. The "Source"
+            connects to the "Drain", and current flows (The light turns on).
+        </p>
+        <p>
+            This simple action—flowing or blocking—is the only thing a computer can actually do. Everything else—from
+            <i>Grand Theft Auto</i> to the AI reading this text—is just billions of these switches opening and closing
+            in a very specific rhythm.
+        </p>
+
+        <div class="box box-negate">
+            <span class="box-label">The Analog Failure</span>
+            <p>
+                Why don't we use 2.5 Volts? Why only 0V and 5V?
+                Because reality is noisy. If we tried to make a computer that understood "2.5", a tiny fluctuation in
+                temperature or wire length might change it to "2.4", and the math would break.
+                <br><br>
+                Digital computing won because it is <strong>aggressive</strong>. It rounds everything. 4V? That's a 1.
+                3V? That's a 1. 0.5V? That's a 0. We tolerate the noise by ignoring it.
+            </p>
+        </div>
+
+        <h2>The Cost of Switching</h2>
+        <p>
+            There is one more catch. The valve does not open instantly.
+            The Gate has <strong>Capacitance</strong>—it takes time to fill up with electrons before the field is strong
+            enough to open the channel.
+        </p>
+        <p>
+            This <span class="term" data-tooltip="The time required to charge the gate capacitance.">Switching
+                Delay</span> is one of the fundamental speed limits of the universe. It is why your
+            CPU cannot run at 100 GHz. We are waiting for the physics to settle.
+        </p>
+        <p>
+            Because switches take time to settle, computers must agree on when a value is valid. This agreement is
+            enforced by a global rhythm — the <strong>Clock</strong>.
+        </p>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypothesis & Frequently Asked Questions</div>
+
+            <details class="faq-item">
+                <summary>What if we could switch infinitely fast?</summary>
+                <div class="faq-content">
+                    If switching had zero specific delay, clock speeds would skyrocket to the terahertz range. However,
+                    we would hit the next wall: the speed of light. Even if the switch works instantly, the signal still
+                    takes time to travel down the wire to the next switch. We are trapped by geometry.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why 5 Volts? Why not 100 Volts?</summary>
+                <div class="faq-content">
+                    Higher voltage means faster switching (stronger field) and less noise susceptibility, but it also
+                    means <strong>Quadratically Higher Heat</strong> (P = V² / R). Using 100V would melt the silicon
+                    instantly. Modern CPUs actually use ~1.0V or less to minimize heat.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Are Quantum Computers faster because they ignore this?</summary>
+                <div class="faq-content">
+                    No. Quantum computers are not "faster" in terms of raw clock speed; in fact, their gate operations
+                    are often much slower than silicon (milliseconds vs nanoseconds). They are "faster" because they use
+                    a different math (superposition) that allows them to solve specific problems in fewer steps.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why is the Gate called a Capacitor?</summary>
+                <div class="faq-content">
+                    Because it literally is one. It is a sandwich of Conductor (Gate) - Insulator (Oxide) - Conductor
+                    (Body). To turn it on, you have to fill this capacitor with charge. That filling process takes time,
+                    and that is where the latency comes from.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What happens if I undervolt my CPU?</summary>
+                <div class="faq-content">
+                    If you lower the voltage, you reduce the force pushing electrons. The switches open slower. If they
+                    open too slow, they might not finish switching before the next clock cycle hits. The computer will
+                    read a "0" when it should have been a "1" (because it was only half-full), and your system will
+                    crash (Blue Screen).
+                </div>
+            </details>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch00.html" class="footer-link"><span class="small-arrow">←</span> 00. The Lie</a>
+            <a href="ch02.html" class="footer-link">02. Frozen Logic <span class="small-arrow">→</span></a>
+        </div>
+
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 31: Divide and Suffer — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 31</span>
+            <h1>Divide and Suffer</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In Chapter 30, we met the Landlord (OS) who steals our time.
+            </p>
+            <p>
+                But usually, we are not the only tenant. There are thousands of threads—Browser tabs, Electron apps,
+                Database workers—all screaming for the CPU.
+            </p>
+            <p>
+                The OS must stifle this screaming. It uses a <strong>Scheduler</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Illusion of Simultaneity</h2>
+            <p>
+                If you have 1 Core and 4 Threads, you are not running 4 things at once.
+            </p>
+            <p>
+                <strong>Threads do not run in parallel. Cores run in parallel. Threads compete.</strong>
+            </p>
+            <p>
+                You are running 1 thing, then pausing it, then running the next thing...
+            </p>
+            <p>
+                This is <strong>Time Slicing</strong>. It creates the illusion of parallelism. But the math is brutal.
+            </p>
+            <p>
+                If 4 threads want the CPU, each thread gets (at most) 25% of reality. Plus, you pay the tax of switching
+                between them.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Oversubscription = Latency. 4 Threads = 1/4 Speed.
+            </div>
+            <div id="sim-ch31" class="sim-embed" data-scenario="scheduler-rr" data-title="Lab 31: The Queue">
+                <!-- Injected by SchedulerRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Play:</strong> Watch the Core (Circle) rotate between threads.
+                <br>
+                2. <strong>Observe:</strong> Look at how slowly the progress bars move. While Thread A runs, B, C, and D
+                are frozen.
+                <br>
+                3. <strong>Switching:</strong> Notice the "Red" flash. That is wasted time.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Priority Inversions</h2>
+            <p>
+                What if Thread A holds a lock that Thread B needs?
+            </p>
+            <p>
+                If the Scheduler pauses A to let C run, B is stuck waiting for A, which is waiting for the Scheduler.
+            </p>
+            <p>
+                The system deadlocks not because of logic, but because of <strong>scheduling luck</strong>.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Why is Node.js (Single Threaded) often faster?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because it avoids the fight. By staying on one thread, it never context switches (for logic). It
+                        keeps the cache warm. It processes events sequentially, which matches the physics of a single
+                        core.
+                    </p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>Does `sleep(1ms)` actually sleep for 1ms?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. It creates a "soft timer." When 1ms is up, the OS puts your thread back in the <strong>Run
+                            Queue</strong>. But if 100 other threads are ahead of you, you might wait 10ms or 100ms
+                        before you actually run. Sleep is a request, not a guarantee.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>We are slicing Time.</strong></p>
+            <p>
+                The Scheduler manages the "When". It ensures everyone gets a turn.
+            </p>
+            <p>
+                But programs also need "Where". They need memory. And just like CPU time, memory is a finite resource
+                that must be lied about.
+            </p>
+            <p>
+                It is time to fracture Space.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch30.html" class="footer-link">&laquo; Ch30: Entropy Always Wins</a>
+            <span class="nav-separator">|</span>
+            <a href="ch32.html" class="footer-link disabled">Ch32: The Page Is the Atom &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

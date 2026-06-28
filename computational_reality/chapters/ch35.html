@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 35: Decode Is Not Free — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 35</span>
+            <h1>Decode Is Not Free</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In Chapter 34, we fetched the bytes. We have <code>0x48 0x89 0xE5</code> sitting in the Fetch Buffer.
+            </p>
+            <p>
+                But the Execution Units (ALUs) don't speak x86. They speak a secret, simpler internal language called
+                <strong>Micro-ops (µops)</strong>.
+            </p>
+            <p>
+                Before anything runs, we must <strong>Translate</strong> content from the complex public language (ISA)
+                to the simple private language (µops). This happens in the Decoder.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Funnel</h2>
+            <p>
+                Modern CPUs are "Superscalar"—they can run 4, 6, or 8 things at once.
+            </p>
+            <p>
+                But the <strong>Decoder</strong> is often a narrow funnel. It might only be able to decode 4
+                instructions
+                per cycle.
+            </p>
+            <p>
+                If your instruction is "Simple" (like <code>add</code>), it flows through 1:1.
+                If it is "Complex" (like a string copy), it clogs the funnel, taking multiple cycles to explode into
+                component µops.
+            </p>
+            <p>
+                <strong>It doesn't matter how many ALUs you have.</strong> If the Decoder cannot feed them, they sit
+                idle. A starved backend looks identical to a slow CPU.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Throughput = Width / Complexity. CISC tax is real.
+            </div>
+            <div id="sim-ch35" class="sim-embed" data-scenario="decode-sim" data-title="Lab 35: The Funnel">
+                <!-- Injected by DecodeRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Add Simple:</strong> Fill the queue with Simple instructions (Green). Click "Clock Step".
+                Notice 4 move through at once. IPC = 4.0.
+                <br>
+                2. <strong>Add Complex:</strong> Fill the queue with Complex instructions (Red). Click "Clock Step".
+                Only
+                1 moves. The bottleneck is the translation logic. IPC = 1.0.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Micro-op Cache (µop Cache)</h2>
+            <p>
+                Since decoding is expensive (energy and time), modern CPUs cheat.
+            </p>
+            <p>
+                Once they decode a block of instructions into µops, they save the result in a secret cache called the
+                <strong>µop Cache</strong> (or DSB).
+            </p>
+            <p>
+                If you run a loop that fits in the µop Cache, you skip the Decoder entirely. You get "free" frontend
+                bandwidth. This is why small, hot loops are unreasonably fast.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Is ARM faster because it's RISC?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Partly. ARM instructions are fixed-width (usually 4 bytes) and simple. They are trivial to
+                        decode in parallel. x86 instructions are variable length (1 to 15 bytes)-finding where one ends
+                        and the next begins is a nightmare for the decoder.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>We have the µops.</strong></p>
+            <p>
+                The instructions are decoded. We know what they want to do.
+            </p>
+            <p>
+                But often, what they want to do depends on the future. "If X > 0, Jump here."
+            </p>
+            <p>
+                We can't wait for X to be calculated. We must guess.
+            </p>
+            <p>
+                It is time to look at the History Tables.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch34.html" class="footer-link">&laquo; Ch34: The Other Cache</a>
+            <span class="nav-separator">|</span>
+            <a href="ch36.html" class="footer-link disabled">Ch36: The History Tables &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

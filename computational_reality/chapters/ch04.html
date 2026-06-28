@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 04: Time Has Teeth — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 04</span>
+            <h1>Time Has Teeth</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In the previous chapter, we saw that addition takes time. The carry bit has to "ripple" through the
+                circuit. During this rippling process, the wires calculate intermediate, garbage values before settling
+                on the correct answer.
+            </p>
+            <p>
+                If we look at the answer too soon, we see chaos. To build a reliable machine, we must agree on
+                <em>when</em> to look.
+            </p>
+            <p>
+                We need a metronome. We need a <strong>Clock</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Agreement</h2>
+            <p>
+                The Clock is not just a timer. It is a <strong>contract</strong>. It slices time into discrete ticks.
+            </p>
+            <p>
+                <strong>Rule 1</strong>: You can do whatever messy physics you want <em>between</em> the ticks.
+                <br>
+                <strong>Rule 2</strong>: You must be finished and stable <em>before</em> the next tick arrives.
+            </p>
+            <p>
+                This leads to the fundamental device of memory: the <span class="term"
+                    data-tooltip="A circuit that captures the input value (D) only at a specific moment (Positive Edge of Clock).">D
+                    Flip-Flop</span> (or Latch). It captures a snapshot of the world only when the Clock goes from Low
+                to High (the "Rising Edge").
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency &uarr; (Wait for Clock) | Throughput &uarr; (Pipelining Possible) | Energy &uarr; (Constant
+                Switching) | Waste &uarr; (Waiting for Edge)
+            </div>
+            <div id="sim-ch04" class="sim-embed" data-scenario="clock-latch">
+                <!-- Injected by ClockRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> Toggle the Input (D). Notice that Output (Q) does NOT change immediately.
+                It only updates when the <strong>Clock</strong> ticks (Low to High).
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Other Side: Hold Time</h2>
+            <p>
+                Setup Time is about being stable before the clock edge.
+                Hold Time is about staying stable after it.
+            </p>
+            <p>
+                If data changes too quickly after the clock edge,
+                the latch can capture part of the old value and part of the new one.
+            </p>
+            <p>
+                This is why making logic faster can break a system.
+                Speed without coordination creates chaos.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Setup and Hold</h2>
+            <p>
+                This gives us safety, but it gives "Time" teeth.
+            </p>
+            <p>
+                If your logic (like the Ripple Adder) is too slow and the signal is still changing when the Clock ticks,
+                the Latch will try to capture a moving target. It might capture a 0, a 1, or enter a zombie state called
+                <strong>Metastability</strong>.
+            </p>
+            <p>
+                The time the signal must be stable <em>before</em> the clock ticks is called <span class="term"
+                    data-tooltip="Usefulness: How long data must be stable BEFORE the clock edge.">Setup Time</span>. If
+                you violate this, your computer crashes. This is why overclocking kills stability—you are speeding up
+                the metronome until the logic can't keep up.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why is the clock speed limited?</summary>
+                <div class="faq-answer">
+                    <p>
+                        The clock speed is limited by the <strong>Critical Path</strong> (from Ch03). The clock period
+                        must be longer than the slowest logic path in the CPU + the Setup Time of the receiving latch.
+                        If you run faster than that, signals won't reach the destination in time.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can we build a computer without a clock?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Yes, these are called <strong>Asynchronous Circuits</strong>. They use "handshake" signals
+                        (Request/Acknowledge) instead of a global rhythm. They are more power-efficient but notoriously
+                        difficult to design and debug because you face race conditions everywhere.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is Metastability?</summary>
+                <div class="faq-answer">
+                    <p>
+                        It is the electronic equivalent of a coin landing on its edge. If a latch samples a signal
+                        exactly when it is switching (0.5V?), the internal feedback loop gets confused. It may hover in
+                        the middle voltage for a long time before randomly settling to 0 or 1. This can propagate errors
+                        through the system.
+                    </p>
+                    <p>
+                        <strong>Given infinite time, metastability will occur. Engineers design systems so it resolves
+                            before it matters.</strong>
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        Thinking time is continuous. In a CPU, time is discrete. Nothing exists "between" ticks. If you
+                        try
+                        to read a sensor or a signal faster than the clock rate, you will see garbage or miss events
+                        entirely. This is called the <strong>Nyquist Limit</strong>.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+
+        <div class="hard-ending">
+            <p><strong>This works — until we scale it.</strong> A global clock is a tyrant that forces the fastest
+                component
+                to wait for the slowest.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch03.html" class="footer-link">&laquo; Ch03: Numbers That Betray</a>
+            <span class="nav-separator">|</span>
+            <a href="ch05.html" class="footer-link disabled">Ch05: Bits Mean Nothing &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registry of Systems — Jeevan Naidu</title>
+  <meta name="description" content="A complete dossier registry of systems, code tools, and computational books.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="projects.html" class="nav-link active">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="episteme-lab.html" class="nav-link">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+                <a href="contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+        <a href="https://nirukti.org" target="_blank" class="nav-link">
+          <span class="lang-en">Nirukti</span>
+          <span class="lang-sa">निरुक्ति</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+    <main>
+      <section class="mb-lg">
+        <h1>
+          <span class="lang-en">Registry of Systems</span>
+          <span class="lang-sa">तन्त्रप्रणालीनां पञ्जिका</span>
+        </h1>
+        <p class="marginal-note">
+          <span class="lang-en">Immutable systems software, logical reasoning solvers, and digital archives compiled over development cycles.</span>
+          <span class="lang-sa">विकासचक्रेषु निर्मितानां तन्त्रप्रणालीनां, तार्किकशोधकानां, सङ्गणकीयलेखानां च सङ्ग्रहः।</span>
+        </p>
+      </section>
+
+      <!-- Category Filter Bar -->
+      <div class="filter-bar">
+        <button class="btn btn-primary filter-btn" onclick="filterCategory('all', this)">
+          <span class="lang-en">all</span>
+          <span class="lang-sa">सर्वम्</span>
+        </button>
+        <button class="btn filter-btn" onclick="filterCategory('reasoning', this)">
+          <span class="lang-en">reasoning systems</span>
+          <span class="lang-sa">तर्कप्रणाल्यः</span>
+        </button>
+        <button class="btn filter-btn" onclick="filterCategory('systems', this)">
+          <span class="lang-en">systems software</span>
+          <span class="lang-sa">तन्त्रप्रणाल्यः</span>
+        </button>
+        <button class="btn filter-btn" onclick="filterCategory('archives', this)">
+          <span class="lang-en">archives & books</span>
+          <span class="lang-sa">सङ्ग्रहाः ग्रन्थाश्च</span>
+        </button>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="card-grid" id="projects-grid">
+        
+        <!-- Episteme -->
+        <div class="project-card" data-category="reasoning" onclick="window.location='project.html?id=episteme'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_EPISTEME</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=episteme" onclick="event.stopPropagation();">
+                <span class="lang-en">Episteme Logic Engine</span>
+                <span class="lang-sa">एपिस्टीमी-तर्कतन्त्रम्</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">A proof-carrying symbolic architecture separating language parsing from defeasible logical comparative resolution.</span>
+              <span class="lang-sa">प्राकृतिकभाषाविश्लेषणं तर्काद् पृथक्कृत्य अपूरणीयतर्कस्य प्रतीकात्मकप्रमाणरचना।</span>
+            </p>
+          </div>
+          <div class="tag-container">
+            <span class="tag">Active Build</span>
+            <span class="tag">Reasoning</span>
+          </div>
+        </div>
+
+        <!-- Nirukti -->
+        <div class="project-card" data-category="archives" onclick="window.location='project.html?id=nirukti'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">ARC_NIRUKTI</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=nirukti" onclick="event.stopPropagation();">
+                <span class="lang-en">Nirukti Archival Platform</span>
+                <span class="lang-sa">निरुक्ति-सङ्गणकीयसङ्ग्रहः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">Digital serialization formats encoding structural constraints to verify classical Sanskrit textual invariants.</span>
+              <span class="lang-sa">संस्कृतग्रन्थानां संरचनात्मकसीमाः सत्यापयितुं अपरिवर्तनीयलेखाप्रारूपम्।</span>
+            </p>
+          </div>
+          <div class="tag-container">
+            <span class="tag">Research</span>
+            <span class="tag">Sanskrit</span>
+          </div>
+        </div>
+
+        <!-- Computational Reality -->
+        <div class="project-card" data-category="archives" onclick="window.location='project.html?id=computational-reality'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">BK_REALITY</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=computational-reality" onclick="event.stopPropagation();">
+                <span class="lang-en">Computational Reality</span>
+                <span class="lang-sa">सङ्गणकीयवास्तविकता</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">A bottom-up interactive book investigating the physical and logic limits of hardware gates up to OS operating layers.</span>
+              <span class="lang-sa">यन्त्रद्वारेभ्यः प्रचालनतन्त्रपर्यन्तं भौतिकतार्किकसीमासु रचनात्मकमन्तरक्रियात्मकं पुस्तकम्।</span>
+            </p>
+          </div>
+          <div class="tag-container">
+            <span class="tag">Book</span>
+            <span class="tag">Interactive</span>
+          </div>
+        </div>
+
+        <!-- Cpp Notebook -->
+        <div class="project-card" data-category="systems" onclick="window.location='project.html?id=cpp-notebook'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_CPP_NOTEBOOK</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=cpp-notebook" onclick="event.stopPropagation();">
+                <span class="lang-en">Cpp Notebook</span>
+                <span class="lang-sa">सी++ सङ्गणिकापुस्तिका</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">Interactive C++ computational notebook compiling code blocks cleanly.</span>
+              <span class="lang-sa">सी-प्लस-प्लस सङ्गणकखण्डानां सुचारुरूपेण सङ्कलनकारि साधनम्।</span>
+            </p>
+          </div>
+          <div class="tag-container">
+            <span class="tag">Notebook</span>
+            <span class="tag">C++</span>
+          </div>
+        </div>
+
+        <!-- Vistara -->
+        <div class="project-card" data-category="systems" onclick="window.location='project.html?id=vistara'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">MEM_VISTARA</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=vistara" onclick="event.stopPropagation();">
+                <span class="lang-en">Vistara Spatial Allocator</span>
+                <span class="lang-sa">विस्तारा-स्मृतिनियामकः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">High-performance spatial memory allocator tracking provenance and latency boundaries across hardware layers.</span>
+              <span class="lang-sa">स्मृतिस्थानानां वेगयुक्तं वितरणं कुर्वन् लैटेंसी-सीमासु कार्यकारि स्मृतिनियामकसाधनम्।</span>
+            </p>
+          </div>
+          <div class="tag-container">
+            <span class="tag">Systems</span>
+            <span class="tag">C++</span>
+          </div>
+        </div>
+
+        <!-- Invariant -->
+        <div class="project-card" data-category="reasoning" onclick="window.location='project.html?id=invariant'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_INVARIANT</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=invariant" onclick="event.stopPropagation();">
+                <span class="lang-en">Invariant Logic Solver</span>
+                <span class="lang-sa">इन्वेरियण्ट्-सीमाशोधकः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">Verifiable constraints solver enforcing assertions and logical limits on neural network generative models.</span>
+              <span class="lang-sa">तार्किकसीमाः सत्याप्य जनरेटिव-मॉडल्स्-उपरि नियमबन्धनकारि तर्कतन्त्रम्।</span>
+            </p>
+          </div>
+          <div class="tag-container">
+            <span class="tag">Logic</span>
+            <span class="tag">Constraints</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scroll triggered self-drawing Pushpika signature divider -->
+      <div class="signature-divider">
+        <canvas data-motif="kolam-sig" width="320" height="120" style="display: block; margin: 2.5rem auto 1.5rem; max-width: 100%; height: auto;" aria-label="Procedural Pushpika Signature Divider"></canvas>
+      </div>
+
+    </main>
+
+        <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+
+    function filterCategory(category, button) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('btn-primary');
+      });
+      button.classList.add('btn-primary');
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const params = new URLSearchParams(window.location.search);
+      const filter = params.get('filter');
+      if (filter) {
+        const matchingBtn = Array.from(document.querySelectorAll('.filter-btn')).find(btn => 
+          btn.textContent.toLowerCase().includes(filter.toLowerCase())
+        );
+        if (matchingBtn) {
+          matchingBtn.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

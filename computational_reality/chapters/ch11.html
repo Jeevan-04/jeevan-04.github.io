@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 11: The Cache Line — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 11</span>
+            <h1>The Cache Line</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In the hierarchy, we saw that accessing RAM is slow. To survive, the CPU uses a trick: it never fetches
+                just what you ask for.
+            </p>
+            <p>
+                If you ask for 1 Byte, the CPU will fetch 64 Bytes.
+            </p>
+            <p>
+                This block is called a <strong>Cache Line</strong>. It is the atomic unit of memory transfer. You cannot
+                negotiate this. You take the whole line, or you take nothing.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Granularity Tax</h2>
+            <p>
+                This mechanism creates a stark physical reality: **Spatial Locality is not optional.**
+            </p>
+            <p>
+                If you use only 1 byte out of that 64-byte line, you have wasted 63 bytes of bandwidth. You have clogged
+                the memory bus with garbage. Every wasted byte steals bandwidth from something that mattered. This is
+                called "Poor Utilization."
+            </p>
+            <p>
+                This is why Linked Lists die. Each node might be 16 bytes, but it pulls in a fresh 64-byte line from a
+                random location. You are paying for 4x the data you actually need.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Latency &darr; (Line Hit) | Throughput &uarr; (64 Bytes/Cycle) | Energy &uarr; (Over-fetch) | Waste
+                &uarr;&uarr; (Unused Slots)
+            </div>
+            <div id="sim-ch11" class="sim-embed" data-scenario="cache-grid">
+                <!-- Injected by CacheGridRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Read Array (Stride 1):</strong> We need 4 numbers. They fit in 1 Line. Waste is low.
+                <br>
+                2. <strong>Read List (Stride 16):</strong> We need 4 numbers. They are scattered. We load 4 full lines.
+                <strong>Waste is massive.</strong>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Betrayal</h2>
+            <p>
+                You wrote code that looked efficient. You allocated only what you needed. But the hardware betrayed you.
+            </p>
+            <p>
+                Because of the Cache Line, adding a single boolean to a class can trigger a performance cliff if it
+                pushes the structure slightly over the 64-byte boundary, forcing a second fetch.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Can’t I request fewer than 64 bytes?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. The memory subsystem does not understand your intent. It moves cache lines or nothing.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>If cache lines cause waste, why not shrink them?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Smaller lines increase metadata overhead and bus traffic. You trade one kind of waste for
+                        another. There is no free configuration — only compromises.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Isn’t overfetching bad for power?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Yes. Cache lines trade energy for latency hiding. Mobile CPUs suffer the most from bad locality.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why does adding a small field to a struct sometimes kill performance?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because crossing a cache-line boundary doubles fetches. Your code didn’t get slower — the
+                        hardware bill doubled.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>What programmers usually get wrong here</summary>
+                <div class="faq-answer">
+                    <p>
+                        They optimize memory size instead of memory shape. The machine doesn’t care how clever your
+                        compression is if access stays scattered.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>This works — until the CPU starts guessing.</strong> We are fetching blocks. But the CPU gets
+                bored waiting for you to ask. It starts fetching things you <em>didn't</em> ask for.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch10.html" class="footer-link">&laquo; Ch10: The Hierarchy</a>
+            <span class="nav-separator">|</span>
+            <a href="ch12.html" class="footer-link">Ch12: The Watcher &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

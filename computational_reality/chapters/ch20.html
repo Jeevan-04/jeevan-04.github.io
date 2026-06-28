@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 20: The Factory (Pipeline) — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 20</span>
+            <h1>The Factory (The Pipeline)</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                Memory taught us that distance hurts. Data structures taught us that shape matters.
+            </p>
+            <p>
+                Now we enter the heart of the machine: The CPU.
+            </p>
+            <p>
+                The CPU exists for one reason only: <strong>to lie about time.</strong>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Assembly Line</h2>
+            <p>
+                A CPU is not a thinker. It is a factory assembly line.
+            </p>
+            <p>
+                It breaks every instruction into 5 distinct stations (Stages):
+            </p>
+            <ol>
+                <li><strong>Fetch (IF):</strong> Get the bytes from memory.</li>
+                <li><strong>Decode (ID):</strong> Figure out what they mean.</li>
+                <li><strong>Execute (EX):</strong> Do the math.</li>
+                <li><strong>Memory (MEM):</strong> Read/Write to RAM.</li>
+                <li><strong>Writeback (WB):</strong> Save result to register.</li>
+            </ol>
+            <p>
+                If we did these one at a time, a 3GHz CPU would only run at 600MHz effective speed. This is
+                <strong>Scalar</strong> execution. It is stupid.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Throughput &uarr;&uarr;&uarr; (Parallelism) | Latency &harr; (Unchanged) | Complexity &uarr; (Hazards)
+            </div>
+            <div id="sim-ch20" class="sim-embed" data-scenario="pipeline-factory" data-title="Lab 20: The Wave">
+                <!-- Injected by PipelineRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> Compare <strong>Scalar</strong> vs <strong>Pipelined</strong>.
+                <br>
+                In <strong>Scalar</strong> mode, we handle 1 item at a time. The factory is empty 80% of the time.
+                <br>
+                In <strong>Pipelined</strong> mode, all 5 stations work at once. We finish 1 instruction every cycle,
+                even though each one takes 5 cycles to build.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Throughput vs Latency</h2>
+            <p>
+                This is the critical distinction in modern computing.
+            </p>
+            <ul>
+                <li><strong>Latency:</strong> How long it takes to execute <em>one</em> instruction (5 cycles).</li>
+                <li><strong>Throughput:</strong> How many instructions we finish <em>per cycle</em> (1 IPC).</li>
+            </ul>
+            <p>
+                A slow instruction doesn't necessarily slow the CPU down — as long as it keeps moving. The pipeline
+                hides the cost.
+            </p>
+            <p>
+                But notice the metric: <strong>1 IPC</strong>. This is not a speed limit. It is a marketing lie
+                sustained by perfect conditions.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Three Ways a Pipeline Breaks</h2>
+            <p>
+                When the pipeline stalls, the factory doesn't slow down — <strong>it goes idle</strong>. A stalled
+                pipeline is silicon doing nothing at 3 billion cycles per second.
+            </p>
+            <p>Pipelines fail in exactly three ways (Hazards):</p>
+            <ol>
+                <li><strong>Data Hazards:</strong> You need a value that doesn't exist yet (Instruction B needs output
+                    of A).</li>
+                <li><strong>Control Hazards:</strong> You don't know which instruction comes next (Branches/Ifs).</li>
+                <li><strong>Structural Hazards:</strong> Two instructions want the same hardware at the same time.</li>
+            </ol>
+            <p>
+                Modern CPUs eliminate the third, suffer the first, and panic over the second.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why can't we just make the pipeline 100 stages deep?</summary>
+                <div class="faq-answer">
+                    <p>
+                        We tried that (Intel Pentium 4, "NetBurst", 31 stages). It failed.
+                    </p>
+                    <p>
+                        Deeper pipelines allow higher clock speeds, but they make <strong>Hazards</strong> much more
+                        expensive. If you predict a branch wrong in a 31-stage pipeline, you have to flush 31 stages of
+                        work. The penalty outweighs the speed.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Does the compiler know about this?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Yes. Compilers try to reorder your instructions to avoid Data Hazards (Static Scheduling). But
+                        the compiler cannot see <strong>Cache Misses</strong>. Only the hardware sees memory latency at
+                        runtime. That is why we need Chapter 21.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>Code is dependency.</strong> What happens when Instruction B needs Instruction A, but A hasn't
+                finished?</p>
+            <p>
+                At this point, a naïve CPU would wait. Modern CPUs refuse to wait.
+            </p>
+            <p>
+                Instead, they break your program apart, reorder it, and promise to put it back together before you
+                notice.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="../chapters/ch19.html" class="footer-link">&laquo; Ch19: Hierarchy</a>
+            <span class="nav-separator">|</span>
+            <a href="ch21.html" class="footer-link disabled">Ch21: Illusion of Order &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

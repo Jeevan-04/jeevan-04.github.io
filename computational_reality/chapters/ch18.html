@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 18: Probability (Hashes) — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 18</span>
+            <h1>Probability (Hashes)</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We have explored Order (Stack), Time (Queue), and Fragmentation (List). Now we embrace
+                <strong>Chaos</strong>.
+            </p>
+            <p>
+                The Hash Table is the greatest trick in computer science. It promises O(1) access to any data, anywhere,
+                instantly.
+            </p>
+            <p>
+                It achieves this by replacing structure with <strong>Math</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Speed with Betrayal</h2>
+            <p>
+                To find data instantly, we must know exactly where it is. We use a Hash Function to turn a Key (string)
+                into an Address (integer).
+            </p>
+            <p>
+                This function is designed to be chaotic. It scatters data across memory to avoid collisions. <strong>It
+                    maximizes local unpredictability.</strong>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Hidden Variable: Load Factor</h2>
+            <p>
+                Hash Tables are not O(1) by default. They are O(1) <em>only if sparsity is maintained</em>.
+            </p>
+            <p>
+                The Load Factor (&alpha;) is the ratio: <strong>items / buckets</strong>.
+            </p>
+            <p>
+                As &alpha; approaches 1:
+            </p>
+            <ul>
+                <li>Collisions explode</li>
+                <li>Linear probing turns into linear scanning</li>
+                <li>Cache behavior collapses</li>
+            </ul>
+            <p>
+                Hash Tables are fast because they waste space. Space is the bribe paid to probability.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Worst Case Is Real</h2>
+            <p>
+                Hash Tables have a worst case of O(N). This is not academic.
+            </p>
+            <p>
+                If an attacker controls the keys, they can force every value into the same bucket. Your O(1) table
+                becomes a linked list.
+            </p>
+            <p>
+                This is why modern languages randomize hash seeds. They are defending against probability becoming
+                weaponized <em>against you</em>.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Cache &darr; (Random Jumps) | Prefetch &darr;&darr;&darr; (Disabled) | Entropy &uarr;&uarr;&uarr;
+                (Maximized)
+            </div>
+            <div id="sim-ch18" class="sim-embed" data-scenario="hash-entropy" data-title="Lab 18: Entropy vs Locality">
+                <!-- Injected by HashRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong> Compare <strong>Linear Probing</strong> (Scanning) vs <strong>Separate
+                    Chaining</strong> (Pointers).
+                <br>
+                Probing keeps data in the array (Cache Friendly). Chaining creates a Linked List (Cache Killer). Modern
+                CPUs prefer Probing.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Four Lenses</h2>
+            <p>
+                Let's audit the Hash Table.
+            </p>
+            <ul>
+                <li><strong>Cache Locality (The Trade):</strong> To get O(1) logical access, we accept O(1)
+                    <em>random</em> physical access. We jump into the dark. If we collide, <strong>Linear
+                        Probing</strong> saves us by scanning neighbors (spatial locality). <strong>Chaining</strong>
+                    kills us by chasing pointers (randomness on top of randomness).
+                </li>
+                <li><strong>TLB Pressure (High):</strong> Because hashes scatter data, they touch many pages. Large hash
+                    tables thrash the TLB.</li>
+                <li><strong>Prefetching (Dead):</strong> The hardware prefetcher relies on patterns (1, 2, 3...). A
+                    specific goal of hashing is to destroy patterns. The watcher is blind.</li>
+                <li><strong>Coherence (Nightmare):</strong> Resizing a hash table requires moving every single item.
+                    This stalls the world. Writes are globally disruptive.</li>
+            </ul>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Why is Linear Probing faster if it searches?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Searching 10 slots in a contiguous CPU Cache Line is faster than fetching 1 pointer from main
+                        RAM. <strong>Math:</strong> 10 * 1 cycle < 1 * 200 cycles. </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why do we call it "Weaponized Randomness"?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because precise order is slow (requires sorting). Precise structure is slow (requires pointers).
+                        Randomness allows us to be lazy. We let probability do the work of organization.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why not use Hash Tables everywhere?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because they destroy predictability. Hash Tables are fast on average, but terrible for iteration
+                        in order, range queries, real-time systems, and latency-sensitive paths.
+                    </p>
+                    <p>
+                        They trade guarantees for probability. Sometimes that trade is unacceptable.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>The Cost of resizing</summary>
+                <div class="faq-answer">
+                    <p>
+                        When the table fills, we must double it. This is not just a copy; we must
+                        <strong>re-hash</strong> every key. It is a catastrophic event for latency. This is why "Game
+                        Loops" never use dynamic Hash Tables.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>We have traded order for speed.</strong> Probability is fast, but it cannot reason. To reason, we
+                must impose structure again.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch17.html" class="footer-link">&laquo; Ch17: Fragmentation</a>
+            <span class="nav-separator">|</span>
+            <a href="ch19.html" class="footer-link disabled">Ch19: Hierarchy &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

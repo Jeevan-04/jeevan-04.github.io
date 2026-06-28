@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>00. The Lie - Computational Reality — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <span class="chapter-subtitle">PART 0 — THE PREAMBLE</span>
+        <h1>The Lie</h1>
+
+        <p>
+            The map you were given is incomplete.
+        </p>
+
+        <p>
+            You were taught that computers are mathematical machines. You were told that <code>a + b</code> is an
+            addition, that <code>array[i]</code> is a lookup, and that algorithms are abstract recipes for truth. You
+            were led to believe that Big-O notation describes the speed of code, and that complexity is a measure of
+            logic.
+        </p>
+
+        <p>
+            The map is useful, but it hides the cost.
+        </p>
+
+        <p>
+            A computer is not a math machine. It is a <strong>physics engine</strong>. It is a dense city of billions of
+            microscopic switches, screaming with electricity, fighting against heat, capacitance, and the speed of
+            light. At any moment, a computer is nothing more than its <strong>State</strong>: the contents of its
+            memory,
+            registers, and wires. Every line of code you write is a request to evolve this state over time.
+        </p>
+
+        <div class="box box-why">
+            <span class="box-label">The Reality Gap</span>
+            <p>
+                When you write <code>int a = 5;</code> in C++ or Java, you imagine a clean integer sitting in a box.
+                In pathological cases, that simple assignment can trigger a page fault, stall a pipeline for 300
+                cycles, summon
+                the operating system kernel, and heat up the silicon enough to throttle the clock speed. The "5" is
+                irrelevant. The cost was the movement.
+            </p>
+        </div>
+
+        <div class="box box-measure">
+            <span class="box-label">Simulation Contract</span>
+            <p>
+                The simulators in this book do not model exact voltages or specific chip layouts.
+                They model <strong>constraints, costs, and consequences</strong>.
+                If a simulator feels slow, wasteful, or unfair—that is the point.
+            </p>
+        </div>
+
+        <h2>The Map is Not the Territory</h2>
+
+        <p>
+            The reason performance bugs feel "magical" to most developers—why a loop becomes 10x slower just because you
+            iterated columns instead of rows—is because they are navigating with a map of "Logic" while walking through
+            a terrain of "Physics."
+        </p>
+        <p>
+            If you treat memory as a flat tape (Logic), you will never understand why a Linked List is slower than an
+            Array. If you treat branches as simple decisions, you will never understand why sorting an array makes
+            processing it faster.
+        </p>
+        <p>
+            In this book, we are not going to destroy the map. We are going to annotate it with
+            <strong>Physics</strong>.
+        </p>
+
+        <h2>Time is Currency</h2>
+        <p>
+            Nothing in a computer happens instantly. Every action consumes time.
+            Time is the currency of computation. We pay for logic with nanoseconds.
+        </p>
+
+        <div class="box box-negate">
+            <span class="box-label">The Four Ways Computation Fails</span>
+            <ul>
+                <li><strong>Distance:</strong> Moving data costs time (Latency).</li>
+                <li><strong>Uncertainty:</strong> Guessing wrong costs time (Branch Misprediction).</li>
+                <li><strong>Contention:</strong> Waiting for resources costs time (Queueing).</li>
+                <li><strong>Heat:</strong> Moving too fast destroys the hardware (Throttling).</li>
+            </ul>
+        </div>
+
+        <div class="box box-negate">
+            <span class="box-label">The Syllabus of Failure</span>
+            <p>
+                We will not study how things work. We will study why they break.
+            </p>
+            <p>
+                Throughout this book, we will measure time, waste, and waiting—not to optimize prematurely, but to
+                understand reality.
+            </p>
+            <p>
+                We will verify every truth by measuring it, and we will find that our software is constantly negotiating
+                a peace treaty with the hardware underneath it.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypothesis & Frequently Asked Questions</div>
+
+            <details class="faq-item">
+                <summary>Is Big-O Notation useless then?</summary>
+                <div class="faq-content">
+                    No. Big-O is critical for understanding <strong>Scaling</strong> (how code slows down as N grows).
+                    However, it tells you nothing about <strong>Latency</strong> (how fast it runs for a specific N). A
+                    Linked List is O(N) just like an Array, but the Array is often 10x faster due to Prefetching and
+                    Cache Locality. We study Physics to understand the constant factor.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Do I need to know Physics to write Python?</summary>
+                <div class="faq-content">
+                    To write it? No. To make it fast? Yes. Even in high-level languages like Python or JavaScript, the
+                    underlying hardware determines why some operations are slow. For example, knowing <em>why</em>
+                    `numpy` arrays are faster than Python lists (contiguous memory vs pointer chasing) is pure physics.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why "Physics Engine"? Why not just "Architecture"?</summary>
+                <div class="faq-content">
+                    "Architecture" implies a static blueprint. "Physics Engine" implies a dynamic, chaotic system with
+                    constraints. Modern CPUs reorder instructions, speculate on future branches, and throttle voltage
+                    dynamically. They behave more like fluid dynamics simulations than rigid logic machines.
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can't the Compiler fix all of this?</summary>
+                <div class="faq-content">
+                    Compilers are amazing, but they are conservative. They cannot change your data structures. If you
+                    choose a Linked List, the compiler cannot secretly turn it into an Array, because that would break
+                    your logic. The compiler can optimize <em>instructions</em>, but only you can optimize <em>memory
+                        layout</em>.
+                </div>
+            </details>
+        </div>
+
+        <p>
+            Welcome to the machine.
+        </p>
+
+        <div class="footer-nav">
+            <a href="../../index.html" class="footer-link"><span class="small-arrow">←</span> Home</a>
+            <a href="ch01.html" class="footer-link">01. The Switch <span class="small-arrow">→</span></a>
+        </div>
+
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

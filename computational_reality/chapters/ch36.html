@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 36: The History Tables — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 36</span>
+            <h1>The History Tables</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In Chapter 35, we saw that decoding is a funnel. To keep it full, we must fetch instructions
+                <em>before</em> we know if we need them.
+            </p>
+            <p>
+                This requires predicting the future. We call it "Branch Prediction," but a better name is
+                <strong>Pattern Recognition</strong>.
+            </p>
+            <p>
+                The CPU doesn't guess. It remembers.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Global History Register (GHR)</h2>
+            <p>
+                The CPU keeps a tiny diary of the last N branches you took.
+            </p>
+            <p>
+                If you took the last 3 branches (Taken, Taken, Taken), the GHR records <code>111</code>.
+            </p>
+            <p>
+                This register is used as an <strong>Index</strong> into a table of counters. It asks: "The last time we
+                saw the pattern <code>111</code>, what happened next?"
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Prediction is just a Hash Map. Key = History. Value = Likelihood.
+            </div>
+            <div id="sim-ch36" class="sim-embed" data-scenario="history-sim" data-title="Lab 36: The CPU Remembers">
+                <!-- Injected by HistoryRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>Pattern:</strong> Try alternating: Taken, Not Taken, Taken, Not Taken...
+                <br>
+                2. <strong>Watch GHR:</strong> See the bits shift (1, 0, 1, 0...).
+                <br>
+                3. <strong>Watch PHT:</strong> Notice how specific slots (like <code>1010</code>) turn Green (Taken) or
+                Red (Not Taken). The CPU is learning your specific oscillation.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Saturating Counter</h2>
+            <p>
+                Inside each table slot is a simple 2-bit counter.
+            </p>
+            <ul>
+                <li><strong>Strongly Taken (3)</strong></li>
+                <li><strong>Weakly Taken (2)</strong></li>
+                <li><strong>Weakly Not Taken (1)</strong></li>
+                <li><strong>Strongly Not Taken (0)</strong></li>
+            </ul>
+            <p>
+                This "Hysteresis" prevents the CPU from panicking after one outlier. It takes two wrong guesses to
+                change its mind completely.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Assumption</h2>
+            <p>
+                The History Tables work for one reason only:
+                the future usually looks like the past.
+            </p>
+            <p>
+                Loops repeat. Branches stabilize. Programs are boring.
+                The CPU exploits this boredom to run fast.
+            </p>
+            <p>
+                The moment your code stops being boring — when patterns disappear —
+                the predictor collapses.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Why does Randomness destroy performance?</summary>
+                <div class="faq-answer">
+                    <p>
+                        If your data is truly random (e.g., sorting random numbers), the GHR fills with random noise.
+                        The PHT slots are accessed chaotically. The counters never saturate. The predictor accuracy
+                        drops to 50%, and the pipeline flushes constantly.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>The CPU knows you.</strong></p>
+            <p>
+                It has learned your loops. It has memorized your data patterns.
+            </p>
+            <p>
+                But since this mechanism is deterministic, it can be exploited.
+            </p>
+            <p>
+                What happens when we write code specifically designed to poison this memory?
+            </p>
+            <p>
+                It is time to break the learning machine.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch35.html" class="footer-link">&laquo; Ch35: Decode Is Not Free</a>
+            <span class="nav-separator">|</span>
+            <a href="ch37.html" class="footer-link">Ch37: When Learning Breaks &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 29: When Structure Collapses — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 29</span>
+            <h1>When Structure Collapses</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                We have spent five chapters building structures to fight Latency.
+            </p>
+            <p>
+                Arrays for bandwidth. Binary Search for speed. Trees for insertion. Graphs for relationships.
+            </p>
+            <p>
+                But there is a physical limit that breaks them all: <strong>The Working Set</strong>.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cliff</h2>
+            <p>
+                Every algorithm works perfectly when N is small.
+            </p>
+            <p>
+                While your data fits in the Cache (L1/L2), random access is essentially free. You feel like a genius.
+                Your Graph Database is flying.
+            </p>
+            <p>
+                Then you add one more node. The Working Set exceeds the Cache Size.
+            </p>
+            <p>
+                <strong>Collapse.</strong>
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="box box-metric">
+                <strong>Physics Lens:</strong>
+                Fits in Cache = Magic. Spills to RAM = Reality.
+            </div>
+            <div id="sim-ch29" class="sim-embed" data-scenario="working-set" data-title="Lab 29: The Working Set">
+                <!-- Injected by ChaosRenderer -->
+            </div>
+            <div class="sim-caption">
+                <strong>Experiment:</strong>
+                <br>
+                1. <strong>N=8 (Safe):</strong> The entire universe fits in L1 Cache. Hit Rate is 100%. Latency is 1
+                cycle.
+                <br>
+                2. <strong>N=32 (Collapse):</strong> The universe is too big. We <strong>Trash</strong>. Old nodes are
+                evicted to RAM just before we need them again. Latency spikes to 100 cycles.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Lie of O(N)</h2>
+            <p>
+                Big-O notation tells you how operations grow with N.
+            </p>
+            <p>
+                It assumes that accessing <code>Data[0]</code> costs the same as accessing <code>Data[1,000,000]</code>.
+            </p>
+            <p>
+                It is wrong.
+            </p>
+            <p>
+                There is a cliff where "Constant Time" becomes "Latency Time". In modern computing, crossing this cliff
+                is often the only optimization that matters.
+            </p>
+        </div>
+
+        <div class="hard-ending">
+            <p><strong>Part VI Conclusion.</strong></p>
+            <p>
+                We tried to impose Order (Sorting, Linking, Mapping) on a machine built for Chaos (Electricity).
+            </p>
+            <p>
+                We found that <strong>Bandwidth</strong> is king, <strong>Latency</strong> is the enemy, and
+                <strong>Locality</strong> is the only salvation.
+            </p>
+            <p>
+                But who manages this memory? Who decides what lives in the Cache and what dies in RAM?
+            </p>
+            <p>
+                It is time to meet the Landlord.
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+            <details class="faq-item">
+                <summary>Can't we just buy more RAM to prevent Thrashing?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Adding RAM fixes <strong>Capacity</strong> (Disk->RAM thrashing) but does not fix
+                        <strong>Latency</strong> (RAM->Cache thrashing). If your Working Set is 1GB, it fits in RAM, but
+                        it doesn't fit in L3 Cache (usually < 50MB). You will still thrash the cache, suffering constant
+                            Latency penalties. </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch28.html" class="footer-link">&laquo; Ch28: Why Distance Lies</a>
+            <span class="nav-separator">|</span>
+            <a href="ch30.html" class="footer-link">Ch30: Entropy Always Wins &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

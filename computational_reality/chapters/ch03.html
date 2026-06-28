@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 03: Numbers That Betray — Jeevan Naidu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/simulator.css">
+
+  </head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="../../index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="../../about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="../../projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="../../garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="../../episteme-lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="../../contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-06-28</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०६-२८</span>
+      </div>
+    </div>
+
+
+    <div class="layout-split" style="margin-block-start: var(--spacing-lg);">
+       <aside class="toc-sidebar" id="book-sidebar">
+          <!-- Injected by JS -->
+       </aside>
+       <main class="content-area">
+          <div class="book-content">
+            
+        <div class="chapter-header">
+            <span class="chapter-number">Chapter 03</span>
+            <h1>Numbers That Betray</h1>
+        </div>
+
+        <div class="prose">
+            <p>
+                In the previous chapter, we built a single <span class="term"
+                    data-tooltip="A circuit that adds two bits and a carry-in to produce a sum and a carry-out.">Full
+                    Adder</span>. It could add 1 + 1 to get 2 (`10`). But 2 is a small number. To build a universe, we
+                need larger numbers.
+            </p>
+            <p>
+                We do this by chaining adders together. We wire the <span class="term"
+                    data-tooltip="The 'overflow' bit from a lower column that must be added to the next column.">Carry
+                    Out</span> of one adder to the <span class="term"
+                    data-tooltip="The carry received from the previous lower column.">Carry In</span> of the next. This
+                creates a chain of dependencies.
+            </p>
+            <p>
+                But this chain reveals a terrifying truth: <strong>Numbers are Finite.</strong>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>The Cliff</h2>
+            <p>
+                In mathematics, the number line is infinite. You can always add 1.
+                <br>
+                In a computer, a number is just a row of $N$ wires. If you have 4 wires, you can represent 16 states (0
+                to 15).
+            </p>
+            <p>
+                What happens if you have the number 15 (`1111`) and you add 1?
+            </p>
+            <p>
+                The math says 16 (`10000`). But we only have 4 wires. The 5th bit (the 16) has nowhere to go. It falls
+                off the edge of the universe. The result wraps around to <strong>0</strong> (`0000`).
+            </p>
+            <p>
+                The number line is not a line. It is a circle. Hardware integers do not implement \(\mathbb{Z}\) (the
+                integers). They implement arithmetic modulo \(2^N\). This means every operation silently wraps around.
+            </p>
+            <p>
+                This wrap-around is called <strong>Overflow</strong>. It is not a hardware error. The hardware did
+                exactly what it was designed to do. The error is assuming the math was infinite.
+            </p>
+        </div>
+
+        <div class="simulator-container">
+            <div id="sim-ch03" class="sim-embed" data-scenario="ripple-adder">
+                <!-- Injected by RippleRenderer -->
+            </div>
+            <div class="sim-caption">
+                Set Input A to 15 (1111) and Input B to 1 (0001). Observe the "Ripple" of the carry bit, and then
+                observe the Result. Where did the value go?
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Ripple Delay</h2>
+            <p>
+                Look closely at the simulator when you change a low bit (like bit 0). The value doesn't update instantly
+                across the whole chain.
+            </p>
+            <p>
+                The Carry bit must be calculated by the first adder before it can be sent to the second. The second
+                needs it before the third.
+            </p>
+            <p>
+                This carry chain is the first time we encounter a fundamental enemy of computation:
+                <strong>Waiting</strong>.
+            </p>
+            <p>
+                This is called <strong>Ripple Delay</strong>. If you make your number 64 bits wide, you have to wait for
+                the carry to ripple through 64 gates. Because addition sits on the critical path of almost every
+                instruction, its delay limits the maximum clock speed of the entire CPU.
+            </p>
+            <p>
+                <em>(Note: Signed numbers are not stored with a sign bit and magnitude. They are encoded using a trick
+                    called Two’s Complement, which makes subtraction cheap but overflow even more subtle. We will
+                    explore this later.)</em>
+            </p>
+        </div>
+
+        <div class="faq-section">
+            <div class="faq-title">Hypotheses</div>
+
+            <details class="faq-item">
+                <summary>Is overflow undefined behavior or defined behavior?</summary>
+                <div class="faq-answer">
+                    <p>
+                        In hardware, overflow is <strong>always defined</strong>: it is wraparound modulo \(2^N\). In
+                        software, languages choose what to do. Unsigned integers in C/C++ wrap by definition. Signed
+                        integers in C/C++ invoke "undefined behavior" so compilers can optimize aggressively. The
+                        hardware is honest; the language chooses the rules.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why is addition so important compared to other operations?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because almost everything reduces to addition. Subtraction is addition. Multiplication is
+                        repeated addition. Address calculation is addition. Loop counters are addition. If addition is
+                        slow, the entire machine is slow.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do CPUs avoid ripple delay?</summary>
+                <div class="faq-answer">
+                    <p>
+                        They cheat using Carry Lookahead, Carry Select, and Prefix Adders. These circuits trade area and
+                        power for speed by predicting carry bits in parallel instead of waiting for them to ripple.
+                        Faster addition costs more silicon and more energy.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why don't we just add more wires?</summary>
+                <div class="faq-answer">
+                    <p>
+                        We do! We went from 8-bit to 64-bit. But every wire costs physical space and adds capacitance.
+                        Does this mean larger integers are always worse? Not always. Modern CPUs optimize adders so
+                        32-bit and 64-bit adds often take the same architectural time. But physically, the cost still
+                        exists and shows up in power and heat.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why does overflow cause security bugs?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Because memory sizes and pointer arithmetic use integers. If a size calculation overflows, a
+                        program may allocate too little memory and then write past the end, corrupting memory. Many
+                        exploits begin with a single overflow.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is floating-point any better?</summary>
+                <div class="faq-answer">
+                    <p>
+                        No. Floating-point has more ways to betray you: rounding, NaNs, infinities, and precision loss.
+                        It avoids overflow in some cases, but introduces approximation error instead. You trade one form
+                        of betrayal for another.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is this why Pac-Man glitches at level 256?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Exactly. Pac-Man used an 8-bit integer for the level number. Max value is 255. Level 256 wraps
+                        to 0. The game logic breaks because it wasn't designed for that state, resulting in the famous
+                        "Kill Screen".
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do Python/Ruby handle huge numbers?</summary>
+                <div class="faq-answer">
+                    <p>
+                        They implementation "Arbitrary Precision Integers" (BigInts) in software, linking multiple
+                        blocks together. This makes math infinite, but <strong>100x slower</strong> than raw hardware
+                        addition.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <div class="footer-nav">
+            <a href="ch02.html" class="footer-link">&laquo; Ch02: Frozen Logic</a>
+            <span class="nav-separator">|</span>
+            <a href="ch04.html" class="footer-link disabled">Ch04: Time Has Teeth &raquo;</a>
+        </div>
+    
+          </div>
+       </main>
+    </div>
+    
+    
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="margin-block-end: var(--spacing-sm);">
+        <a href="mailto:njeevan0406@gmail.com" class="text-link">njeevan0406@gmail.com</a>
+        <span style="margin: 0 var(--spacing-xs); color: var(--color-sandstone);">|</span>
+        <a href="https://github.com/Jeevan-04" class="text-link" target="_blank" rel="noopener">github.com/Jeevan-04</a>
+      </div>
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+        <span style="margin: 0 var(--spacing-xs);">|</span>
+        <span>Est. 2023</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../../js/archive.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+  </script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

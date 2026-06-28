@@ -1,0 +1,105 @@
+/* Layout for Books and Labs with Floating Index */
+.layout-split {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.content-area {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.toc-sidebar {
+  position: fixed;
+  top: 25%;
+  left: 0;
+  z-index: 100;
+  width: 40px;
+  max-height: 60vh;
+  overflow: hidden;
+  background: var(--bg-color, #fdfbf7);
+  border: 1px solid var(--color-sandstone-light);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.toc-sidebar:hover {
+  width: 320px;
+  overflow-y: auto;
+  padding-right: var(--spacing-sm); /* Add padding when expanded */
+}
+
+/* Container for the actual nav links */
+.toc-sidebar-inner {
+  padding: var(--spacing-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  min-width: 280px;
+}
+
+.toc-sidebar:hover .toc-sidebar-inner {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.1s;
+}
+
+/* The vertical "Index" label */
+.toc-sidebar::before {
+  content: '☰ INDEX';
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--color-copper);
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.toc-sidebar:hover::before {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .toc-sidebar {
+    display: none; /* Hide floating sidebar on mobile, or keep it smaller */
+  }
+}
+
+/* Sidebar links stacking */
+.toc-sidebar .nav-group {
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-sidebar .nav-link {
+  display: block;
+  padding: 4px 0;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.toc-sidebar .nav-link:hover {
+  text-decoration: underline;
+}
+
+.toc-sidebar .nav-header {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-copper);
+}
