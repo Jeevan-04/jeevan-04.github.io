@@ -597,3 +597,19 @@
     border: 0;
   }
 }
+
+@media (max-width: 768px) {
+  code {
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+  mjx-container {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+  .paper-content p, .paper-content h1, .paper-content h2, .paper-content h3 {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+}
