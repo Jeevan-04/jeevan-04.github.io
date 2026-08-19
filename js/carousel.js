@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let position = 0;
-    let speed = 0.5; // pixels per frame
+    let speed = 1.5; // pixels per frame
     let isPaused = false;
     let isViewAll = false;
     let animationId;

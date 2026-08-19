@@ -264,104 +264,118 @@
         </div>
       </div>
 
-      <!-- PROJECT TIMELINE / JOURNEY -->
-      <h2 style="margin-block-start: var(--spacing-xl); font-family: var(--font-display); font-size: 1.5rem;">
-        <span class="lang-en">The Journey</span>
-        <span class="lang-sa">यात्राक्रमः</span>
-      </h2>
-      <p style="font-size: 0.95rem; margin-bottom: var(--spacing-lg); color: var(--color-sandstone);">
-        <span class="lang-en">A chronological ledger of software, research, and interactive experiments.</span>
-        <span class="lang-sa">तन्त्रांश-गवेषणा-प्रयोगाणां कालक्रमः।</span>
-      </p>
+      
 
-      <div class="timeline-ledger">
+<!-- Category Filter Bar -->
+      <div class="filter-bar">
+        <button class="btn btn-primary filter-btn" onclick="filterCategory('all', this)">
+          <span class="lang-en">all</span>
+          <span class="lang-sa">सर्वम्</span>
+        </button>
+        <button class="btn filter-btn" onclick="filterCategory('research', this)">
+          <span class="lang-en">research</span>
+          <span class="lang-sa">गवेषणा</span>
+        </button>
+        <button class="btn filter-btn" onclick="filterCategory('software', this)">
+          <span class="lang-en">software</span>
+          <span class="lang-sa">तन्त्रांशः</span>
+        </button>
+        <button class="btn filter-btn" onclick="filterCategory('archives', this)">
+          <span class="lang-en">archives</span>
+          <span class="lang-sa">सङ्ग्रहाः</span>
+        </button>
+        <button class="btn filter-btn" onclick="filterCategory('writing', this)">
+          <span class="lang-en">writing</span>
+          <span class="lang-sa">लेखनम्</span>
+        </button>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="card-grid" id="projects-grid">
         
-        <!-- The Beginning (Scratch) -->
-        <div class="timeline-node project-card" style="padding: var(--spacing-md); background: transparent; cursor: default;">
-          <div>
-            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">EARLY_DAYS</span>
-            <h3 style="margin-block-start: var(--spacing-xs);">
-              <span class="lang-en">Scratch: The Beginning</span>
-              <span class="lang-sa">प्रारम्भः</span>
-            </h3>
-            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">Where my journey started: creating stories and games visually in Scratch.</span>
-            </p>
-            <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin-top: var(--spacing-md);">
-              <iframe src="https://scratch.mit.edu/projects/889355551/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen style="max-width: 100%; border: 1px solid var(--color-sandstone-light);"></iframe>
-              <iframe src="https://scratch.mit.edu/projects/891691166/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen style="max-width: 100%; border: 1px solid var(--color-sandstone-light);"></iframe>
-            </div>
-          </div>
-        </div>
-
-        <!-- HTML Resume -->
-        <div class="timeline-node project-card" onclick="window.open('https://jeevan-04.github.io/HTML_Resume/', '_blank')" style="cursor: pointer;">
-          <div>
-            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_RESUME</span>
-            <h3 style="margin-block-start: var(--spacing-xs);">
-              <a href="https://jeevan-04.github.io/HTML_Resume/" onclick="event.stopPropagation();" target="_blank">
-                <span class="lang-en">HTML Resume</span>
-                <span class="lang-sa">जाल-वृत्तम्</span>
-              </a>
-            </h3>
-            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">A plain, simple, structural HTML resume built during early web fundamentals.</span>
-            </p>
-          </div>
-        </div>
-
         <!-- Episteme -->
-        <div class="timeline-node project-card" onclick="window.location='project.html?id=episteme'" style="cursor: pointer;">
+        <div class="project-card" data-category="research" onclick="window.location='project.html?id=episteme'" style="cursor: pointer;">
           <div>
             <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_EPISTEME</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
               <a href="project.html?id=episteme" onclick="event.stopPropagation();">
-                <span class="lang-en">Episteme Engine</span>
-                <span class="lang-sa">ज्ञानयन्त्रम् (एपिस्टीमी)</span>
+                <span class="lang-en">Episteme Logic Engine</span>
+                <span class="lang-sa">एपिस्टीमी-तर्कतन्त्रम्</span>
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">A modular architecture for proof-carrying defeasible reasoning.</span>
-              <span class="lang-sa">अपूरणीयतर्कप्रमाणधरणाय सोपानबद्धा प्रणालीरचना।</span>
+              <span class="lang-en">A modular proof-carrying architecture for defeasible reasoning. Separates parsing, belief storage, argument construction, and proof generation.</span>
+              <span class="lang-sa">अपूरणीयतर्कणाय एकः सोपानबद्धः प्रमाणधरणप्रारूपः। अयं भाषाविश्लेषणं, विश्वाससङ्ग्रहणं, वादनिर्माणं, प्रमाणोत्पादनं च परस्परं पृथक् करोति।</span>
             </p>
+          </div>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: RESEARCH PROTOTYPE</span>
+              <span class="lang-sa">रूपम्: गवेषणा-प्रारूपः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: ACTIVE</span>
+              <span class="lang-sa">दशा: सक्रियः</span>
+            </span>
           </div>
         </div>
 
         <!-- Nirukti -->
-        <div class="timeline-node project-card" onclick="window.location='project.html?id=nirukti'" style="cursor: pointer;">
+        <div class="project-card" data-category="research archives" onclick="window.location='project.html?id=nirukti'" style="cursor: pointer;">
           <div>
-            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_NIRUKTI</span>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">ARC_NIRUKTI</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
               <a href="project.html?id=nirukti" onclick="event.stopPropagation();">
-                <span class="lang-en">Nirukti Archive</span>
-                <span class="lang-sa">निरुक्ति-सङ्ग्रहः</span>
+                <span class="lang-en">Nirukti Archival Platform</span>
+                <span class="lang-sa">निरुक्ति-सङ्गणकीयसङ्ग्रहः</span>
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">Structured digital preservation of classical Sanskrit texts.</span>
-              <span class="lang-sa">संस्कृतग्रन्थानां सङ्गणकीयसंरक्षणम्।</span>
+              <span class="lang-en">A digital preservation project exploring structured representations of classical Sanskrit texts.</span>
+              <span class="lang-sa">अभिजातसंस्कृतग्रन्थानां संरचनात्मकसङ्गणकीयसंरक्षणाय अन्वेषणात्मकप्रकल्पः।</span>
             </p>
+          </div>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: DIGITAL ARCHIVE / RESEARCH PROJECT</span>
+              <span class="lang-sa">रूपम्: अभिलेख / गवेषणा-प्रकल्पः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: ACTIVE</span>
+              <span class="lang-sa">दशा: सक्रियः</span>
+            </span>
           </div>
         </div>
 
         <!-- Computational Reality -->
-        <div class="timeline-node project-card" onclick="window.location='project.html?id=comp-reality'" style="cursor: pointer;">
+        <div class="project-card" data-category="archives writing" onclick="window.location='project.html?id=computational-reality'" style="cursor: pointer;">
           <div>
-            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_REALITY</span>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">BK_REALITY</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
-              <a href="project.html?id=comp-reality" onclick="event.stopPropagation();">
+              <a href="project.html?id=computational-reality" onclick="event.stopPropagation();">
                 <span class="lang-en">Computational Reality</span>
-                <span class="lang-sa">साङ्गणक-सत्यता</span>
+                <span class="lang-sa">सङ्गणकीयवास्तविकता</span>
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">A philosophical investigation into reality through the lens of computation.</span>
+              <span class="lang-en">A bottom-up exploration of computation, from physical mechanisms and logic gates to memory, processors, and operating systems.</span>
+              <span class="lang-sa">भौतिकद्वारतः प्रचालनतन्त्रपर्यन्तं सोपानबद्धं सङ्गणनविज्ञानान्वेषणम्।</span>
             </p>
+          </div>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: EDUCATIONAL / WRITING PROJECT</span>
+              <span class="lang-sa">रूपम्: ग्रन्थ / शिक्षण-प्रकल्पः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: DEVELOPMENT</span>
+              <span class="lang-sa">दशा: विकसमानः</span>
+            </span>
           </div>
         </div>
 
         <!-- Cpp Notebook -->
-        <div class="timeline-node project-card" onclick="window.location='project.html?id=cpp-notebook'" style="cursor: pointer;">
+        <div class="project-card" data-category="software" onclick="window.location='project.html?id=cpp-notebook'" style="cursor: pointer;">
           <div>
             <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_CPP_NOTEBOOK</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
@@ -373,6 +387,104 @@
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
               <span class="lang-en">Interactive C++ computational notebook compiling code blocks cleanly.</span>
               <span class="lang-sa">सी-प्लस-प्लस सङ्गणकखण्डानां सुचारुरूपेण सङ्कलनकारि साधनम्।</span>
+            </p>
+          </div>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: SOFTWARE PROJECT</span>
+              <span class="lang-sa">रूपम्: तन्त्रांश-प्रकल्पः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: ACTIVE</span>
+              <span class="lang-sa">दशा: सक्रियः</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Vistara -->
+        <div class="project-card" data-category="software" onclick="window.location='project.html?id=vistara'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">MEM_VISTARA</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=vistara" onclick="event.stopPropagation();">
+                <span class="lang-en">Vistara Spatial Allocator</span>
+                <span class="lang-sa">विस्तारा-स्मृतिनियामकः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">An experiment in memory allocation and provenance tracking across different computational layers.</span>
+              <span class="lang-sa">विविधसङ्गणनस्तरेषु स्मृतिवितरणस्य (memory allocation) ज्ञानमूलान्वेषणस्य च प्रयोगः।</span>
+            </p>
+          </div>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: SYSTEMS EXPERIMENT</span>
+              <span class="lang-sa">रूपम्: तन्त्रप्रणाली-प्रयोगः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: PROTOTYPE</span>
+              <span class="lang-sa">दशा: प्रारूपः</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Invariant -->
+        <div class="project-card" data-category="research" onclick="window.location='project.html?id=invariant'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_INVARIANT</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=invariant" onclick="event.stopPropagation();">
+                <span class="lang-en">Invariant Logic Solver</span>
+                <span class="lang-sa">इन्वेरियण्ट्-सीमाशोधकः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">An investigation into enforcing logical constraints and invariants over generated or inferred outputs.</span>
+              <span class="lang-sa">उत्पादितेषु निष्कर्षेषु तार्किकनियमबन्धनस्य सत्यापनीयतायाश्च अन्वेषणम्।</span>
+            </p>
+          </div>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: RESEARCH PROTOTYPE</span>
+              <span class="lang-sa">रूपम्: गवेषणा-प्रारूपः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: PROTOTYPE</span>
+              <span class="lang-sa">दशा: प्रारूपः</span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      
+
+
+      <!-- PROJECT TIMELINE / JOURNEY -->
+      <h2 style="margin-block-start: var(--spacing-xl); font-family: var(--font-display); font-size: 1.5rem;">
+        <span class="lang-en">The Journey</span>
+        <span class="lang-sa">यात्राक्रमः</span>
+      </h2>
+      <p style="font-size: 0.95rem; margin-bottom: var(--spacing-lg); color: var(--color-sandstone);">
+        <span class="lang-en">A chronological ledger of software, research, and interactive experiments.</span>
+        <span class="lang-sa">तन्त्रांश-गवेषणा-प्रयोगाणां कालक्रमः।</span>
+      </p>
+
+      <div class="timeline-ledger">
+
+        <!-- Invariant -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=invariant'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_INVARIANT</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=invariant" onclick="event.stopPropagation();">
+                <span class="lang-en">Invariant Logic Solver</span>
+                <span class="lang-sa">इन्वेरियण्ट्-सीमाशोधकः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">An investigation into enforcing logical constraints and invariants over generated or inferred outputs.</span>
+              <span class="lang-sa">उत्पादितेषु निष्कर्षेषु तार्किकनियमबन्धनस्य सत्यापनीयतायाश्च अन्वेषणम्।</span>
             </p>
           </div>
         </div>
@@ -394,20 +506,113 @@
           </div>
         </div>
 
-        <!-- Invariant -->
-        <div class="timeline-node project-card" onclick="window.location='project.html?id=invariant'" style="cursor: pointer;">
+        <!-- Cpp Notebook -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=cpp-notebook'" style="cursor: pointer;">
           <div>
-            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_INVARIANT</span>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_CPP_NOTEBOOK</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
-              <a href="project.html?id=invariant" onclick="event.stopPropagation();">
-                <span class="lang-en">Invariant Logic Solver</span>
-                <span class="lang-sa">इन्वेरियण्ट्-सीमाशोधकः</span>
+              <a href="project.html?id=cpp-notebook" onclick="event.stopPropagation();">
+                <span class="lang-en">Cpp Notebook</span>
+                <span class="lang-sa">सी++ सङ्गणिकापुस्तिका</span>
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">An investigation into enforcing logical constraints and invariants over generated or inferred outputs.</span>
-              <span class="lang-sa">उत्पादितेषु निष्कर्षेषु तार्किकनियमबन्धनस्य सत्यापनीयतायाश्च अन्वेषणम्।</span>
+              <span class="lang-en">Interactive C++ computational notebook compiling code blocks cleanly.</span>
+              <span class="lang-sa">सी-प्लस-प्लस सङ्गणकखण्डानां सुचारुरूपेण सङ्कलनकारि साधनम्।</span>
             </p>
+          </div>
+        </div>
+
+        <!-- Computational Reality -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=comp-reality'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_REALITY</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=comp-reality" onclick="event.stopPropagation();">
+                <span class="lang-en">Computational Reality</span>
+                <span class="lang-sa">साङ्गणक-सत्यता</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">A philosophical investigation into reality through the lens of computation.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Nirukti -->
+        <div class="timeline-node project-card" onclick="window.open('https://www.nirukti.org/', '_blank')" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_NIRUKTI</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="https://www.nirukti.org/" onclick="event.stopPropagation();" target="_blank">
+                <span class="lang-en">Nirukti Archive</span>
+                <span class="lang-sa">निरुक्ति-सङ्ग्रहः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">Structured digital preservation of classical Sanskrit texts.</span>
+              <span class="lang-sa">संस्कृतग्रन्थानां सङ्गणकीयसंरक्षणम्।</span>
+            </p>
+            <div style="margin-top: var(--spacing-md); height: 240px; border: 1px solid var(--color-sandstone-light); overflow: hidden;">
+              <iframe src="https://www.nirukti.org/" loading="lazy" style="width: 100%; height: 100%; border: none;"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Episteme -->
+        <div class="timeline-node project-card" onclick="window.open('episteme-lab.html', '_blank')" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_EPISTEME</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="episteme-lab.html" onclick="event.stopPropagation();" target="_blank">
+                <span class="lang-en">Episteme Engine</span>
+                <span class="lang-sa">ज्ञानयन्त्रम् (एपिस्टीमी)</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">A modular architecture for proof-carrying defeasible reasoning.</span>
+              <span class="lang-sa">अपूरणीयतर्कप्रमाणधरणाय सोपानबद्धा प्रणालीरचना।</span>
+            </p>
+            <div style="margin-top: var(--spacing-md); height: 240px; border: 1px solid var(--color-sandstone-light); overflow: hidden;">
+              <iframe src="episteme-lab.html" loading="lazy" style="width: 100%; height: 100%; border: none;"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- HTML Resume -->
+        <div class="timeline-node project-card" onclick="window.open('https://jeevan-04.github.io/HTML_Resume/', '_blank')" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_RESUME</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="https://jeevan-04.github.io/HTML_Resume/" onclick="event.stopPropagation();" target="_blank">
+                <span class="lang-en">HTML Resume</span>
+                <span class="lang-sa">जाल-वृत्तम्</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">A plain, simple, structural HTML resume built during early web fundamentals.</span>
+            </p>
+            <div style="margin-top: var(--spacing-md); height: 300px; border: 1px solid var(--color-sandstone-light); overflow: hidden;">
+              <iframe src="https://jeevan-04.github.io/HTML_Resume/" loading="lazy" style="width: 100%; height: 100%; border: none; background: #fff;"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Beginning (Scratch) -->
+        <div class="timeline-node project-card" style="padding: var(--spacing-md); background: transparent; cursor: default;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">EARLY_DAYS</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <span class="lang-en">Scratch: The Beginning</span>
+              <span class="lang-sa">प्रारम्भः</span>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">Where my journey started: creating stories and games visually in Scratch.</span>
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+              <iframe src="https://scratch.mit.edu/projects/889355551/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen style="max-width: 100%; border: 1px solid var(--color-sandstone-light);"></iframe>
+              <iframe src="https://scratch.mit.edu/projects/891691166/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen style="max-width: 100%; border: 1px solid var(--color-sandstone-light);"></iframe>
+            </div>
           </div>
         </div>
 
