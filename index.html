@@ -106,260 +106,253 @@
           <span class="lang-sa">चयनित-सक्रिय-प्रकल्पाः प्रयोगाश्च।</span>
         </p>
 
-        <style>
-          /* Preview grid — horizontal scroll */
-          .pg { 
-            display: flex; 
-            flex-direction: row; 
-            flex-wrap: nowrap; 
-            overflow-x: auto; 
-            gap: 1.5rem; 
-            margin-block: 1.5rem; 
-            padding-bottom: 0.5rem;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-          }
-          .pg::-webkit-scrollbar { height: 6px; }
-          .pg::-webkit-scrollbar-thumb { background-color: var(--color-sandstone); border-radius: 4px; }
-          .pg::-webkit-scrollbar-track { background-color: rgba(142, 130, 120, 0.1); border-radius: 4px; }
-          
-          /* Force cards to maintain width in the flex container */
-          .pg .pc {
-            min-width: 520px;
-            max-width: 85vw;
-            flex: 0 0 auto;
-            scroll-snap-align: start;
-          }
 
-          /* Every card: fixed total height, no exceptions */
-          .pc {
-            display: flex;
-            flex-direction: column-reverse;
-            border: 1.5px solid var(--color-sandstone);
-            background: #fff;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(112, 101, 91, 0.10);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-          }
-          .pc:hover {
-            border-color: var(--color-indigo);
-            box-shadow: 0 4px 16px rgba(60, 79, 118, 0.13);
-          }
 
-          /* Description strip — always exactly 80px */
-          .pc-desc {
-            height: 80px;
-            min-height: 80px;
-            max-height: 80px;
-            overflow: hidden;
-            padding: 6px 10px;
-            border-top: 1px solid var(--color-sandstone-light);
-            box-sizing: border-box;
-          }
-          .pc-title {
-            font-family: var(--font-display);
-            font-size: 0.95rem;
-            font-weight: normal;
-            margin: 0 0 2px;
-            line-height: 1.2;
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-            flex-wrap: wrap;
-          }
-          .pc-title a { color: var(--color-ink); text-decoration: none; }
-          .pc-tag {
-            font-family: var(--font-code);
-            font-size: 0.6rem;
-            color: var(--color-copper);
-            text-transform: uppercase;
-            white-space: nowrap;
-          }
-          .pc-desc p {
-            margin: 0;
-            font-size: 0.78rem;
-            line-height: 1.3;
-            text-indent: 0;
-            color: var(--color-sandstone);
-            overflow: hidden;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-          }
+        <div class="carousel-wrapper">
+        <div class="carousel-track">
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/Atithya/" target="_blank" rel="noopener"><span class="lang-en">ATITHYA</span><span class="lang-sa">आतिथ्यम्</span></a>
+                <span class="pc-tag lang-en">Hotel Booking</span>
+              </h3>
+              <p><span class="lang-en">A Luxury heritage-hotel booking platform.</span></p>
+            
+          <!-- Invariant -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="project.html?id=invariant" target="_blank" rel="noopener"><span class="lang-en">Invariant Logic Solver</span><span class="lang-sa">इन्वेरियण्ट्-सीमाशोधकः</span></a>
+                <span class="pc-tag lang-en">Theory</span>
+              </h3>
+              <p><span class="lang-en">An investigation into enforcing logical constraints and invariants.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">project.html?id=invariant</div>
+                <a href="project.html?id=invariant" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="project.html?id=invariant" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
 
-          /* Browser chrome — always exactly 280px */
-          .pc-chrome {
-            height: 280px;
-            display: flex;
-            flex-direction: column;
-          }
-          .pc-bar {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 8px;
-            background: var(--color-sandstone-light);
-            border-bottom: 1px solid rgba(112,101,91,0.12);
-            flex-shrink: 0;
-          }
-          .pc-dots { display: flex; gap: 3px; }
-          .pc-dot { width: 7px; height: 7px; border-radius: 50%; }
-          .pc-dot.r { background: #ff5f56; }
-          .pc-dot.y { background: #ffbd2e; }
-          .pc-dot.g { background: #27c93f; }
-          .pc-url {
-            flex: 1;
-            font-family: var(--font-code);
-            font-size: 0.65rem;
-            color: var(--color-sandstone);
-            background: var(--color-paper);
-            border: 1px solid rgba(112,101,91,0.1);
-            border-radius: 3px;
-            padding: 2px 6px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            text-align: center;
-          }
-          .pc-visit {
-            display: flex; align-items: center; justify-content: center;
-            width: 16px; height: 16px;
-            border: 1px solid rgba(112,101,91,0.25);
-            border-radius: 3px;
-            background: var(--color-paper);
-            text-decoration: none;
-            font-size: 0.75rem;
-            color: var(--color-sandstone);
-            flex-shrink: 0;
-            transition: color 0.2s, border-color 0.2s;
-          }
-          .pc-visit:hover { color: var(--color-indigo); border-color: var(--color-indigo); }
-          .pc-frame {
-            flex: 1;
-            position: relative;
-            background: #fff;
-            overflow: hidden;
-          }
-          .pc-frame iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-          }
-        </style>
+          <!-- Vistara -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="project.html?id=vistara" target="_blank" rel="noopener"><span class="lang-en">Vistara Spatial Allocator</span><span class="lang-sa">विस्तारा-स्मृतिनियामकः</span></a>
+                <span class="pc-tag lang-en">Systems</span>
+              </h3>
+              <p><span class="lang-en">An experiment in memory allocation and provenance tracking.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">project.html?id=vistara</div>
+                <a href="project.html?id=vistara" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="project.html?id=vistara" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
 
-        <div class="pg">
-          <!-- Episteme -->
+          <!-- Cpp Notebook -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="project.html?id=cpp-notebook" target="_blank" rel="noopener"><span class="lang-en">Cpp Notebook</span><span class="lang-sa">सी++ सङ्गणिकापुस्तिका</span></a>
+                <span class="pc-tag lang-en">Tooling</span>
+              </h3>
+              <p><span class="lang-en">Interactive C++ computational notebook compiling code blocks cleanly.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">project.html?id=cpp-notebook</div>
+                <a href="project.html?id=cpp-notebook" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="project.html?id=cpp-notebook" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Computational Reality -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="project.html?id=comp-reality" target="_blank" rel="noopener"><span class="lang-en">Computational Reality</span><span class="lang-sa">साङ्गणक-सत्यता</span></a>
+                <span class="pc-tag lang-en">Philosophy</span>
+              </h3>
+              <p><span class="lang-en">A philosophical investigation into reality through the lens of computation.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">project.html?id=comp-reality</div>
+                <a href="project.html?id=comp-reality" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="project.html?id=comp-reality" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+</div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/Atithya</div>
+                <a href="https://jeevan-04.github.io/Atithya/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/Atithya/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/EurGrid/" target="_blank" rel="noopener"><span class="lang-en">EURGRID</span><span class="lang-sa">यूरग्रिड्</span></a>
+                <span class="pc-tag lang-en">Real-Time Market Data</span>
+              </h3>
+              <p><span class="lang-en">European Electricity Market Intelligence Platform.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/EurGrid</div>
+                <a href="https://jeevan-04.github.io/EurGrid/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/EurGrid/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/Flutter_Frontend/" target="_blank" rel="noopener"><span class="lang-en">FOOD APP</span><span class="lang-sa">भोजन-प्रणाली</span></a>
+                <span class="pc-tag lang-en">Flutter Full-Stack</span>
+              </h3>
+              <p><span class="lang-en">Food ordering platform with role-based access.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/Flutter_Frontend</div>
+                <a href="https://jeevan-04.github.io/Flutter_Frontend/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/Flutter_Frontend/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://trie-library.onrender.com" target="_blank" rel="noopener"><span class="lang-en">TRIE SEARCH</span><span class="lang-sa">अन्वेषण-यन्त्रम्</span></a>
+                <span class="pc-tag lang-en">Visual C Simulator</span>
+              </h3>
+              <p><span class="lang-en">Visual Search Engine Internals Simulator (Pure C backend).</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">trie-library.onrender.com</div>
+                <a href="https://trie-library.onrender.com" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://trie-library.onrender.com" loading="lazy"></iframe></div>
+            </div>
+          </div>
           <div class="pc">
             <div class="pc-desc">
               <h3 class="pc-title">
                 <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener"><span class="lang-en">LOOM</span><span class="lang-sa">लूम</span></a>
-                <span class="pc-tag lang-en">Software · C++</span>
-                <span class="pc-tag lang-sa">तन्त्रांशः · सी++</span>
+                <span class="pc-tag lang-en">Software</span>
               </h3>
-              <p><span class="lang-en">C++ computational workspace for systems programming, numerical computing, and ML experiments.</span><span class="lang-sa">सी++ सङ्गणनपुस्तिका।</span></p>
+              <p><span class="lang-en">C++ computational workspace.</span></p>
             </div>
             <div class="pc-chrome">
               <div class="pc-bar">
                 <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
                 <div class="pc-url">loom-snowy-eight.vercel.app</div>
-                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener" class="pc-visit" title="Open Loom">↗</a>
+                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener" class="pc-visit">↗</a>
               </div>
-              <div class="pc-frame">
-                <iframe src="https://loom-snowy-eight.vercel.app/home" title="Loom" loading="lazy"></iframe>
-              </div>
+              <div class="pc-frame"><iframe src="https://loom-snowy-eight.vercel.app/home" loading="lazy"></iframe></div>
             </div>
           </div>
-
-          <!-- Nirukti -->
           <div class="pc">
             <div class="pc-desc">
               <h3 class="pc-title">
                 <a href="https://www.nirukti.org/" target="_blank" rel="noopener"><span class="lang-en">NIRUKTI</span><span class="lang-sa">निरुक्तिः</span></a>
-                <span class="pc-tag lang-en">Research · Sanskrit</span>
-                <span class="pc-tag lang-sa">गवेषणा · संस्कृतम्</span>
+                <span class="pc-tag lang-en">Research</span>
               </h3>
-              <p><span class="lang-en">Structured digital preservation of classical Sanskrit texts.</span><span class="lang-sa">संस्कृतग्रन्थानां सङ्गणकीयसंरक्षणम्।</span></p>
+              <p><span class="lang-en">Structured digital preservation of classical Sanskrit texts.</span></p>
             </div>
             <div class="pc-chrome">
               <div class="pc-bar">
                 <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
                 <div class="pc-url">nirukti.org</div>
-                <a href="https://www.nirukti.org/" target="_blank" rel="noopener" class="pc-visit" title="Open Nirukti">↗</a>
+                <a href="https://www.nirukti.org/" target="_blank" rel="noopener" class="pc-visit">↗</a>
               </div>
-              <div class="pc-frame">
-                <iframe src="https://www.nirukti.org/" title="Nirukti" loading="lazy"></iframe>
-              </div>
+              <div class="pc-frame"><iframe src="https://www.nirukti.org/" loading="lazy"></iframe></div>
             </div>
           </div>
-
-          <!-- IQAC -->
           <div class="pc">
             <div class="pc-desc">
               <h3 class="pc-title">
-                <a href="episteme-lab.html"><span class="lang-en">EPISTEME</span><span class="lang-sa">एपिस्टीमी</span></a>
-                <span class="pc-tag lang-en">Research prototype · Reasoning</span>
-                <span class="pc-tag lang-sa">गवेषणाप्रारूपः</span>
+                <a href="episteme-lab.html" target="_blank" rel="noopener"><span class="lang-en">EPISTEME</span><span class="lang-sa">एपिस्टीमी</span></a>
+                <span class="pc-tag lang-en">Prototype</span>
               </h3>
-              <p><span class="lang-en">Research prototype for inspectable defeasible reasoning.</span><span class="lang-sa">अपूरणीयतर्काय प्रमाणधरणरचना।</span></p>
+              <p><span class="lang-en">Inspectable defeasible reasoning.</span></p>
             </div>
             <div class="pc-chrome">
               <div class="pc-bar">
                 <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
                 <div class="pc-url">episteme-lab.html</div>
-                <a href="episteme-lab.html" class="pc-visit" title="Open Episteme">↗</a>
+                <a href="episteme-lab.html" target="_blank" rel="noopener" class="pc-visit">↗</a>
               </div>
-              <div class="pc-frame">
-                <iframe src="episteme-lab.html" title="Episteme Engine" loading="lazy"></iframe>
-              </div>
+              <div class="pc-frame"><iframe src="episteme-lab.html" loading="lazy"></iframe></div>
             </div>
           </div>
-
-          <!-- Konvo -->
           <div class="pc">
             <div class="pc-desc">
               <h3 class="pc-title">
                 <a href="https://konvo.in" target="_blank" rel="noopener"><span class="lang-en">KONVO</span><span class="lang-sa">कोन्वो</span></a>
                 <span class="pc-tag lang-en">Software</span>
-                <span class="pc-tag lang-sa">तन्त्रांशः</span>
               </h3>
-              <p><span class="lang-en">Software system at konvo.in.</span><span class="lang-sa">कोन्वो-तन्त्रांशः।</span></p>
+              <p><span class="lang-en">Software system at konvo.in.</span></p>
             </div>
             <div class="pc-chrome">
               <div class="pc-bar">
                 <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
                 <div class="pc-url">konvo.in</div>
-                <a href="https://konvo.in" target="_blank" rel="noopener" class="pc-visit" title="Open Konvo">↗</a>
+                <a href="https://konvo.in" target="_blank" rel="noopener" class="pc-visit">↗</a>
               </div>
-              <div class="pc-frame">
-                <iframe src="https://konvo.in" title="Konvo" loading="lazy"></iframe>
-              </div>
+              <div class="pc-frame"><iframe src="https://konvo.in" loading="lazy"></iframe></div>
             </div>
           </div>
-
-          <!-- IQAC -->
           <div class="pc">
             <div class="pc-desc">
               <h3 class="pc-title">
                 <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener"><span class="lang-en">IQAC</span><span class="lang-sa">आईक्यूएसी</span></a>
-                <span class="pc-tag lang-en">Software · Institutional</span>
-                <span class="pc-tag lang-sa">तन्त्रांशः · संस्थागतः</span>
+                <span class="pc-tag lang-en">Software</span>
               </h3>
-              <p><span class="lang-en">Quality-assurance and NAAC reporting software for institutions.</span><span class="lang-sa">संस्थागतगुणवत्तानिश्चयाय तन्त्रांशः।</span></p>
+              <p><span class="lang-en">Quality-assurance reporting software.</span></p>
             </div>
             <div class="pc-chrome">
               <div class="pc-bar">
                 <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
                 <div class="pc-url">iqac-nine.vercel.app</div>
-                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener" class="pc-visit" title="Open IQAC">↗</a>
+                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener" class="pc-visit">↗</a>
               </div>
-              <div class="pc-frame">
-                <iframe src="https://iqac-nine.vercel.app" title="IQAC" loading="lazy"></iframe>
-              </div>
+              <div class="pc-frame"><iframe src="https://iqac-nine.vercel.app" loading="lazy"></iframe></div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+      <div style="text-align: center; margin-block-start: var(--spacing-md);">
+        <a href="projects.html" class="btn" style="padding: 12px 32px; border: 1px solid var(--color-sandstone); border-radius: 4px; text-decoration: none; color: var(--color-ink); font-size: 0.9rem; transition: background 0.2s;">View All Projects</a>
+      </div>
+</section>
 
       <!-- Scroll triggered self-drawing Pushpika signature divider -->
       <div class="signature-divider">
@@ -380,5 +373,6 @@
   <!-- Scripts -->
   <script src="js/archive.js"></script>
   
+<script src="js/carousel.js"></script>
 </body>
 </html>
