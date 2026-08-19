@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<style>
+  .site-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    background: #eee;
+    padding: 20px;
+  }
+  .child {
+    background: #fff;
+    overflow-x: hidden;
+  }
+  .wide-content {
+    width: 800px; /* wider than container */
+    background: #ccc;
+  }
+</style>
+<div class="site-container">
+  <div class="header">Header text</div>
+  <div class="child">
+    <div class="wide-content">This is 800px wide.</div>
+  </div>
+</div>
+</html>

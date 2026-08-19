@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registry of Systems — Jeevan Naidu</title>
+  <meta name="description" content="A complete dossier registry of systems, code tools, and computational books.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="projects.html" class="nav-link active">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="lab.html" class="nav-link">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="connect.html" class="nav-link">
+          <span class="lang-en">Connect</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-08-18</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०८-१८</span>
+      </div>
+    </div>
+
+    <main>
+      <section class="mb-lg">
+        <h1>
+          <span class="lang-en">Registry of Systems</span>
+          <span class="lang-sa">तन्त्रप्रणालीनां पञ्जिका</span>
+        </h1>
+        <p class="marginal-note">
+          <span class="lang-en">A working record of software projects, research prototypes, experiments, and digital archives.</span>
+          <span class="lang-sa">तन्त्रांशप्रकल्पानां, गवेषणाप्रारूपाणां, प्रयोगाणां, सङ्गणकीयसङ्ग्रहाणां च सक्रियविवरणम्।</span>
+        </p>
+      </section>
+
+      
+      <!-- LIVE SITES CAROUSEL -->
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-block-end: var(--spacing-sm); padding-top: var(--spacing-lg);">
+        <h2 style="margin: 0; font-family: var(--font-display); font-size: 1.5rem;">
+          <span class="lang-en">Live Sites</span>
+          <span class="lang-sa">सजीव-जालस्थानानि</span>
+        </h2>
+        <button class="btn view-all-btn" style="font-size: 0.75rem;">View All</button>
+      </div>
+      
+      <div class="carousel-wrapper">
+        <div class="carousel-track">
+          <!-- Atithya -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/Atithya/" target="_blank" rel="noopener"><span class="lang-en">ATITHYA</span><span class="lang-sa">आतिथ्यम्</span></a>
+                <span class="pc-tag lang-en">Hotel Booking</span>
+              </h3>
+              <p><span class="lang-en">A Luxury heritage-hotel booking platform.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/Atithya</div>
+                <a href="https://jeevan-04.github.io/Atithya/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/Atithya/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- EurGrid -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/EurGrid/" target="_blank" rel="noopener"><span class="lang-en">EURGRID</span><span class="lang-sa">यूरग्रिड्</span></a>
+                <span class="pc-tag lang-en">Real-Time Market Data</span>
+              </h3>
+              <p><span class="lang-en">European Electricity Market Intelligence Platform.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/EurGrid</div>
+                <a href="https://jeevan-04.github.io/EurGrid/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/EurGrid/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- Flutter Frontend -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/Flutter_Frontend/" target="_blank" rel="noopener"><span class="lang-en">FOOD APP</span><span class="lang-sa">भोजन-प्रणाली</span></a>
+                <span class="pc-tag lang-en">Flutter Full-Stack</span>
+              </h3>
+              <p><span class="lang-en">Food ordering platform with role-based access.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/Flutter_Frontend</div>
+                <a href="https://jeevan-04.github.io/Flutter_Frontend/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/Flutter_Frontend/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- Trie-library -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://trie-library.onrender.com" target="_blank" rel="noopener"><span class="lang-en">TRIE SEARCH</span><span class="lang-sa">अन्वेषण-यन्त्रम्</span></a>
+                <span class="pc-tag lang-en">Visual C Simulator</span>
+              </h3>
+              <p><span class="lang-en">Visual Search Engine Internals Simulator (Pure C backend).</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">trie-library.onrender.com</div>
+                <a href="https://trie-library.onrender.com" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://trie-library.onrender.com" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- Loom -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener"><span class="lang-en">LOOM</span><span class="lang-sa">लूम</span></a>
+                <span class="pc-tag lang-en">Software</span>
+              </h3>
+              <p><span class="lang-en">C++ computational workspace.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">loom-snowy-eight.vercel.app</div>
+                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://loom-snowy-eight.vercel.app/home" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- Nirukti -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://www.nirukti.org/" target="_blank" rel="noopener"><span class="lang-en">NIRUKTI</span><span class="lang-sa">निरुक्तिः</span></a>
+                <span class="pc-tag lang-en">Research</span>
+              </h3>
+              <p><span class="lang-en">Structured digital preservation of classical Sanskrit texts.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">nirukti.org</div>
+                <a href="https://www.nirukti.org/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://www.nirukti.org/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+          
+          <!-- Episteme -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="episteme-lab.html" target="_blank" rel="noopener"><span class="lang-en">EPISTEME</span><span class="lang-sa">एपिस्टीमी</span></a>
+                <span class="pc-tag lang-en">Prototype</span>
+              </h3>
+              <p><span class="lang-en">Inspectable defeasible reasoning.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">episteme-lab.html</div>
+                <a href="episteme-lab.html" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="episteme-lab.html" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- Konvo -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://konvo.in" target="_blank" rel="noopener"><span class="lang-en">KONVO</span><span class="lang-sa">कोन्वो</span></a>
+                <span class="pc-tag lang-en">Software</span>
+              </h3>
+              <p><span class="lang-en">Software system at konvo.in.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">konvo.in</div>
+                <a href="https://konvo.in" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://konvo.in" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- IQAC -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener"><span class="lang-en">IQAC</span><span class="lang-sa">आईक्यूएसी</span></a>
+                <span class="pc-tag lang-en">Software</span>
+              </h3>
+              <p><span class="lang-en">Quality-assurance reporting software.</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">iqac-nine.vercel.app</div>
+                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://iqac-nine.vercel.app" loading="lazy"></iframe></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT TIMELINE / JOURNEY -->
+      <h2 style="margin-block-start: var(--spacing-xl); font-family: var(--font-display); font-size: 1.5rem;">
+        <span class="lang-en">The Journey</span>
+        <span class="lang-sa">यात्राक्रमः</span>
+      </h2>
+      <p style="font-size: 0.95rem; margin-bottom: var(--spacing-lg); color: var(--color-sandstone);">
+        <span class="lang-en">A chronological ledger of software, research, and interactive experiments.</span>
+        <span class="lang-sa">तन्त्रांश-गवेषणा-प्रयोगाणां कालक्रमः।</span>
+      </p>
+
+      <div class="timeline-ledger">
+        
+        <!-- The Beginning (Scratch) -->
+        <div class="timeline-node project-card" style="padding: var(--spacing-md); background: transparent; cursor: default;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">EARLY_DAYS</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <span class="lang-en">Scratch: The Beginning</span>
+              <span class="lang-sa">प्रारम्भः</span>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">Where my journey started: creating stories and games visually in Scratch.</span>
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+              <iframe src="https://scratch.mit.edu/projects/889355551/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen style="max-width: 100%; border: 1px solid var(--color-sandstone-light);"></iframe>
+              <iframe src="https://scratch.mit.edu/projects/891691166/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen style="max-width: 100%; border: 1px solid var(--color-sandstone-light);"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- HTML Resume -->
+        <div class="timeline-node project-card" onclick="window.open('https://jeevan-04.github.io/HTML_Resume/', '_blank')" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_RESUME</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="https://jeevan-04.github.io/HTML_Resume/" onclick="event.stopPropagation();" target="_blank">
+                <span class="lang-en">HTML Resume</span>
+                <span class="lang-sa">जाल-वृत्तम्</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">A plain, simple, structural HTML resume built during early web fundamentals.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Episteme -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=episteme'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_EPISTEME</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=episteme" onclick="event.stopPropagation();">
+                <span class="lang-en">Episteme Engine</span>
+                <span class="lang-sa">ज्ञानयन्त्रम् (एपिस्टीमी)</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">A modular architecture for proof-carrying defeasible reasoning.</span>
+              <span class="lang-sa">अपूरणीयतर्कप्रमाणधरणाय सोपानबद्धा प्रणालीरचना।</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Nirukti -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=nirukti'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_NIRUKTI</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=nirukti" onclick="event.stopPropagation();">
+                <span class="lang-en">Nirukti Archive</span>
+                <span class="lang-sa">निरुक्ति-सङ्ग्रहः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">Structured digital preservation of classical Sanskrit texts.</span>
+              <span class="lang-sa">संस्कृतग्रन्थानां सङ्गणकीयसंरक्षणम्।</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Computational Reality -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=comp-reality'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_REALITY</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=comp-reality" onclick="event.stopPropagation();">
+                <span class="lang-en">Computational Reality</span>
+                <span class="lang-sa">साङ्गणक-सत्यता</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">A philosophical investigation into reality through the lens of computation.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Cpp Notebook -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=cpp-notebook'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_CPP_NOTEBOOK</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=cpp-notebook" onclick="event.stopPropagation();">
+                <span class="lang-en">Cpp Notebook</span>
+                <span class="lang-sa">सी++ सङ्गणिकापुस्तिका</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">Interactive C++ computational notebook compiling code blocks cleanly.</span>
+              <span class="lang-sa">सी-प्लस-प्लस सङ्गणकखण्डानां सुचारुरूपेण सङ्कलनकारि साधनम्।</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Vistara -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=vistara'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">MEM_VISTARA</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=vistara" onclick="event.stopPropagation();">
+                <span class="lang-en">Vistara Spatial Allocator</span>
+                <span class="lang-sa">विस्तारा-स्मृतिनियामकः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">An experiment in memory allocation and provenance tracking across different computational layers.</span>
+              <span class="lang-sa">विविधसङ्गणनस्तरेषु स्मृतिवितरणस्य (memory allocation) ज्ञानमूलान्वेषणस्य च प्रयोगः।</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Invariant -->
+        <div class="timeline-node project-card" onclick="window.location='project.html?id=invariant'" style="cursor: pointer;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_INVARIANT</span>
+            <h3 style="margin-block-start: var(--spacing-xs);">
+              <a href="project.html?id=invariant" onclick="event.stopPropagation();">
+                <span class="lang-en">Invariant Logic Solver</span>
+                <span class="lang-sa">इन्वेरियण्ट्-सीमाशोधकः</span>
+              </a>
+            </h3>
+            <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
+              <span class="lang-en">An investigation into enforcing logical constraints and invariants over generated or inferred outputs.</span>
+              <span class="lang-sa">उत्पादितेषु निष्कर्षेषु तार्किकनियमबन्धनस्य सत्यापनीयतायाश्च अन्वेषणम्।</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+
+<!-- Scroll triggered self-drawing Pushpika signature divider -->
+      <div class="signature-divider">
+        <canvas data-motif="kolam-sig" width="320" height="120" style="display: block; margin: 2.5rem auto 1.5rem; max-width: 100%; height: auto;" aria-label="Procedural Pushpika Signature Divider"></canvas>
+      </div>
+
+    </main>
+
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="color: var(--color-sandstone);">
+        <span>Jeevan Naidu · Research Archive · 2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/archive.js"></script>
+  <script src="js/carousel.js"></script>
+  <script>
+    function toggleSanskrit() {
+      document.body.classList.toggle('sanskrit-mode');
+      const btn = document.getElementById('lang-toggle-btn');
+      if (document.body.classList.contains('sanskrit-mode')) {
+        btn.innerText = 'EN';
+      } else {
+        btn.innerText = 'सं';
+      }
+    }
+
+    function filterCategory(category, button) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('btn-primary');
+      });
+      button.classList.add('btn-primary');
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        const cardCats = (card.getAttribute('data-category') || '').split(' ');
+        if (category === 'all' || cardCats.includes(category)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const params = new URLSearchParams(window.location.search);
+      const filter = params.get('filter');
+      if (filter) {
+        const matchingBtn = Array.from(document.querySelectorAll('.filter-btn')).find(btn => 
+          btn.textContent.toLowerCase().includes(filter.toLowerCase())
+        );
+        if (matchingBtn) {
+          matchingBtn.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

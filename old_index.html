@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeevan Naidu — Computational Research Archive</title>
+  <meta name="description" content="Investigating how knowledge is represented, revised, and preserved. Personal journal and research papers.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-container">
+    
+    <!-- Site Header -->
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="lab.html" class="nav-link">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="connect.html" class="nav-link">
+          <span class="lang-en">Connect</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-08-18</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०८-१८</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Split Hero Section -->
+      <section class="hero-split mb-lg">
+        <div class="hero-text">
+          <h1 style="font-family: var(--font-display); font-size: 2.25rem; font-weight: normal; margin-block-end: var(--spacing-sm); text-wrap: balance;">
+            <span class="lang-en">Studying how computational systems represent knowledge, reason about it, and make their conclusions inspectable.</span>
+            <span class="lang-sa">सङ्गणकीयप्रणाल्यः ज्ञानं कथं निरूपयन्ति, कथं तर्कयन्ति, स्वनिष्कर्षान् च कथं निरीक्षणीयान् कुर्वन्ति इत्यस्य अध्ययनम्।</span>
+          </h1>
+          <p style="font-size: 1.125rem; line-height: 1.6; text-indent: 0; margin-block-end: var(--spacing-sm);">
+            <span class="lang-en">I am Jeevan Naidu, a computer science student and student researcher. I build software and research prototypes around computational reasoning, systems programming, machine learning, and language technology.</span>
+            <span class="lang-sa">अहं जीवन नायडुः, सङ्गणकविज्ञानस्य छात्रः छात्रगवेषकश्च अस्मि। अहं सङ्गणकीयतर्कस्य, प्रणाली-क्रमादेशनस्य, यन्त्रशिक्षणस्य, भाषाप्रौद्योगिक्याः च क्षेत्रे तन्त्रांशान् गवेषणाप्रारूपाणि च निर्मान्ते।</span>
+          </p>
+          <p style="font-size: 1.125rem; line-height: 1.6; text-indent: 0; margin-block-end: var(--spacing-sm);">
+            <span class="lang-en">My work is exploratory. Some projects are research prototypes, some are software systems, and some are questions I am still working through.</span>
+            <span class="lang-sa">मम कार्यं गवेषणात्मकम् अस्ति: केचन प्रकल्पाः गवेषणाप्रारूपाः सन्ति, केचन तन्त्रांशप्रणाल्यः सन्ति, केचन च प्रश्नाः सन्ति येषाम् उत्तरं प्राप्तुम् अहं अद्यापि प्रयतमानोऽस्मि।</span>
+          </p>
+          <p style="font-size: 1rem; color: var(--color-sandstone); text-indent: 0; font-style: italic;">
+            <span class="lang-en">"How should a computational system represent what it believes, revise its conclusions under contradiction, and show why it reached an answer?"</span>
+            <span class="lang-sa">"एका सङ्गणकीयप्रणाली स्वनिष्कर्षान् कथं निरूपयेत्, विरोधे सति मतिं कथं शोधयेत्, स्वप्रमाणं च कथं दर्शयेत्?"</span>
+          </p>
+        </div>
+        <div class="hero-visual">
+          <canvas id="yantra-canvas" data-motif="yantra" width="220" height="220" style="max-width: 100%; height: auto;" aria-label="Procedurally generating geometric design."></canvas>
+        </div>
+      </section>
+
+      <!-- Now Register Row -->
+      <section class="mb-lg">
+        <h2 style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); text-transform: uppercase; letter-spacing: 0.1em; border-bottom: none; margin-block-end: var(--spacing-xs);">
+          <span class="lang-en">CURRENT REGISTER (NOW)</span>
+          <span class="lang-sa">सद्यः पञ्जिका (वर्तमानकार्यम्)</span>
+        </h2>
+        <p class="marginal-note">
+          <span class="lang-en">Selected projects and ongoing experiments.</span>
+          <span class="lang-sa">चयनित-सक्रिय-प्रकल्पाः प्रयोगाश्च।</span>
+        </p>
+
+        <style>
+          /* Preview grid — horizontal scroll */
+          .pg { 
+            display: flex; 
+            flex-direction: row; 
+            flex-wrap: nowrap; 
+            overflow-x: auto; 
+            gap: 1.5rem; 
+            margin-block: 1.5rem; 
+            padding-bottom: 0.5rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+          }
+          .pg::-webkit-scrollbar { height: 6px; }
+          .pg::-webkit-scrollbar-thumb { background-color: var(--color-sandstone); border-radius: 4px; }
+          .pg::-webkit-scrollbar-track { background-color: rgba(142, 130, 120, 0.1); border-radius: 4px; }
+          
+          /* Force cards to maintain width in the flex container */
+          .pg .pc {
+            min-width: 520px;
+            max-width: 85vw;
+            flex: 0 0 auto;
+            scroll-snap-align: start;
+          }
+
+          /* Every card: fixed total height, no exceptions */
+          .pc {
+            display: flex;
+            flex-direction: column-reverse;
+            border: 1.5px solid var(--color-sandstone);
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(112, 101, 91, 0.10);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+          }
+          .pc:hover {
+            border-color: var(--color-indigo);
+            box-shadow: 0 4px 16px rgba(60, 79, 118, 0.13);
+          }
+
+          /* Description strip — always exactly 80px */
+          .pc-desc {
+            height: 80px;
+            min-height: 80px;
+            max-height: 80px;
+            overflow: hidden;
+            padding: 6px 10px;
+            border-top: 1px solid var(--color-sandstone-light);
+            box-sizing: border-box;
+          }
+          .pc-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: normal;
+            margin: 0 0 2px;
+            line-height: 1.2;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+          }
+          .pc-title a { color: var(--color-ink); text-decoration: none; }
+          .pc-tag {
+            font-family: var(--font-code);
+            font-size: 0.6rem;
+            color: var(--color-copper);
+            text-transform: uppercase;
+            white-space: nowrap;
+          }
+          .pc-desc p {
+            margin: 0;
+            font-size: 0.78rem;
+            line-height: 1.3;
+            text-indent: 0;
+            color: var(--color-sandstone);
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+          }
+
+          /* Browser chrome — always exactly 280px */
+          .pc-chrome {
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+          }
+          .pc-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 8px;
+            background: var(--color-sandstone-light);
+            border-bottom: 1px solid rgba(112,101,91,0.12);
+            flex-shrink: 0;
+          }
+          .pc-dots { display: flex; gap: 3px; }
+          .pc-dot { width: 7px; height: 7px; border-radius: 50%; }
+          .pc-dot.r { background: #ff5f56; }
+          .pc-dot.y { background: #ffbd2e; }
+          .pc-dot.g { background: #27c93f; }
+          .pc-url {
+            flex: 1;
+            font-family: var(--font-code);
+            font-size: 0.65rem;
+            color: var(--color-sandstone);
+            background: var(--color-paper);
+            border: 1px solid rgba(112,101,91,0.1);
+            border-radius: 3px;
+            padding: 2px 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: center;
+          }
+          .pc-visit {
+            display: flex; align-items: center; justify-content: center;
+            width: 16px; height: 16px;
+            border: 1px solid rgba(112,101,91,0.25);
+            border-radius: 3px;
+            background: var(--color-paper);
+            text-decoration: none;
+            font-size: 0.75rem;
+            color: var(--color-sandstone);
+            flex-shrink: 0;
+            transition: color 0.2s, border-color 0.2s;
+          }
+          .pc-visit:hover { color: var(--color-indigo); border-color: var(--color-indigo); }
+          .pc-frame {
+            flex: 1;
+            position: relative;
+            background: #fff;
+            overflow: hidden;
+          }
+          .pc-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+          }
+        </style>
+
+        <div class="pg">
+          <!-- Episteme -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener"><span class="lang-en">LOOM</span><span class="lang-sa">लूम</span></a>
+                <span class="pc-tag lang-en">Software · C++</span>
+                <span class="pc-tag lang-sa">तन्त्रांशः · सी++</span>
+              </h3>
+              <p><span class="lang-en">C++ computational workspace for systems programming, numerical computing, and ML experiments.</span><span class="lang-sa">सी++ सङ्गणनपुस्तिका।</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">loom-snowy-eight.vercel.app</div>
+                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener" class="pc-visit" title="Open Loom">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="https://loom-snowy-eight.vercel.app/home" title="Loom" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nirukti -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://www.nirukti.org/" target="_blank" rel="noopener"><span class="lang-en">NIRUKTI</span><span class="lang-sa">निरुक्तिः</span></a>
+                <span class="pc-tag lang-en">Research · Sanskrit</span>
+                <span class="pc-tag lang-sa">गवेषणा · संस्कृतम्</span>
+              </h3>
+              <p><span class="lang-en">Structured digital preservation of classical Sanskrit texts.</span><span class="lang-sa">संस्कृतग्रन्थानां सङ्गणकीयसंरक्षणम्।</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">nirukti.org</div>
+                <a href="https://www.nirukti.org/" target="_blank" rel="noopener" class="pc-visit" title="Open Nirukti">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="https://www.nirukti.org/" title="Nirukti" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- IQAC -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="episteme-lab.html"><span class="lang-en">EPISTEME</span><span class="lang-sa">एपिस्टीमी</span></a>
+                <span class="pc-tag lang-en">Research prototype · Reasoning</span>
+                <span class="pc-tag lang-sa">गवेषणाप्रारूपः</span>
+              </h3>
+              <p><span class="lang-en">Research prototype for inspectable defeasible reasoning.</span><span class="lang-sa">अपूरणीयतर्काय प्रमाणधरणरचना।</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">episteme-lab.html</div>
+                <a href="episteme-lab.html" class="pc-visit" title="Open Episteme">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="episteme-lab.html" title="Episteme Engine" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Konvo -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://konvo.in" target="_blank" rel="noopener"><span class="lang-en">KONVO</span><span class="lang-sa">कोन्वो</span></a>
+                <span class="pc-tag lang-en">Software</span>
+                <span class="pc-tag lang-sa">तन्त्रांशः</span>
+              </h3>
+              <p><span class="lang-en">Software system at konvo.in.</span><span class="lang-sa">कोन्वो-तन्त्रांशः।</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">konvo.in</div>
+                <a href="https://konvo.in" target="_blank" rel="noopener" class="pc-visit" title="Open Konvo">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="https://konvo.in" title="Konvo" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- IQAC -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener"><span class="lang-en">IQAC</span><span class="lang-sa">आईक्यूएसी</span></a>
+                <span class="pc-tag lang-en">Software · Institutional</span>
+                <span class="pc-tag lang-sa">तन्त्रांशः · संस्थागतः</span>
+              </h3>
+              <p><span class="lang-en">Quality-assurance and NAAC reporting software for institutions.</span><span class="lang-sa">संस्थागतगुणवत्तानिश्चयाय तन्त्रांशः।</span></p>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">iqac-nine.vercel.app</div>
+                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener" class="pc-visit" title="Open IQAC">↗</a>
+              </div>
+              <div class="pc-frame">
+                <iframe src="https://iqac-nine.vercel.app" title="IQAC" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scroll triggered self-drawing Pushpika signature divider -->
+      <div class="signature-divider">
+        <canvas data-motif="kolam-sig" width="320" height="120" style="display: block; margin: 2.5rem auto 1.5rem; max-width: 100%; height: auto;" aria-label="Procedural Pushpika Signature Divider"></canvas>
+      </div>
+
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="color: var(--color-sandstone);">
+        <span>Jeevan Naidu · Research Archive · 2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/archive.js"></script>
+  
+</body>
+</html>
