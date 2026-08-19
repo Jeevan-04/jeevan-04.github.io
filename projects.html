@@ -82,11 +82,44 @@
       </section>
       
       <div class="preview-grid" style="display: block;">
-      <!-- LIVE PLATFORMS -->
-      <h2 style="margin-block-start: var(--spacing-md); font-family: var(--font-display); font-size: 1.5rem; margin-block-end: var(--spacing-sm);">
-        <span class="lang-en">Live Software Platforms</span>
-        <span class="lang-sa">सजीव-तन्त्रांशाः</span>
-      </h2>
+      
+      <!-- Category Tabs -->
+      <div style="display: flex; gap: var(--spacing-sm); margin-block-end: var(--spacing-lg); border-bottom: 1px solid var(--color-sandstone-light); padding-bottom: var(--spacing-xs);">
+        <button onclick="switchTab('live')" id="btn-live" style="background: none; border: none; font-family: var(--font-code); font-size: 0.85rem; color: var(--color-copper); padding: var(--spacing-xs) var(--spacing-sm); cursor: pointer; border-bottom: 2px solid var(--color-copper); text-transform: uppercase; letter-spacing: 0.05em;">Live Software</button>
+        <button onclick="switchTab('theory')" id="btn-theory" style="background: none; border: none; font-family: var(--font-code); font-size: 0.85rem; color: var(--color-ink); padding: var(--spacing-xs) var(--spacing-sm); cursor: pointer; border-bottom: 2px solid transparent; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em;">Research & Theory</button>
+      </div>
+
+      <script>
+        function switchTab(tab) {
+          const liveSection = document.getElementById('live-section');
+          const theorySection = document.getElementById('theory-section');
+          const btnLive = document.getElementById('btn-live');
+          const btnTheory = document.getElementById('btn-theory');
+
+          if (tab === 'live') {
+            liveSection.style.display = 'block';
+            theorySection.style.display = 'none';
+            btnLive.style.color = 'var(--color-copper)';
+            btnLive.style.borderBottom = '2px solid var(--color-copper)';
+            btnLive.style.opacity = '1';
+            btnTheory.style.color = 'var(--color-ink)';
+            btnTheory.style.borderBottom = '2px solid transparent';
+            btnTheory.style.opacity = '0.7';
+          } else {
+            liveSection.style.display = 'none';
+            theorySection.style.display = 'block';
+            btnTheory.style.color = 'var(--color-copper)';
+            btnTheory.style.borderBottom = '2px solid var(--color-copper)';
+            btnTheory.style.opacity = '1';
+            btnLive.style.color = 'var(--color-ink)';
+            btnLive.style.borderBottom = '2px solid transparent';
+            btnLive.style.opacity = '0.7';
+          }
+        }
+      </script>
+
+      <div id="live-section">
+<!-- LIVE PLATFORMS -->
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--spacing-md); justify-content: center; width: 100%; margin-block-end: var(--spacing-xl);">
 
           <!-- ATITHYA -->
@@ -235,11 +268,9 @@
           </div>
       </div>
 
-      <!-- RESEARCH & THEORY -->
-      <h2 style="margin-block-start: var(--spacing-xl); font-family: var(--font-display); font-size: 1.5rem; margin-block-end: var(--spacing-sm);">
-        <span class="lang-en">Research & Theory</span>
-        <span class="lang-sa">गवेषणा सिद्धान्ताश्च</span>
-      </h2>
+      </div>
+      <div id="theory-section" style="display: none;">
+<!-- RESEARCH & THEORY -->
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--spacing-md); justify-content: center; width: 100%; margin-block-end: var(--spacing-xl);">
 
           <!-- EPISTEME ENGINE -->
@@ -294,7 +325,8 @@
           </a>
           
       </div>
-      </div>
+    </div>
+  </div>
       <!-- Scroll triggered self-drawing Pushpika signature divider -->
       <div class="signature-divider">
         <canvas data-motif="kolam-sig" width="320" height="120" style="display: block; margin: 2.5rem auto 1.5rem; max-width: 100%; height: auto;" aria-label="Procedural Pushpika Signature Divider"></canvas>
