@@ -1063,7 +1063,7 @@
             color: var(--color-sandstone);
             overflow: hidden;
             display: -webkit-box;
-            -webkit-line-clamp: 2;
+            -webkit-line-clamp: 8;
             -webkit-box-orient: vertical;
           }
 
@@ -1233,3 +1233,10 @@
 .timeline-media-raw {
   margin-top: var(--spacing-sm);
 }
+
+/* Override fixed height for simple text cards */
+.pc-simple .pc-desc {
+  max-height: none !important;
+  height: auto !important;
+}
+
