@@ -88,6 +88,8 @@
     padding-inline: var(--body-padding-x);
     padding-top: var(--spacing-md);
     padding-bottom: var(--spacing-xl);
+    overflow-wrap: break-word;
+    word-break: break-word;
     
     /* Subtle CSS Loom Weave Background - Grid of threads */
     background-image: 

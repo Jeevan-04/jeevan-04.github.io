@@ -11,6 +11,7 @@
   
   <link rel="stylesheet" href="css/style.css">
   <style>
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
     .paper-content h1 { font-family: var(--font-display); font-size: 2.25rem; font-weight: normal; margin-block-end: var(--spacing-sm); border-bottom: 1px solid var(--color-sandstone-light); padding-bottom: var(--spacing-xs); text-align: center; }
     .paper-content h2 { font-family: var(--font-display); font-size: 1.8rem; margin-block-start: var(--spacing-lg); border-bottom: 1px solid var(--color-sandstone-light); padding-bottom: var(--spacing-xs); }
     .paper-content h3 { font-family: var(--font-display); font-size: 1.4rem; margin-block-start: var(--spacing-md); }
@@ -21,9 +22,9 @@
     .paper-content pre { padding: var(--spacing-md); overflow-x: auto; margin-bottom: var(--spacing-md); }
     .paper-content ul, .paper-content ol { font-size: 1.1rem; line-height: 1.6; margin-bottom: var(--spacing-md); padding-left: var(--spacing-lg); }
     .paper-content li { margin-bottom: var(--spacing-xs); }
-    .paper-content table { border-collapse: collapse; width: 100%; margin-bottom: var(--spacing-md); }
+    .paper-content table { border-collapse: collapse; width: 100%; margin-bottom: var(--spacing-md); display: block; overflow-x: auto; white-space: nowrap; }
     .paper-content th, .paper-content td { border: 1px solid var(--color-sandstone-light); padding: var(--spacing-sm); text-align: left; }
-        .paper-content th { background: rgba(142, 130, 120, 0.08); font-family: var(--font-code); }
+    .paper-content th { background: rgba(142, 130, 120, 0.08); font-family: var(--font-code); }
     @media (max-width: 768px) {
       .paper-content table { display: block; overflow-x: auto; white-space: nowrap; }
     }
