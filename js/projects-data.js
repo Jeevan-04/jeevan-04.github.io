@@ -248,7 +248,7 @@ const PROJECTS_DATA = {
     }
   },
   "cpp-notebook": {
-    "link": "https://github.com/Jeevan-04/cpp-notebook",
+    "link": "https://loom-snowy-eight.vercel.app/home",
     "title": {
       "en": "Cpp Notebook",
       "sa": "\u0938\u0940++ \u0938\u0919\u094d\u0917\u0923\u093f\u0915\u093e\u092a\u0941\u0938\u094d\u0924\u093f\u0915\u093e"

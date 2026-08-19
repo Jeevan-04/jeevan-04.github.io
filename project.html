@@ -154,9 +154,6 @@
   <script src="js/archive.js"></script>
   <script src="js/projects-data.js"></script>
   
-</body>
-</html>
-
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     const projectId = urlParams.get('id');
@@ -209,15 +206,17 @@
            if (typeof logTitle === 'object') {
                logTitle = isSanskrit && logTitle.sa ? logTitle.sa : logTitle.en;
            }
-           let logDate = log.id.replace('log-', '');
-           tocHtml += `<li style="margin-bottom: var(--spacing-xs);"><a href="#${log.id}" style="text-decoration: none; color: var(--color-ink); font-family: var(--font-body); font-size: 0.9rem;"><span style="font-family: var(--font-code); color: var(--color-sandstone); margin-right: var(--spacing-sm);">${logDate}</span> ${logTitle}</a></li>`;
+           let logId = log.id || ('log-' + log.date);
+           let logDate = log.date || (log.id ? log.id.replace('log-', '') : '');
+           tocHtml += `<li style="margin-bottom: var(--spacing-xs);"><a href="#${logId}" style="text-decoration: none; color: var(--color-ink); font-family: var(--font-body); font-size: 0.9rem;"><span style="font-family: var(--font-code); color: var(--color-sandstone); margin-right: var(--spacing-sm);">${logDate}</span> ${logTitle}</a></li>`;
         });
         tocHtml += '</ul></div>';
         
         let logsHtml = tocHtml;
         projectData.logs.forEach(log => {
+          let logId = log.id || ('log-' + log.date);
           logsHtml += `
-            <div id="${log.id}" class="dossier-sheet" style="margin-block-end: var(--spacing-sm);">
+            <div id="${logId}" class="dossier-sheet" style="margin-block-end: var(--spacing-sm);">
               <div style="font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); margin-block-end: var(--spacing-xs);">[${log.display_date}]</div>
               <h3 style="margin-block-start: 0; font-size: 1.2rem;">${log.title.en || log.title}</h3>
               <div style="font-size: 1rem; line-height: 1.5;">${log.content}</div>
@@ -246,3 +245,5 @@
         renderProject();
     }
   </script>
+</body>
+</html>
