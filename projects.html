@@ -25,7 +25,7 @@
         <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
       </div>
       <nav class="site-nav" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link active">
+        <a href="index.html" class="nav-link">
           <span class="lang-en">Home</span>
           <span class="lang-sa">गृहम्</span>
         </a>
@@ -33,7 +33,7 @@
           <span class="lang-en">Context</span>
           <span class="lang-sa">सन्दर्भः</span>
         </a>
-        <a href="projects.html" class="nav-link">
+        <a href="projects.html" class="nav-link active">
           <span class="lang-en">Registry</span>
           <span class="lang-sa">पञ्जिका</span>
         </a>
@@ -70,19 +70,17 @@
 
     <!-- Main Content -->
     <main>
-      <!-- Split Hero Section -->
-      <section class="hero-split mb-lg">
-        <div class="hero-text">
-          <h1 style="font-family: var(--font-display); font-size: 2.25rem; font-weight: normal; margin-block-end: var(--spacing-sm); text-wrap: balance;">
-            <span class="lang-en">Studying how computational systems represent knowledge, reason about it, and make their conclusions inspectable.</span>
-            <span class="lang-sa">सङ्गणकीयप्रणाल्यः ज्ञानं कथं निरूपयन्ति, कथं तर्कयन्ति, स्वनिष्कर्षान् च कथं निरीक्षणीयान् कुर्वन्ति इत्यस्य अध्ययनम्।</span>
-          </h1>
-          <p style="font-size: 1.125rem; line-height: 1.6; text-indent: 0; margin-block-end: var(--spacing-sm);">
-            <span class="lang-en">I am Jeevan Naidu, a computer science student and student researcher. I build software and research prototypes around computational reasoning, systems programming, machine learning, and language technology.</span>
-            <span class="lang-sa">अहं जीवन नायडुः, सङ्गणकविज्ञानस्य छात्रः छात्रगवेषकश्च अस्मि। अहं सङ्गणकीयतर्कस्य, प्रणाली-क्रमादेशनस्य, यन्त्रशिक्षणस्य, भाषाप्रौद्योगिक्याः च क्षेत्रे तन्त्रांशान् गवेषणाप्रारूपाणि च निर्मान्ते।</span>
-          </p>
-          <p style="font-size: 1.125rem; line-height: 1.6; text-indent: 0; margin-block-end: var(--spacing-sm);">
-            <span class="lang-en">My work is 
+      <section class="mb-lg">
+        <h1>
+          <span class="lang-en">Registry of Systems</span>
+          <span class="lang-sa">तन्त्रप्रणालीनां पञ्जिका</span>
+        </h1>
+        <p class="marginal-note">
+          <span class="lang-en">A working record of software projects, research prototypes, experiments, and digital archives.</span>
+          <span class="lang-sa">तन्त्रांशप्रकल्पानां, गवेषणाप्रारूपाणां, प्रयोगाणां, सङ्गणकीयसङ्ग्रहाणां च सक्रियविवरणम्।</span>
+        </p>
+      </section>
+      
       <div class="preview-grid" style="display: block;">
       <!-- LIVE PLATFORMS -->
       <h2 style="margin-block-start: var(--spacing-md); font-family: var(--font-display); font-size: 1.5rem; margin-block-end: var(--spacing-sm);">
@@ -245,7 +243,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--spacing-md); justify-content: center; width: 100%; margin-block-end: var(--spacing-xl);">
 
           <!-- EPISTEME ENGINE -->
-          <a href="episteme-lab.html" class="pc pc-simple" target="_blank" rel="noopener" style="text-decoration: none; display: flex; flex-direction: column; justify-content: center; min-height: 240px; border: 1px solid var(--color-sandstone-light); border-radius: 8px; background: rgba(255, 255, 255, 0.5); padding: var(--spacing-md); cursor: pointer;">
+          <a href="project.html?id=episteme" class="pc pc-simple" target="_blank" rel="noopener" style="text-decoration: none; display: flex; flex-direction: column; justify-content: center; min-height: 240px; border: 1px solid var(--color-sandstone-light); border-radius: 8px; background: rgba(255, 255, 255, 0.5); padding: var(--spacing-md); cursor: pointer;">
             <div class="pc-desc" style="height: auto; border: none; padding: 0;">
               <h3 class="pc-title">
                 <span><span class="lang-en">EPISTEME ENGINE</span><span class="lang-sa">ज्ञान-तन्त्रम्</span></span>
@@ -294,16 +292,7 @@
               <p style="color: var(--color-ink); margin-block-start: var(--spacing-sm);"><span class="lang-en">Interactive C++ computational notebook compiling code blocks cleanly.</span></p>
             </div>
           </a>
-          <!-- Computational Reality -->
-          <a href="project.html?id=comp-reality" class="pc pc-simple" target="_blank" rel="noopener" style="text-decoration: none; display: flex; flex-direction: column; justify-content: center; min-height: 240px; border: 1px solid var(--color-sandstone-light); border-radius: 8px; background: rgba(255, 255, 255, 0.5); padding: var(--spacing-md); cursor: pointer;">
-            <div class="pc-desc" style="height: auto; border: none; padding: 0;">
-              <h3 class="pc-title">
-                <span><span class="lang-en">Computational Reality</span><span class="lang-sa">साङ्गणक-सत्यता</span></span>
-                <span class="pc-tag lang-en">Philosophy</span>
-              </h3>
-              <p style="color: var(--color-ink); margin-block-start: var(--spacing-sm);"><span class="lang-en">A philosophical investigation into reality through the lens of computation.</span></p>
-            </div>
-          </a>
+          
       </div>
       </div>
       <!-- Scroll triggered self-drawing Pushpika signature divider -->

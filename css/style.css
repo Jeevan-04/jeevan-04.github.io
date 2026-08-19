@@ -1006,7 +1006,7 @@
           /* Force cards to maintain width in the flex container */
           .pg .pc {
             min-width: 520px;
-            max-width: 85vw;
+            max-width: 75vw;
             flex: 0 0 auto;
             scroll-snap-align: start;
           }
@@ -1167,16 +1167,16 @@
 
 /* Ensure the cards inside have a fixed base size */
 .carousel-track .pc {
-  min-width: 480px;
-  max-width: 480px;
+  min-width: 320px;
+  max-width: 320px;
   flex: 0 0 auto;
   pointer-events: auto;
 }
 
 @media (max-width: 600px) {
   .carousel-track .pc {
-    min-width: 85vw;
-    max-width: 85vw;
+    min-width: 75vw;
+    max-width: 75vw;
   }
 }
 
