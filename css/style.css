@@ -1130,6 +1130,13 @@
             border: none;
             display: block;
           }
+          
+          /* Miniaturized live sites exclusively for the timeline */
+          .timeline-ledger .pc-frame iframe {
+            width: 300%;
+            height: 300%;
+            transform: scale(0.333);
+          }
 
 
 /* Live Sites Infinite Carousel */
