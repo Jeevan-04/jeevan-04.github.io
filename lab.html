@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epistemic Laboratory — Jeevan Naidu</title>
+  <meta name="description" content="Computational Reality and Epistemic Engine research portals.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-container">
+    
+    <header class="site-header">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div class="site-title">
+          <span class="lang-en">Jeevan Naidu</span>
+          <span class="lang-sa">जीवन नायडु</span>
+        </div>
+        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;">सं</button>
+      </div>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">
+          <span class="lang-en">Home</span>
+          <span class="lang-sa">गृहम्</span>
+        </a>
+        <a href="about.html" class="nav-link">
+          <span class="lang-en">Context</span>
+          <span class="lang-sa">सन्दर्भः</span>
+        </a>
+        <a href="projects.html" class="nav-link">
+          <span class="lang-en">Registry</span>
+          <span class="lang-sa">पञ्जिका</span>
+        </a>
+        <a href="garden.html" class="nav-link">
+          <span class="lang-en">Garden</span>
+          <span class="lang-sa">उद्यानम्</span>
+        </a>
+        <a href="lab.html" class="nav-link active">
+          <span class="lang-en">Lab</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </a>
+        <a href="contact.html" class="nav-link">
+          <span class="lang-en">Contact</span>
+          <span class="lang-sa">सम्पर्कः</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Archival Metadata Ledger -->
+    <div class="archival-header">
+      <div>
+        <span class="lang-en">LOC: MUMBAI, IN</span>
+        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+      </div>
+      <div>
+        <span class="lang-en hindu-calendar-en"></span>
+        <span class="lang-sa hindu-calendar-sa"></span>
+      </div>
+      <div class="text-right">
+        <span class="lang-en">UPDATE: 2026-08-18</span>
+        <span class="lang-sa">शोधनकालः: २०२६-०८-१८</span>
+      </div>
+    </div>
+
+    <main>
+      <section class="mb-lg">
+        <h1>
+          <span class="lang-en">Epistemic Laboratory</span>
+          <span class="lang-sa">प्रयोगशाला</span>
+        </h1>
+        <p class="marginal-note">
+          <span class="lang-en">Decoupled research portals for systems verification, hardware logic simulations, and defeasible argument resolution.</span>
+          <span class="lang-sa">तन्त्रप्रणाली-सत्यापनाय, यन्त्रद्वार-सिमुलेशनकार्याय, अपूरणीययुक्तितर्काय च गवेषणात्मकपटलम्।</span>
+        </p>
+      </section>
+
+      <!-- Routing Click Cards Grid -->
+      <div class="card-grid" style="grid-template-columns: 1fr; gap: var(--spacing-md); margin-block: var(--spacing-lg);">
+        
+        <!-- Box 1: Computation Lab -->
+        <a href="computational_reality/index.html" class="project-card" style="border-inline-start: 4px solid var(--color-indigo); padding: var(--spacing-md); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
+          <div>
+            <span class="font-mono text-indigo" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 500;">LAB I / HARDWARE & ARCHITECTURE</span>
+            <h3 style="font-size: 1.5rem; margin-block-start: var(--spacing-xs); color: var(--color-ink);">
+              <span class="lang-en">Computation Lab</span>
+              <span class="lang-sa">सङ्गणनप्रयोगशाला</span>
+            </h3>
+            <p style="margin-block-start: var(--spacing-xs); color: var(--color-sandstone); font-size: 0.95rem; line-height: 1.5; text-indent: 0;">
+              <span class="lang-en">A bottom-up visual laboratory tracing the physics of information from hardware logic gates up to virtual memory and OS operating layers. Includes 40+ interactive live simulators proving mechanical latency costs.</span>
+              <span class="lang-sa">यन्त्रद्वारेभ्यः प्रचालनतन्त्रपर्यन्तं सजीवसिमुलेटरैः सह सङ्गणकवास्तुकलायाः क्रियात्मकपठनम्। अत्र लैटेंसी-सीमासु कार्यकारि सिमुलेटर-यन्त्राणि वर्तन्ते।</span>
+            </p>
+          </div>
+          <div style="font-family: var(--font-code); font-size: 0.8rem; color: var(--color-indigo); margin-block-start: var(--spacing-sm);">
+            <span class="lang-en">Enter Lab &rarr;</span>
+            <span class="lang-sa">प्रयोगशालां प्रविश &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Box 2: Epistemic Engine -->
+        <a href="episteme-lab.html" class="project-card" style="border-inline-start: 4px solid var(--color-copper); padding: var(--spacing-md); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
+          <div>
+            <span class="font-mono text-copper" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 500;">LAB II / SYMBOLIC ARGUMENTATION</span>
+            <h3 style="font-size: 1.5rem; margin-block-start: var(--spacing-xs); color: var(--color-ink);">
+              <span class="lang-en">Epistemic Engine</span>
+              <span class="lang-sa">ज्ञानयन्त्रम्</span>
+            </h3>
+            <p style="margin-block-start: var(--spacing-xs); color: var(--color-sandstone); font-size: 0.95rem; line-height: 1.5; text-indent: 0;">
+              <span class="lang-en">A proof-carrying symbolic architecture for transparent, auditable defeasible reasoning. Decouples natural language parsing from logic comparison resolution, emitting replayable trace proofs.</span>
+              <span class="lang-sa">अपूरणीयतर्काय प्रतीकात्मकप्रमाणरचना। प्राकृतिकभाषाविश्लेषणं तर्काद् पृथक्कृत्य सत्यापनीयान् सजीवविवरणलेख्यान् सत्यापयति।</span>
+            </p>
+          </div>
+          <div style="font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); margin-block-start: var(--spacing-sm);">
+            <span class="lang-en">Open Engine Portal &rarr;</span>
+            <span class="lang-sa">यन्त्रपटलम् उद्धाटय &rarr;</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Scroll triggered self-drawing Pushpika signature divider -->
+      <div class="signature-divider">
+        <canvas data-motif="kolam-sig" width="320" height="120" style="display: block; margin: 2.5rem auto 1.5rem; max-width: 100%; height: auto;" aria-label="Procedural Pushpika Signature Divider"></canvas>
+      </div>
+
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
+      <div style="color: var(--color-sandstone);">
+        <span>&copy; 2023 Jeevan Naidu</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/archive.js"></script>
+</body>
+</html>

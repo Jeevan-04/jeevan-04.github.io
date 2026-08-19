@@ -576,8 +576,8 @@ function drawSignatureKolam(canvas) {
 
 function getHinduCalendarString() {
   return {
-    en: `29 Jyeshtha • Shukla Paksha, Chaturdashi • 2083`,
-    sa: `२९ ज्येष्ठ • शुक्लपक्षः चतुर्दशी • २०८३ विक्रमसंवत्`
+    en: `21 Shravana • Shukla Paksha, Shashthi • 2083`,
+    sa: `२१ श्रावण • शुक्लपक्षः षष्ठी • २०८३`
   };
 }
 
@@ -611,3 +611,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   updateLangButton();
 });
+
+window.loadLiveIframe = function(button, url) {
+  const container = button.closest('.browser-mockup');
+  const iframe = container.querySelector('iframe');
+  const placeholder = container.querySelector('.browser-placeholder');
+  
+  button.innerText = 'Connecting...';
+  iframe.src = url;
+  iframe.onload = () => {
+    placeholder.classList.add('loaded');
+  };
+};
