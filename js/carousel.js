@@ -24,15 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // The width of the original set of items
     let originalSetWidth = 0;
 
-    function calculateWidths() {
-      originalSetWidth = 0;
-      for (let i = 0; i < items.length; i++) {
-        // Includes margin/gap (gap is 24px per item)
-        const style = window.getComputedStyle(items[i]);
-        const width = items[i].offsetWidth + parseFloat(style.marginLeft || 0) + parseFloat(style.marginRight || 0) + 24; 
-        originalSetWidth += width;
-      }
-    }
+
 
     // Hover to pause
     track.addEventListener('mouseenter', () => isPaused = true);
@@ -110,15 +102,63 @@ document.addEventListener('DOMContentLoaded', () => {
       startX = x;
     }, {passive: true});
 
+    let cardOffsets = [];
+    let cardWidths = [];
+    
+    function calculateWidths() {
+      originalSetWidth = 0;
+      cardOffsets = [];
+      cardWidths = [];
+      const allCards = Array.from(track.children);
+      
+      for (let i = 0; i < items.length; i++) {
+        const style = window.getComputedStyle(items[i]);
+        const w = items[i].offsetWidth;
+        const totalW = w + parseFloat(style.marginLeft || 0) + parseFloat(style.marginRight || 0) + 24;
+        originalSetWidth += totalW;
+      }
+      
+      let currentOffset = 0;
+      for (let i = 0; i < allCards.length; i++) {
+        const style = window.getComputedStyle(allCards[i]);
+        const w = allCards[i].offsetWidth;
+        const totalW = w + parseFloat(style.marginLeft || 0) + parseFloat(style.marginRight || 0) + 24;
+        cardOffsets.push(currentOffset + (w / 2));
+        cardWidths.push(w);
+        currentOffset += totalW;
+      }
+    }
+
     function animate() {
       if (!isPaused && !isDragging) {
         position += speed;
-        // When we scroll exactly one full set length, reset position
         if (position >= originalSetWidth) {
           position -= originalSetWidth;
         }
-        track.style.transform = `translateX(-${position}px)`;
       }
+      track.style.transform = `translateX(-${position}px)`;
+
+      // 3D Coverflow Effect (Math-based, no Layout Thrashing)
+      const viewportCenter = window.innerWidth / 2;
+      const trackRect = wrapper.getBoundingClientRect(); // getBoundingClientRect is fast enough if we do it once per frame
+      const allCards = Array.from(track.children);
+      
+      for (let i = 0; i < allCards.length; i++) {
+        const cardCenter = trackRect.left - position + cardOffsets[i];
+        const distance = Math.abs(viewportCenter - cardCenter);
+        
+        let scale = 1.2 - (distance / 1200);
+        if (scale < 0.85) scale = 0.85;
+        if (scale > 1.2) scale = 1.2;
+        
+        allCards[i].style.transform = `scale(${scale})`;
+        allCards[i].style.zIndex = Math.round(scale * 100);
+        allCards[i].style.opacity = scale < 1.0 ? 0.4 + (scale - 0.85) * 3 : 1.0;
+        
+        // Optimize transition by removing it
+        allCards[i].style.transition = 'none';
+      }
+
       animationId = requestAnimationFrame(animate);
     }
 

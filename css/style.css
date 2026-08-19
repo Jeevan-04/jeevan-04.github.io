@@ -1144,8 +1144,9 @@
 .carousel-wrapper {
   position: relative;
   width: 100%;
-  overflow: hidden;
-  padding-block: var(--spacing-lg);
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding-block: 6rem;
   margin-block-end: var(--spacing-lg);
   border-bottom: 1px dashed var(--color-sandstone-light);
 }
