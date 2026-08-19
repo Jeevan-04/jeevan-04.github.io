@@ -515,6 +515,26 @@
     border-color: var(--color-ink);
   }
 
+  /* Language Toggle Button (Windows 95 Beveled Style) */
+  #lang-toggle-btn {
+    background: #DDD !important;
+    border: 1px solid #666 !important;
+    border-radius: 2px !important;
+    padding: 2px 8px !important;
+    font-family: var(--font-code) !important;
+    font-size: 11px !important;
+    cursor: pointer;
+    color: #000 !important;
+    box-shadow: 1px 1px 0 #FFF inset !important;
+    text-transform: uppercase !important;
+  }
+  
+  #lang-toggle-btn:active {
+    background: #BBB !important;
+    border-style: inset !important;
+    box-shadow: none !important;
+  }
+
   /* Library Book Shelf */
   .library-shelf {
     display: flex;

@@ -12,8 +12,10 @@
   <link rel="stylesheet" href="css/style.css">
   <style>
     /* Robust anti-overflow rules */
-    body, .site-container, .layout-split, .content-area, .paper-content {
-      max-width: 100vw;
+    body {
+      overflow-x: hidden;
+    }
+    .layout-split, .content-area, .paper-content {
       overflow-x: hidden;
     }
     p, li, a, span, div {
