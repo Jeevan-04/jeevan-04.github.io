@@ -968,3 +968,207 @@
 
 
 
+
+          /* Preview grid — horizontal scroll */
+          .pg { 
+            display: flex; 
+            flex-direction: row; 
+            flex-wrap: nowrap; 
+            overflow-x: auto; 
+            gap: 1.5rem; 
+            margin-block: 1.5rem; 
+            padding-bottom: 0.5rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+          }
+          .pg::-webkit-scrollbar { height: 6px; }
+          .pg::-webkit-scrollbar-thumb { background-color: var(--color-sandstone); border-radius: 4px; }
+          .pg::-webkit-scrollbar-track { background-color: rgba(142, 130, 120, 0.1); border-radius: 4px; }
+          
+          /* Force cards to maintain width in the flex container */
+          .pg .pc {
+            min-width: 520px;
+            max-width: 85vw;
+            flex: 0 0 auto;
+            scroll-snap-align: start;
+          }
+
+          /* Every card: fixed total height, no exceptions */
+          .pc {
+            display: flex;
+            flex-direction: column-reverse;
+            border: 1.5px solid var(--color-sandstone);
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(112, 101, 91, 0.10);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+          }
+          .pc:hover {
+            border-color: var(--color-indigo);
+            box-shadow: 0 4px 16px rgba(60, 79, 118, 0.13);
+          }
+
+          /* Description strip — always exactly 80px */
+          .pc-desc {
+            height: 80px;
+            min-height: 80px;
+            max-height: 80px;
+            overflow: hidden;
+            padding: 6px 10px;
+            border-top: 1px solid var(--color-sandstone-light);
+            box-sizing: border-box;
+          }
+          .pc-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: normal;
+            margin: 0 0 2px;
+            line-height: 1.2;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+          }
+          .pc-title a { color: var(--color-ink); text-decoration: none; }
+          .pc-tag {
+            font-family: var(--font-code);
+            font-size: 0.6rem;
+            color: var(--color-copper);
+            text-transform: uppercase;
+            white-space: nowrap;
+          }
+          .pc-desc p {
+            margin: 0;
+            font-size: 0.78rem;
+            line-height: 1.3;
+            text-indent: 0;
+            color: var(--color-sandstone);
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+          }
+
+          /* Browser chrome — always exactly 280px */
+          .pc-chrome {
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+          }
+          .pc-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 8px;
+            background: var(--color-sandstone-light);
+            border-bottom: 1px solid rgba(112,101,91,0.12);
+            flex-shrink: 0;
+          }
+          .pc-dots { display: flex; gap: 3px; }
+          .pc-dot { width: 7px; height: 7px; border-radius: 50%; }
+          .pc-dot.r { background: #ff5f56; }
+          .pc-dot.y { background: #ffbd2e; }
+          .pc-dot.g { background: #27c93f; }
+          .pc-url {
+            flex: 1;
+            font-family: var(--font-code);
+            font-size: 0.65rem;
+            color: var(--color-sandstone);
+            background: var(--color-paper);
+            border: 1px solid rgba(112,101,91,0.1);
+            border-radius: 3px;
+            padding: 2px 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: center;
+          }
+          .pc-visit {
+            display: flex; align-items: center; justify-content: center;
+            width: 16px; height: 16px;
+            border: 1px solid rgba(112,101,91,0.25);
+            border-radius: 3px;
+            background: var(--color-paper);
+            text-decoration: none;
+            font-size: 0.75rem;
+            color: var(--color-sandstone);
+            flex-shrink: 0;
+            transition: color 0.2s, border-color 0.2s;
+          }
+          .pc-visit:hover { color: var(--color-indigo); border-color: var(--color-indigo); }
+          .pc-frame {
+            flex: 1;
+            position: relative;
+            background: #fff;
+            overflow: hidden;
+          }
+          .pc-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+          }
+
+
+/* Live Sites Infinite Carousel */
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: var(--spacing-lg);
+  margin-block-end: var(--spacing-lg);
+  border-bottom: 1px dashed var(--color-sandstone-light);
+}
+
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  width: max-content;
+  cursor: grab;
+  /* Prevent text selection while dragging */
+  user-select: none;
+}
+
+.carousel-track:active {
+  cursor: grabbing;
+}
+
+/* Ensure the cards inside have a fixed base size */
+.carousel-track .pc {
+  min-width: 480px;
+  max-width: 480px;
+  flex: 0 0 auto;
+  pointer-events: auto;
+}
+
+@media (max-width: 600px) {
+  .carousel-track .pc {
+    min-width: 85vw;
+    max-width: 85vw;
+  }
+}
+
+/* View All Grid Override */
+.carousel-wrapper.view-all-mode {
+  overflow: visible;
+}
+
+.carousel-wrapper.view-all-mode .carousel-track {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  transform: none !important;
+}
+
+.carousel-wrapper.view-all-mode .pc {
+  transform: scale(1) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.carousel-wrapper.view-all-mode .pc:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 4px 16px rgba(60, 79, 118, 0.13) !important;
+}
