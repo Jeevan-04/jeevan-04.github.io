@@ -202,86 +202,128 @@
           <span class="lang-en">Professional Ledger</span>
           <span class="lang-sa">वृत्तिविवरणम्</span>
         </h2>
-        <table
-          style="width: 100%; border-collapse: collapse; margin-block: var(--spacing-md); font-family: var(--font-body); font-size: 1rem;">
+        <style>
+          .ledger-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-block: var(--spacing-md);
+            font-family: var(--font-body);
+            font-size: 1rem;
+          }
+          .ledger-table th {
+            padding-block: var(--spacing-xs);
+            font-weight: normal;
+            text-align: left;
+          }
+          .ledger-table td {
+            padding-block: var(--spacing-sm);
+            vertical-align: top;
+          }
+          .ledger-tr-head {
+            border-bottom: 2px solid var(--color-ink);
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            color: var(--color-sandstone);
+          }
+          .ledger-tr {
+            border-bottom: 1px solid var(--color-sandstone-light);
+          }
+          .ledger-col-1 { width: 160px; font-family: var(--font-code); font-size: 0.8rem; }
+          .ledger-col-2 { width: 200px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; }
+          
+          @media (max-width: 680px) {
+            .ledger-table, .ledger-table tbody, .ledger-table tr, .ledger-table td {
+              display: block;
+              width: 100%;
+            }
+            .ledger-table thead {
+              display: none;
+            }
+            .ledger-tr {
+              margin-bottom: 1.5rem;
+              padding-bottom: 0.5rem;
+              border-bottom: 1px dashed var(--color-sandstone-light);
+            }
+            .ledger-table td {
+              padding-block: 0.2rem;
+            }
+            .ledger-col-1 {
+              width: 100%;
+              color: var(--color-sandstone);
+              margin-bottom: 0.25rem;
+            }
+            .ledger-col-2 {
+              width: 100%;
+              margin-bottom: 0.5rem;
+            }
+          }
+        </style>
+        <table class="ledger-table">
           <thead>
-            <tr
-              style="border-bottom: 2px solid var(--color-ink); text-align: left; font-family: var(--font-code); font-size: 0.75rem; color: var(--color-sandstone);">
-              <th style="padding-block: var(--spacing-xs); font-weight: normal; width: 160px;">
+            <tr class="ledger-tr-head">
+              <th class="ledger-col-1">
                 <span class="lang-en">Period</span>
                 <span class="lang-sa">कालः</span>
               </th>
-              <th style="padding-block: var(--spacing-xs); font-weight: normal; width: 200px;">
+              <th class="ledger-col-2">
                 <span class="lang-en">Organization</span>
                 <span class="lang-sa">संस्था</span>
               </th>
-              <th style="padding-block: var(--spacing-xs); font-weight: normal;">
+              <th>
                 <span class="lang-en">Role & Context</span>
                 <span class="lang-sa">कार्यम्</span>
               </th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid var(--color-sandstone-light);">
-              <td style="padding-block: var(--spacing-sm); font-family: var(--font-code); font-size: 0.8rem;"
-                valign="top">
+            <tr class="ledger-tr">
+              <td class="ledger-col-1">
                 <span class="lang-en">July 2025 – Present</span>
                 <span class="lang-sa">जुलाई २०२५ – वर्तमानः</span>
               </td>
-              <td
-                style="padding-block: var(--spacing-sm); font-family: var(--font-display); font-size: 1.15rem; font-weight: 500;"
-                valign="top">
+              <td class="ledger-col-2">
                 <strong><a href="https://konvo.in" target="_blank" class="text-link">Konvo</a></strong>
               </td>
-              <td style="padding-block: var(--spacing-sm);" valign="top">
+              <td>
                 <span class="lang-en">Co-Founder & CTO. Building the technical foundations of a conversational AI platform, including backend architecture, communication infrastructure, service boundaries, and real-time system components.</span>
                 <span class="lang-sa">सह-संस्थापकः मुख्यतन्त्रज्ञश्च। संवादात्मक-कृत्रिमबुद्धि-मञ्चस्य तान्तिकमूलतत्त्वानि निर्मान्ते, यत्र पृष्ठभागवास्तुकला, सञ्चारसंरचना, सेवासीमाः, सजीवप्रणालीघटकाश्च अन्तर्भवन्ति।</span>
               </td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--color-sandstone-light);">
-              <td style="padding-block: var(--spacing-sm); font-family: var(--font-code); font-size: 0.8rem;"
-                valign="top">
+            <tr class="ledger-tr">
+              <td class="ledger-col-1">
                 <span class="lang-en">July 2025 – Nov 2025</span>
                 <span class="lang-sa">जुलाई २०२५ – नवम्बर २०२५</span>
               </td>
-              <td
-                style="padding-block: var(--spacing-sm); font-family: var(--font-display); font-size: 1.15rem; font-weight: 500;"
-                valign="top">
+              <td class="ledger-col-2">
                 <strong>ITM Group of Institutions</strong>
               </td>
-              <td style="padding-block: var(--spacing-sm);" valign="top">
+              <td>
                 <span class="lang-en">Software Developer Intern. Developed internal software, documentation, and reporting workflows supporting institutional quality-assurance processes.</span>
                 <span class="lang-sa">तन्त्रांशविकासक-प्रशिक्षुः। संस्थागत-गुणवत्ता-निश्चयप्रक्रियाणां समर्थनाय आन्तरिकतन्त्रांशस्य, प्रलेखीकरणस्य, प्रतिवेदनप्रवाहाणां च विकासः कृतः।</span>
               </td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--color-sandstone-light);">
-              <td style="padding-block: var(--spacing-sm); font-family: var(--font-code); font-size: 0.8rem;"
-                valign="top">
+            <tr class="ledger-tr">
+              <td class="ledger-col-1">
                 <span class="lang-en">2024 – Present</span>
                 <span class="lang-sa">२०२४ – वर्तमानः</span>
               </td>
-              <td
-                style="padding-block: var(--spacing-sm); font-family: var(--font-display); font-size: 1.15rem; font-weight: 500;"
-                valign="top">
+              <td class="ledger-col-2">
                 <strong><a href="https://nirukti.org" target="_blank" class="text-link">Nirukti</a></strong>
               </td>
-              <td style="padding-block: var(--spacing-sm);" valign="top">
+              <td>
                 <span class="lang-en">Founder. Independent project exploring structured digital preservation of classical Sanskrit texts, including text organization, linguistic metadata, and interfaces for studying source material.</span>
                 <span class="lang-sa">संस्थापकः। अभिजातसंस्कृतग्रन्थानां संरचनात्मकसङ्गणकीयसंरक्षणाय स्वतन्त्रप्रकल्पः, यत्र पाठव्यवस्था, भाषीय-अधिसङ्ग्रहः (metadata), मूलसामग्र्याः अध्ययनाय अन्तरापृष्ठानि (interfaces) च अन्तर्भवन्ति।</span>
               </td>
             </tr>
-            <tr style="border-bottom: 1px solid var(--color-sandstone-light);">
-              <td style="padding-block: var(--spacing-sm); font-family: var(--font-code); font-size: 0.8rem;"
-                valign="top">
+            <tr class="ledger-tr">
+              <td class="ledger-col-1">
                 <span class="lang-en">June 2024 – Oct 2024</span>
                 <span class="lang-sa">जून २०२४ – अक्टूबर २०२४</span>
               </td>
-              <td
-                style="padding-block: var(--spacing-sm); font-family: var(--font-display); font-size: 1.15rem; font-weight: 500;"
-                valign="top">
+              <td class="ledger-col-2">
                 <strong>Network18 Media</strong>
               </td>
-              <td style="padding-block: var(--spacing-sm);" valign="top">
+              <td>
                 <span class="lang-en">Strategy & Research Analytics. Worked on research and analytics involving regional-language and cultural media and helped develop systems for organizing and examining media trends.</span>
                 <span class="lang-sa">प्रादेशिकभाषा-सांस्कृतिकमाध्यमसम्बन्धिगवेषणाय विश्लेषणाय च कार्यं कृतं, वृत्तप्रवृत्तीनां व्यवस्थायै परीक्षायै च प्रणाल्यानां विकासे साहाय्यं कृतम्।</span>
               </td>
