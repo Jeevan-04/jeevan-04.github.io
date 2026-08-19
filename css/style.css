@@ -966,32 +966,5 @@
   }
 }
 
-/* Registry Horizontal Scroll */
-#projects-grid {
-  display: flex !important;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: var(--spacing-md);
-  padding-bottom: var(--spacing-sm);
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-}
-#projects-grid::-webkit-scrollbar {
-  height: 6px;
-}
-#projects-grid::-webkit-scrollbar-thumb {
-  background-color: var(--color-sandstone);
-  border-radius: 4px;
-}
-#projects-grid::-webkit-scrollbar-track {
-  background-color: rgba(142, 130, 120, 0.1);
-  border-radius: 4px;
-}
-#projects-grid .project-card {
-  min-width: 320px;
-  max-width: 360px;
-  flex: 0 0 auto;
-  scroll-snap-align: start;
-}
+
 
