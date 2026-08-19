@@ -330,28 +330,33 @@
   /* Timeline Ledger */
   .timeline-ledger {
     position: relative;
-    padding-inline-start: var(--spacing-md);
-    border-inline-start: 1px solid var(--color-sandstone-light);
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
     gap: var(--spacing-md);
-    margin-block: var(--spacing-md);
+    margin-block: var(--spacing-xl) var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
   }
 
   .timeline-node {
     position: relative;
+    flex: 0 0 380px;
+    scroll-snap-align: start;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-sandstone-light);
   }
 
   .timeline-node::before {
     content: "";
     position: absolute;
-    inline-size: 9px;
-    block-size: 9px;
+    width: 9px;
+    height: 9px;
     background-color: var(--color-paper);
     border: 1px solid var(--color-copper);
     border-radius: 50%;
-    inset-inline-start: calc(-1 * var(--spacing-md) - 5px);
-    inset-block-start: 6px;
+    top: -5px;
+    left: 0;
   }
 
   .timeline-date {
@@ -1103,8 +1108,12 @@
             overflow: hidden;
           }
           .pc-frame iframe {
-            width: 100%;
-            height: 100%;
+            position: absolute;
+            top: 0; left: 0;
+            width: 250%;
+            height: 250%;
+            transform: scale(0.4);
+            transform-origin: top left;
             border: none;
             display: block;
           }
