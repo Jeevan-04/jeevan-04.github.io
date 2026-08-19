@@ -1194,3 +1194,31 @@
   transform: translateY(-4px) !important;
   box-shadow: 0 4px 16px rgba(60, 79, 118, 0.13) !important;
 }
+
+/* Lightweight Timeline Nodes (Not Boxes) */
+.timeline-content {
+  padding-inline-end: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  cursor: pointer;
+}
+
+.timeline-date {
+  font-size: 0.8rem;
+  margin-block-end: 4px;
+}
+
+.timeline-media {
+  margin-top: var(--spacing-sm);
+  height: 200px;
+  border: 1px solid var(--color-sandstone-light);
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.timeline-media-raw {
+  margin-top: var(--spacing-sm);
+}
