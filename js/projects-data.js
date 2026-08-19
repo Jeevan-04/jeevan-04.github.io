@@ -19,8 +19,8 @@ const PROJECTS_DATA = {
       "sa": "\u092e\u0941\u0916\u094d\u092f\u0938\u0902\u0930\u091a\u092f\u093f\u0924\u093e"
     },
     "abstract": {
-      "en": "A proof-carrying symbolic architecture separating natural language parsing from defeasible logical comparative resolution.",
-      "sa": "\u092a\u094d\u0930\u093e\u0915\u0943\u0924\u093f\u0915\u092d\u093e\u0937\u093e\u0935\u093f\u0936\u094d\u0932\u0947\u0937\u0923\u0902 \u0924\u0930\u094d\u0915\u093e\u0926\u094d \u092a\u0943\u0925\u0915\u094d\u0915\u0943\u0924\u094d\u092f \u0905\u092a\u0942\u0930\u0923\u0940\u092f\u0924\u0930\u094d\u0915\u0938\u094d\u092f \u092a\u094d\u0930\u0924\u0940\u0915\u093e\u0924\u094d\u092e\u0915\u092a\u094d\u0930\u092e\u093e\u0923\u0930\u091a\u0928\u093e\u0964"
+      "en": "A modular proof-carrying architecture for defeasible reasoning. Separates parsing, belief storage, argument construction, and proof generation.",
+      "sa": "अपूरणीयतर्कणाय एकः सोपानबद्धः प्रमाणधरणप्रारूपः। अयं भाषाविश्लेषणं, विश्वाससङ्ग्रहणं, वादनिर्माणं, प्रमाणोत्पादनं च परस्परं पृथक् करोति।"
     },
     "philosophy": {
       "en": "True reasoning requires transparency of lineage. Episteme enforces symbolic proof structures that evaluate argument attack graphs to resolve contradictions instead of guessing.",
@@ -178,8 +178,8 @@ const PROJECTS_DATA = {
       "sa": "\u0938\u0902\u0938\u094d\u0925\u093e\u092a\u0915\u0903"
     },
     "abstract": {
-      "en": "Digital serialization formats encoding structural constraints to verify classical Sanskrit textual invariants.",
-      "sa": "\u0938\u0902\u0938\u094d\u0915\u0943\u0924\u0917\u094d\u0930\u0928\u094d\u0925\u093e\u0928\u093e\u0902 \u0938\u0902\u0930\u091a\u0928\u093e\u0924\u094d\u092e\u0915\u0938\u0940\u092e\u093e\u0903 \u0938\u0924\u094d\u092f\u093e\u092a\u092f\u093f\u0924\u0941\u0902 \u0905\u092a\u0930\u093f\u0935\u0930\u094d\u0924\u0928\u0940\u092f\u0932\u0947\u0916\u093e\u092a\u094d\u0930\u093e\u0930\u0942\u092a\u092e\u094d\u0964"
+      "en": "A digital preservation project exploring structured representations of classical Sanskrit texts.",
+      "sa": "अभिजातसंस्कृतग्रन्थानां संरचनात्मकसङ्गणकीयसंरक्षणाय अन्वेषणात्मकप्रकल्पः।"
     },
     "philosophy": {
       "en": "Data preservation across centuries is an engineering problem. Nirukti encodes rules of meter and index as cryptographic checks directly on text strings to prevent corruption.",
@@ -232,15 +232,15 @@ const PROJECTS_DATA = {
     },
     "status": {
       "en": "Interactive Book",
-      "sa": "\u0938\u0902\u0935\u093e\u0926\u093e\u0924\u094d\u092e\u0915\u0917\u094d\u0930\u0928\u094d\u0925\u0903"
+      "sa": "\u0938\u0902\u0935\u093e\u0926\u093e\u0924\u094d\u0925\u0915\u0917\u094d\u0930\u0928\u094d\u0925\u0903"
     },
     "role": {
       "en": "Author",
       "sa": "\u0917\u094d\u0930\u0928\u094d\u0925\u0915\u093e\u0930\u0903"
     },
     "abstract": {
-      "en": "A bottom-up interactive book investigating the physical and logic limits of hardware gates up to OS operating layers.",
-      "sa": "\u092f\u0928\u094d\u0924\u094d\u0930\u0926\u094d\u0935\u093e\u0930\u0947\u092d\u094d\u092f\u0903 \u092a\u094d\u0930\u091a\u093e\u0932\u0928\u0924\u0928\u094d\u0924\u094d\u0930\u092a\u0930\u094d\u092f\u0928\u094d\u0924\u0902 \u092d\u094c\u0924\u093f\u0915\u0924\u093e\u0930\u094d\u0915\u093f\u0915\u0938\u0940\u092e\u093e\u0938\u0941 \u0930\u091a\u0928\u093e\u0924\u094d\u092e\u0915\u092e\u0928\u094d\u0924\u0930\u0915\u094d\u0930\u093f\u092f\u093e\u0924\u094d\u092e\u0915\u0902 \u092a\u0941\u0938\u094d\u0924\u0915\u092e\u094d\u0964"
+      "en": "A bottom-up exploration of computation, from physical mechanisms and logic gates to memory, processors, and operating systems.",
+      "sa": "भौतिकद्वारतः प्रचालनतन्त्रपर्यन्तं सोपानबद्धं सङ्गणनविज्ञानान्वेषणम्।"
     },
     "philosophy": {
       "en": "Understanding complex systems requires constructing them from first principles, building logic gates from silicon and operating systems from assembly.",

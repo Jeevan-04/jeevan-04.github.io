@@ -62,6 +62,18 @@
     --spacing-md: 2rem;
     --spacing-lg: 3.5rem;
     --spacing-xl: 6rem;
+
+    /* Mobile overrides */
+    --body-padding-x: var(--spacing-md);
+  }
+
+  @media (max-width: 600px) {
+    :root {
+      --body-padding-x: var(--spacing-sm);
+      --spacing-md: 1.25rem;
+      --spacing-lg: 2.5rem;
+      --spacing-xl: 3.5rem;
+    }
   }
 }
 
@@ -71,7 +83,7 @@
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: 1.125rem;
-    padding-inline: var(--spacing-md);
+    padding-inline: var(--body-padding-x);
     padding-block: var(--spacing-xl);
     
     /* Subtle CSS Loom Weave Background - Grid of threads */
@@ -118,12 +130,12 @@
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
     margin-block-end: var(--spacing-sm);
   }
 
   h2 {
-    font-size: 1.85rem;
+    font-size: clamp(1.4rem, 4vw, 1.85rem);
     margin-block-start: var(--spacing-lg);
     margin-block-end: var(--spacing-sm);
     border-block-end: 1px solid var(--color-sandstone-light);
@@ -132,7 +144,7 @@
   }
 
   h3 {
-    font-size: 1.35rem;
+    font-size: clamp(1.1rem, 3.5vw, 1.35rem);
     margin-block-start: var(--spacing-md);
     margin-block-end: var(--spacing-xs);
   }
@@ -284,19 +296,31 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: baseline;
-    gap: var(--spacing-sm);
+    gap: var(--spacing-xs);
     font-family: var(--font-code);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--color-sandstone);
     margin-block-end: var(--spacing-md);
     border-block-end: 1px dashed var(--color-sandstone-light);
     padding-block-end: var(--spacing-xs);
+    overflow: hidden;
   }
 
   .archival-header > div:nth-child(1) { text-align: left; }
   .archival-header > div:nth-child(2) { text-align: center; }
   .archival-header > div:nth-child(3) { text-align: right; }
 
+  @media (max-width: 480px) {
+    .archival-header {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      font-size: 0.7rem;
+    }
+    .archival-header > div:nth-child(2),
+    .archival-header > div:nth-child(3) {
+      text-align: left;
+    }
+  }
 
   /* Timeline Ledger */
   .timeline-ledger {
@@ -599,6 +623,12 @@
     }
   }
 
+  @media (max-width: 480px) {
+    .hero-split {
+      text-align: left;
+    }
+  }
+
   /* Live Browser Mockup */
   .browser-mockup {
     border: 1px solid var(--color-sandstone-light);
@@ -715,9 +745,62 @@
     margin-block: var(--spacing-md);
   }
 
-  @media (max-width: 900px) {
+  /* Fixed total card height — all 4 cards identical */
+  .preview-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 420px;        /* total fixed height */
+    min-height: 0;
+  }
+
+  /* Description section: always exactly 90px tall */
+  .preview-card-desc {
+    height: 90px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-sandstone-light);
+    padding-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* Browser mockup fills the remaining 330px */
+  .preview-card-wrapper .browser-mockup {
+    flex: 1;
+    margin-block: 0;
+    margin-top: 8px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Viewport fills whatever the mockup has */
+  .preview-card-wrapper .browser-viewport {
+    height: 100%;
+  }
+
+  /* Tablet: slightly shorter */
+  @media (max-width: 900px) and (min-width: 701px) {
+    .preview-card-wrapper {
+      height: 380px;
+    }
+  }
+
+  /* Mobile: single column, remove fixed heights */
+  @media (max-width: 700px) {
     .preview-grid {
       grid-template-columns: 1fr;
+      gap: var(--spacing-sm);
+    }
+    .preview-card-wrapper {
+      height: auto;
+    }
+    .preview-card-desc {
+      height: auto;
+      overflow: visible;
+    }
+    .preview-card-wrapper .browser-viewport {
+      height: 200px;
     }
   }
 }
@@ -755,7 +838,19 @@
   /* Global word wrapping for long compound words (especially Sanskrit) */
   * {
     overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
   }
+
+  body {
+    font-size: 1rem;
+    padding-block: var(--spacing-lg);
+  }
+
+  .site-container {
+    gap: var(--spacing-md);
+  }
+
   .lang-sa {
     word-break: break-word;
     white-space: normal;
@@ -772,5 +867,76 @@
   p, h1, h2, h3, h4, h5, h6, span, a, div {
     word-break: break-word;
     overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+
+  /* Footer stays centered on mobile */
+  .site-footer {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    text-align: center;
+  }
+
+  /* Nav wraps cleanly */
+  .site-nav {
+    row-gap: 0.35rem;
+  }
+
+  /* Book container less padding */
+  .book-container {
+    padding: var(--spacing-sm);
+  }
+
+  /* Dossier meta stacks */
+  .dossier-meta {
+    grid-template-columns: 1fr;
+  }
+
+  /* Archival header stack on very small screens */
+  .archival-header {
+    grid-template-columns: 1fr;
+  }
+  .archival-header > div:nth-child(2),
+  .archival-header > div:nth-child(3) {
+    text-align: left;
+  }
+
+  /* Preview grid: single column on mobile */
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Browser mockup viewport: shorter on mobile, handled per-context */
+
+  /* Timeline don't overflow */
+  .timeline-ledger {
+    padding-inline-start: var(--spacing-sm);
+  }
+
+  /* Lab layout stacks */
+  .lab-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 0.95rem;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  .site-title {
+    font-size: 1.5rem;
+  }
+  /* preview-card viewport handled by .preview-card-wrapper height:auto on mobile */
+  /* Inline flex items stack on tiny screens */
+  .preview-card-wrapper h3 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .dossier-record {
+    padding: var(--spacing-sm);
   }
 }

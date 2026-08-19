@@ -74,8 +74,8 @@
           <span class="lang-sa">तन्त्रप्रणालीनां पञ्जिका</span>
         </h1>
         <p class="marginal-note">
-          <span class="lang-en">Immutable systems software, logical reasoning solvers, and digital archives compiled over development cycles.</span>
-          <span class="lang-sa">विकासचक्रेषु निर्मितानां तन्त्रप्रणालीनां, तार्किकशोधकानां, सङ्गणकीयलेखानां च सङ्ग्रहः।</span>
+          <span class="lang-en">A working record of software projects, research prototypes, experiments, and digital archives.</span>
+          <span class="lang-sa">तन्त्रांशप्रकल्पानां, गवेषणाप्रारूपाणां, प्रयोगाणां, सङ्गणकीयसङ्ग्रहाणां च सक्रियविवरणम्।</span>
         </p>
       </section>
 
@@ -85,17 +85,21 @@
           <span class="lang-en">all</span>
           <span class="lang-sa">सर्वम्</span>
         </button>
-        <button class="btn filter-btn" onclick="filterCategory('reasoning', this)">
-          <span class="lang-en">reasoning systems</span>
-          <span class="lang-sa">तर्कप्रणाल्यः</span>
+        <button class="btn filter-btn" onclick="filterCategory('research', this)">
+          <span class="lang-en">research</span>
+          <span class="lang-sa">गवेषणा</span>
         </button>
-        <button class="btn filter-btn" onclick="filterCategory('systems', this)">
-          <span class="lang-en">systems software</span>
-          <span class="lang-sa">तन्त्रप्रणाल्यः</span>
+        <button class="btn filter-btn" onclick="filterCategory('software', this)">
+          <span class="lang-en">software</span>
+          <span class="lang-sa">तन्त्रांशः</span>
         </button>
         <button class="btn filter-btn" onclick="filterCategory('archives', this)">
-          <span class="lang-en">archives & books</span>
-          <span class="lang-sa">सङ्ग्रहाः ग्रन्थाश्च</span>
+          <span class="lang-en">archives</span>
+          <span class="lang-sa">सङ्ग्रहाः</span>
+        </button>
+        <button class="btn filter-btn" onclick="filterCategory('writing', this)">
+          <span class="lang-en">writing</span>
+          <span class="lang-sa">लेखनम्</span>
         </button>
       </div>
 
@@ -103,7 +107,7 @@
       <div class="card-grid" id="projects-grid">
         
         <!-- Episteme -->
-        <div class="project-card" data-category="reasoning" onclick="window.location='project.html?id=episteme'" style="cursor: pointer;">
+        <div class="project-card" data-category="research" onclick="window.location='project.html?id=episteme'" style="cursor: pointer;">
           <div>
             <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_EPISTEME</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
@@ -113,18 +117,24 @@
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">A proof-carrying symbolic architecture separating language parsing from defeasible logical comparative resolution.</span>
-              <span class="lang-sa">प्राकृतिकभाषाविश्लेषणं तर्काद् पृथक्कृत्य अपूरणीयतर्कस्य प्रतीकात्मकप्रमाणरचना।</span>
+              <span class="lang-en">A modular proof-carrying architecture for defeasible reasoning. Separates parsing, belief storage, argument construction, and proof generation.</span>
+              <span class="lang-sa">अपूरणीयतर्कणाय एकः सोपानबद्धः प्रमाणधरणप्रारूपः। अयं भाषाविश्लेषणं, विश्वाससङ्ग्रहणं, वादनिर्माणं, प्रमाणोत्पादनं च परस्परं पृथक् करोति।</span>
             </p>
           </div>
-          <div class="tag-container">
-            <span class="tag">Active Build</span>
-            <span class="tag">Reasoning</span>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: RESEARCH PROTOTYPE</span>
+              <span class="lang-sa">रूपम्: गवेषणा-प्रारूपः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: ACTIVE</span>
+              <span class="lang-sa">दशा: सक्रियः</span>
+            </span>
           </div>
         </div>
 
         <!-- Nirukti -->
-        <div class="project-card" data-category="archives" onclick="window.location='project.html?id=nirukti'" style="cursor: pointer;">
+        <div class="project-card" data-category="research archives" onclick="window.location='project.html?id=nirukti'" style="cursor: pointer;">
           <div>
             <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">ARC_NIRUKTI</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
@@ -134,18 +144,24 @@
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">Digital serialization formats encoding structural constraints to verify classical Sanskrit textual invariants.</span>
-              <span class="lang-sa">संस्कृतग्रन्थानां संरचनात्मकसीमाः सत्यापयितुं अपरिवर्तनीयलेखाप्रारूपम्।</span>
+              <span class="lang-en">A digital preservation project exploring structured representations of classical Sanskrit texts.</span>
+              <span class="lang-sa">अभिजातसंस्कृतग्रन्थानां संरचनात्मकसङ्गणकीयसंरक्षणाय अन्वेषणात्मकप्रकल्पः।</span>
             </p>
           </div>
-          <div class="tag-container">
-            <span class="tag">Research</span>
-            <span class="tag">Sanskrit</span>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: ARCHIVAL / RESEARCH</span>
+              <span class="lang-sa">रूपम्: अभिलेख / गवेषणा-प्रकल्पः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: ACTIVE</span>
+              <span class="lang-sa">दशा: सक्रियः</span>
+            </span>
           </div>
         </div>
 
         <!-- Computational Reality -->
-        <div class="project-card" data-category="archives" onclick="window.location='project.html?id=computational-reality'" style="cursor: pointer;">
+        <div class="project-card" data-category="archives writing" onclick="window.location='project.html?id=computational-reality'" style="cursor: pointer;">
           <div>
             <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">BK_REALITY</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
@@ -155,18 +171,24 @@
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">A bottom-up interactive book investigating the physical and logic limits of hardware gates up to OS operating layers.</span>
-              <span class="lang-sa">यन्त्रद्वारेभ्यः प्रचालनतन्त्रपर्यन्तं भौतिकतार्किकसीमासु रचनात्मकमन्तरक्रियात्मकं पुस्तकम्।</span>
+              <span class="lang-en">A bottom-up exploration of computation, from physical mechanisms and logic gates to memory, processors, and operating systems.</span>
+              <span class="lang-sa">भौतिकद्वारतः प्रचालनतन्त्रपर्यन्तं सोपानबद्धं सङ्गणनविज्ञानान्वेषणम्।</span>
             </p>
           </div>
-          <div class="tag-container">
-            <span class="tag">Book</span>
-            <span class="tag">Interactive</span>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: BOOK / LEARNING PROJECT</span>
+              <span class="lang-sa">रूपम्: ग्रन्थ / शिक्षण-प्रकल्पः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: DEVELOPMENT</span>
+              <span class="lang-sa">दशा: विकसमानः</span>
+            </span>
           </div>
         </div>
 
         <!-- Cpp Notebook -->
-        <div class="project-card" data-category="systems" onclick="window.location='project.html?id=cpp-notebook'" style="cursor: pointer;">
+        <div class="project-card" data-category="software" onclick="window.location='project.html?id=cpp-notebook'" style="cursor: pointer;">
           <div>
             <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_CPP_NOTEBOOK</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
@@ -180,14 +202,20 @@
               <span class="lang-sa">सी-प्लस-प्लस सङ्गणकखण्डानां सुचारुरूपेण सङ्कलनकारि साधनम्।</span>
             </p>
           </div>
-          <div class="tag-container">
-            <span class="tag">Notebook</span>
-            <span class="tag">C++</span>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: SOFTWARE PROJECT</span>
+              <span class="lang-sa">रूपम्: तन्त्रांश-प्रकल्पः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: ACTIVE</span>
+              <span class="lang-sa">दशा: सक्रियः</span>
+            </span>
           </div>
         </div>
 
         <!-- Vistara -->
-        <div class="project-card" data-category="systems" onclick="window.location='project.html?id=vistara'" style="cursor: pointer;">
+        <div class="project-card" data-category="software" onclick="window.location='project.html?id=vistara'" style="cursor: pointer;">
           <div>
             <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">MEM_VISTARA</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
@@ -197,18 +225,24 @@
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">High-performance spatial memory allocator tracking provenance and latency boundaries across hardware layers.</span>
-              <span class="lang-sa">स्मृतिस्थानानां वेगयुक्तं वितरणं कुर्वन् लैटेंसी-सीमासु कार्यकारि स्मृतिनियामकसाधनम्।</span>
+              <span class="lang-en">An experiment in memory allocation and provenance tracking across different computational layers.</span>
+              <span class="lang-sa">विविधसङ्गणनस्तरेषु स्मृतिवितरणस्य (memory allocation) ज्ञानमूलान्वेषणस्य च प्रयोगः।</span>
             </p>
           </div>
-          <div class="tag-container">
-            <span class="tag">Systems</span>
-            <span class="tag">C++</span>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: SYSTEMS EXPERIMENT</span>
+              <span class="lang-sa">रूपम्: तन्त्रप्रणाली-प्रयोगः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: PROTOTYPE</span>
+              <span class="lang-sa">दशा: प्रारूपः</span>
+            </span>
           </div>
         </div>
 
         <!-- Invariant -->
-        <div class="project-card" data-category="reasoning" onclick="window.location='project.html?id=invariant'" style="cursor: pointer;">
+        <div class="project-card" data-category="research" onclick="window.location='project.html?id=invariant'" style="cursor: pointer;">
           <div>
             <span class="font-mono text-copper" style="font-size: 0.7rem; font-weight: 500;">SYS_INVARIANT</span>
             <h3 style="margin-block-start: var(--spacing-xs);">
@@ -218,13 +252,19 @@
               </a>
             </h3>
             <p style="font-size: 0.9rem; line-height: 1.5; margin-block-start: var(--spacing-xs); text-indent:0;">
-              <span class="lang-en">Verifiable constraints solver enforcing assertions and logical limits on neural network generative models.</span>
-              <span class="lang-sa">तार्किकसीमाः सत्याप्य जनरेटिव-मॉडल्स्-उपरि नियमबन्धनकारि तर्कतन्त्रम्।</span>
+              <span class="lang-en">An investigation into enforcing logical constraints and invariants over generated or inferred outputs.</span>
+              <span class="lang-sa">उत्पादितेषु निष्कर्षेषु तार्किकनियमबन्धनस्य सत्यापनीयतायाश्च अन्वेषणम्।</span>
             </p>
           </div>
-          <div class="tag-container">
-            <span class="tag">Logic</span>
-            <span class="tag">Constraints</span>
+          <div class="tag-container" style="display: flex; gap: 6px; font-family: var(--font-code); font-size: 0.7rem; margin-top: var(--spacing-sm);">
+            <span class="tag" style="background: rgba(142,130,120,0.1); color: var(--color-sandstone); border: 1px solid rgba(142,130,120,0.25);">
+              <span class="lang-en">TYPE: RESEARCH PROTOTYPE</span>
+              <span class="lang-sa">रूपम्: गवेषणा-प्रारूपः</span>
+            </span>
+            <span class="tag" style="background: rgba(142,130,120,0.15); color: var(--color-ink);">
+              <span class="lang-en">STATUS: PROTOTYPE</span>
+              <span class="lang-sa">दशा: प्रारूपः</span>
+            </span>
           </div>
         </div>
 
@@ -239,7 +279,7 @@
 
     <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
       <div style="color: var(--color-sandstone);">
-        <span>&copy; 2023 Jeevan Naidu</span>
+        <span>Jeevan Naidu · Research Archive · 2026</span>
       </div>
     </footer>
 
@@ -266,7 +306,8 @@
 
       const cards = document.querySelectorAll('.project-card');
       cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
+        const cardCats = (card.getAttribute('data-category') || '').split(' ');
+        if (category === 'all' || cardCats.includes(category)) {
           card.style.display = 'block';
         } else {
           card.style.display = 'none';

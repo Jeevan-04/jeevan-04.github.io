@@ -116,8 +116,80 @@
             
               
               <!-- Paper Header -->
-              <div >
-                <h1 >
+              <div>
+                <!-- Project Dashboard -->
+                <section class="mb-lg" style="border: 1px solid var(--color-sandstone-light); padding: var(--spacing-md); background: #ffffff; margin-block-end: var(--spacing-lg); font-family: var(--font-body);">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--color-sandstone-light); padding-bottom: var(--spacing-xs); margin-bottom: var(--spacing-sm);">
+                    <h2 style="margin: 0; font-family: var(--font-display); font-size: 1.8rem; border-bottom: none;">
+                      <span class="lang-en">Episteme Engine</span>
+                      <span class="lang-sa">ज्ञानयन्त्रम् (एपिस्टीमी)</span>
+                    </h2>
+                    <span class="tag" style="background: var(--color-indigo); color: #ffffff; font-family: var(--font-code); font-size: 0.75rem; text-transform: uppercase; padding: 2px 8px; border-radius: 3px;">
+                      <span class="lang-en">Research Prototype</span>
+                      <span class="lang-sa">गवेषणा-प्रारूपः</span>
+                    </span>
+                  </div>
+
+                  <p style="font-size: 1.1rem; line-height: 1.6; text-indent: 0; margin-bottom: var(--spacing-sm);">
+                    <span class="lang-en">A modular architecture for proof-carrying defeasible reasoning.</span>
+                    <span class="lang-sa">अपूरणीयतर्कप्रमाणधरणाय सोपानबद्धा प्रणालीरचना।</span>
+                  </p>
+
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                    <div>
+                      <h4 style="margin: 0; font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); text-transform: uppercase; letter-spacing: 0.05em;">
+                        <span class="lang-en">Research Question</span>
+                        <span class="lang-sa">गवेषणा-प्रश्नः</span>
+                      </h4>
+                      <p style="font-size: 0.95rem; line-height: 1.4; margin: 3px 0 0; text-indent: 0; font-style: italic;">
+                        <span class="lang-en">Can a reasoning system preserve enough structured state to make its conclusions independently inspectable?</span>
+                        <span class="lang-sa">किं तर्कप्रणाली स्वकीयतार्किकनिर्णयान् स्वतन्त्रतया निरीक्षणीयान् कर्तुं पर्याप्तं संरचनात्मकं रूपं सङ्ग्रहीतुं शक्नोति?</span>
+                      </p>
+                    </div>
+                    <div>
+                      <h4 style="margin: 0; font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); text-transform: uppercase; letter-spacing: 0.05em;">
+                        <span class="lang-en">Current Work</span>
+                        <span class="lang-sa">सद्यस्ककार्यम्</span>
+                      </h4>
+                      <ul style="margin: 3px 0 0; padding-left: var(--spacing-md); font-size: 0.9rem; line-height: 1.4; list-style-type: disc;">
+                        <li><span class="lang-en">parser/reasoner separation</span><span class="lang-sa">विश्लेषक-तर्ककयोः पृथक्करणम्</span></li>
+                        <li><span class="lang-en">belief representation</span><span class="lang-sa">विश्वाससङ्ग्रह-निरूपणम्</span></li>
+                        <li><span class="lang-en">defeasible rules</span><span class="lang-sa">अपूरणीय-नियमाः (defeasible rules)</span></li>
+                        <li><span class="lang-en">argument construction</span><span class="lang-sa">वादनिर्माणरचना</span></li>
+                        <li><span class="lang-en">proof objects</span><span class="lang-sa">प्रमाणघटकाः (proof objects)</span></li>
+                        <li><span class="lang-en">benchmark evaluation</span><span class="lang-sa">मानकपरीक्षणम्</span></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-md); font-family: var(--font-code); font-size: 0.8rem;">
+                    <div>
+                      <span style="color: var(--color-sandstone); margin-right: 4px;">STATUS:</span>
+                      <span class="tag" style="background: rgba(142,130,120,0.15); padding: 2px 6px; border-radius: 3px;">ACTIVE PROTOTYPE</span>
+                    </div>
+                    <div>
+                      <span style="color: var(--color-sandstone); margin-right: 4px;">PAPER:</span>
+                      <span class="tag" style="background: rgba(142,130,120,0.15); padding: 2px 6px; border-radius: 3px;">PREPRINT / MANUSCRIPT</span>
+                    </div>
+                    <div>
+                      <span style="color: var(--color-sandstone); margin-right: 4px;">CODE:</span>
+                      <a href="https://github.com/Jeevan-04/epistemic-reasoning-core" target="_blank" class="tag text-link" style="background: rgba(142,130,120,0.15); text-decoration: none; padding: 2px 6px; border-radius: 3px; display: inline-block;">OPEN SOURCE ↗</a>
+                    </div>
+                  </div>
+
+                  <div style="border-top: 1px solid var(--color-sandstone-light); padding-top: var(--spacing-sm);">
+                    <h4 style="margin: 0; font-family: var(--font-code); font-size: 0.8rem; color: #b85c5c; text-transform: uppercase; letter-spacing: 0.05em;">
+                      <span class="lang-en">What This Does Not Claim</span>
+                      <span class="lang-sa">अदावाः (यद् वयम् न वदामः)</span>
+                    </h4>
+                    <p style="font-size: 0.9rem; line-height: 1.4; margin: 3px 0 0; text-indent: 0; color: var(--color-ink); opacity: 0.85;">
+                      <span class="lang-en">This project is a research prototype rather than a general-purpose reasoning system. The current evaluation focuses on transparency, reproducibility, and controlled reasoning cases rather than large-scale performance or broad claims about machine reasoning.</span>
+                      <span class="lang-sa">अयं प्रकल्पः गवेषणाप्रारूपः अस्ति, न तु सामान्यतार्किकप्रणाली। सद्यस्कमूल्याङ्कनं स्पष्टतायां, पुनरुत्पादने, नियन्त्रिततर्कदशासु च केन्द्रितमस्ति, न तु बृहत्स्तरीय-कार्यक्षमतायां वा यन्त्रतर्कविषये अतिशयोक्तिपूर्णदावेषु।</span>
+                    </p>
+                  </div>
+                </section>
+
+                <h1 style="border-top: 1px solid var(--color-sandstone-light); padding-top: var(--spacing-md);">
                   Episteme: A Modular Proof-Carrying Architecture for Transparent Defeasible Reasoning
                 </h1>
                 <div >Jeevan Naidu</div>
@@ -714,7 +786,7 @@ angle$ where $\ell$ is a literal, $r$ is rank, $a$ is activation, $c$ is confide
 
     <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
       <div style="color: var(--color-sandstone);">
-        <span>&copy; 2023 Jeevan Naidu</span>
+        <span>Jeevan Naidu · Research Archive · 2026</span>
       </div>
     </footer>
   </div>
