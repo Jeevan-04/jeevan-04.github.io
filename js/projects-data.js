@@ -19,7 +19,7 @@ const PROJECTS_DATA = {
       "sa": "\u092e\u0941\u0916\u094d\u092f\u0938\u0902\u0930\u091a\u092f\u093f\u0924\u093e"
     },
     "abstract": {
-      "en": "A modular proof-carrying architecture for defeasible reasoning. Separates parsing, belief storage, argument construction, and proof generation.",
+      "en": "Research prototype for inspectable defeasible reasoning. Separates parsing, belief storage, argument construction, and proof generation.",
       "sa": "अपूरणीयतर्कणाय एकः सोपानबद्धः प्रमाणधरणप्रारूपः। अयं भाषाविश्लेषणं, विश्वाससङ्ग्रहणं, वादनिर्माणं, प्रमाणोत्पादनं च परस्परं पृथक् करोति।"
     },
     "philosophy": {
@@ -31,21 +31,21 @@ const PROJECTS_DATA = {
         "id": "log-2026-01-11",
         "date": "2026-01-11",
         "display_date": "JANUARY 11, 2026",
-        "title": "V1.0 Launch: Grand System Showcase",
+        "title": "Initial benchmark implementation",
         "content": "<p><strong>System Hardening:</strong> Addressed critical input sanitation bugs where numeric tokens (e.g., \"1\") leaked into entity space. Implemented strict validators in <code>Manas</code> to reject non-semantic numeric entities, enforcing a clean separation between symbolic logic and mathematical constants.</p><p><strong>Grand Showcase:</strong> Developed an end-to-end demonstration script (<code>showcase_episteme.py</code>) validating the full pipeline: Acquisition -> Inference -> Conflict Resolution -> Quantitative Decay. Verified all subsystems working in concert.</p><p><strong>Deployment:</strong> Wiped development history to purge cache artifacts and force-pushed the clean, verified V1.0 core to the repository. Episteme is now live and stable.</p>"
       },
       {
         "id": "log-2026-01-10",
         "date": "2026-01-10",
         "display_date": "JANUARY 10, 2026",
-        "title": "The Quantitative Layer: Decay & Reinforcement",
+        "title": "Adding weighted evidence to the reasoning model",
         "content": "<p><strong>Logic-Constrained Quantitatives:</strong> Implemented the quantitative layer <em>underneath</em> the logic layer. Beliefs now have a lifecycle:</p><ul><li><strong>Evidence Aggregation:</strong> Repeated observations boost confidence (asymptotic approach to 1.0).</li><li><strong>Temporal Decay:</strong> Unreinforced beliefs fade over 'time' ticks.</li><li><strong>Logic Gating:</strong> Beliefs below a confidence threshold become <code>INACTIVE</code> and are invisible to the logic engine.</li></ul><p><strong>Crucial Invariant:</strong> High confidence never overrides a logical conflict. A decayed belief is simply forgotten, not negated.</p>"
       },
       {
         "id": "log-2026-01-09",
         "date": "2026-01-09",
         "display_date": "JANUARY 09, 2026",
-        "title": "Solving the Nixon Diamond: The Lattice of Truth",
+        "title": "Testing contradiction handling",
         "content": "<p><strong>Conflict Resolution Engine:</strong> Formalized the \"Lattice of Truth\" to handle contradictory information.</p><ul><li><strong>Vertical Conflict (Specificity):</strong> Implemented path-distance logic. \"Penguins do not fly\" (Dist 1) overrides \"Birds fly\" (Dist 2).</li><li><strong>Horizontal Conflict (Ambiguity):</strong> ADDED explicit handling for the Nixon Diamond (Quaker vs Republican). When rank and distance are equal, the system returns a <code>CONFLICT</code> verdict rather than hallucinating a winner.</li></ul><p><strong>Result:</strong> Episteme now correctly distinguishes between <em>Knowing False</em> (Verified Negation) and <em>Knowing Contradiction</em> (Invalid State).</p>"
       },
       {
