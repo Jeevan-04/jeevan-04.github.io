@@ -86,7 +86,8 @@
     font-family: var(--font-body);
     font-size: 1.125rem;
     padding-inline: var(--body-padding-x);
-    padding-block: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    padding-bottom: var(--spacing-xl);
     
     /* Subtle CSS Loom Weave Background - Grid of threads */
     background-image: 
