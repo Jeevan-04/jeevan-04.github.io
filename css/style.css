@@ -1121,19 +1121,11 @@
             overflow: hidden;
           }
           .pc-frame iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-          }
-          
-          /* Scaled iframe just for timeline */
-          .timeline-ledger .pc-frame iframe {
             position: absolute;
             top: 0; left: 0;
-            width: 250%;
-            height: 250%;
-            transform: scale(0.4);
+            width: 200%;
+            height: 200%;
+            transform: scale(0.5);
             transform-origin: top left;
             border: none;
             display: block;
