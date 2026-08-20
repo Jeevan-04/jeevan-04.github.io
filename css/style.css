@@ -1247,3 +1247,17 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+/* Home page projects grid (responsive) */
+.home-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .home-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
