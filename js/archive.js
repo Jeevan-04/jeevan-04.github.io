@@ -634,7 +634,10 @@ window.toggleCardAbout = function(btn) {
       if (el !== card) {
         el.classList.remove('expanded-grid', 'open-left', 'open-right');
         const c = el.querySelector('.pc-about-content');
-        if (c) c.classList.remove('expanded');
+        if (c) {
+          c.classList.remove('expanded');
+          c.scrollTop = 0;
+        }
         const t = el.querySelector('.pc-about-toggle');
         if (t) t.innerHTML = 'Read About &darr;';
       }
@@ -643,6 +646,7 @@ window.toggleCardAbout = function(btn) {
     if (card.classList.contains('expanded-grid')) {
       card.classList.remove('expanded-grid', 'open-left', 'open-right');
       content.classList.remove('expanded');
+      content.scrollTop = 0;
       btn.innerHTML = 'Read About &darr;';
     } else {
       const rect = card.getBoundingClientRect();
@@ -658,6 +662,9 @@ window.toggleCardAbout = function(btn) {
     }
   } else {
     content.classList.toggle('expanded');
+    if (!content.classList.contains('expanded')) {
+      content.scrollTop = 0;
+    }
     btn.innerHTML = content.classList.contains('expanded') ? 'Hide Details &uarr;' : 'Read About &darr;';
   }
 };
