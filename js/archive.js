@@ -624,6 +624,21 @@ window.loadLiveIframe = function(button, url) {
   };
 };
 
+function restoreCardDOM(card) {
+  if (card && card._isMoved && card._originalNextSibling !== undefined) {
+    const parent = card.parentElement;
+    if (parent) {
+      if (typeof parent.moveBefore === 'function') {
+        parent.moveBefore(card, card._originalNextSibling);
+      } else {
+        parent.insertBefore(card, card._originalNextSibling);
+      }
+    }
+    card._isMoved = false;
+    delete card._originalNextSibling;
+  }
+}
+
 window.toggleCardAbout = function(btn) {
   const content = btn.nextElementSibling;
   const card = btn.closest('.pc');
@@ -631,12 +646,12 @@ window.toggleCardAbout = function(btn) {
   const isDesktop = window.innerWidth > 768;
   
   if (isDesktop) {
-    const allCards = Array.from(container.querySelectorAll('.pc'));
+    const allCards = Array.from(container.children).filter(c => c.classList.contains('pc'));
     const isCurrentlyExpanded = card.classList.contains('expanded-grid');
 
-    // Close any other open card
+    // Close any other open card and restore its DOM position
     allCards.forEach(el => {
-      if (el !== card) {
+      if (el !== card && el.classList.contains('expanded-grid')) {
         el.classList.remove('expanded-grid', 'open-left', 'open-right');
         const c = el.querySelector('.pc-about-content');
         if (c) {
@@ -645,6 +660,8 @@ window.toggleCardAbout = function(btn) {
         }
         const t = el.querySelector('.pc-about-toggle');
         if (t) t.innerHTML = 'Read About &darr;';
+        
+        restoreCardDOM(el);
       }
     });
     
@@ -654,31 +671,31 @@ window.toggleCardAbout = function(btn) {
       content.scrollTop = 0;
       btn.innerHTML = 'Read About &darr;';
       
-      // Reset all card orders back to normal
-      allCards.forEach(c => {
-        c.style.order = '';
-      });
+      restoreCardDOM(card);
     } else {
-      // Assign base order: 0, 1, 2, ...
-      allCards.forEach((c, idx) => {
-        c.style.order = idx;
-      });
-
-      const cardIndex = allCards.indexOf(card);
+      // Re-fetch current card list
+      const currentCards = Array.from(container.children).filter(c => c.classList.contains('pc'));
+      const cardIndex = currentCards.indexOf(card);
 
       if (cardIndex % 2 === 1) {
         // Clicked the right-hand card in a pair:
-        // Swap order with the left neighbor so this card stays in its row,
-        // and the left card goes below it!
-        const leftNeighbor = allCards[cardIndex - 1];
-        card.style.order = cardIndex - 1;
-        leftNeighbor.style.order = cardIndex;
+        // Move this card BEFORE its left neighbor in the DOM so that this card
+        // stays at the top of this row, and the left neighbor drops below it!
+        const leftNeighbor = currentCards[cardIndex - 1];
+        card._originalNextSibling = card.nextElementSibling;
+        card._isMoved = true;
+
+        if (typeof container.moveBefore === 'function') {
+          container.moveBefore(card, leftNeighbor);
+        } else {
+          container.insertBefore(card, leftNeighbor);
+        }
 
         card.classList.remove('open-left');
         card.classList.add('open-right');
       } else {
         // Clicked the left-hand card in a pair:
-        // Already first in its row, right neighbor naturally flows below it!
+        // Already first in its row, right neighbor naturally drops below it!
         card.classList.remove('open-right');
         card.classList.add('open-left');
       }
@@ -689,7 +706,7 @@ window.toggleCardAbout = function(btn) {
 
       setTimeout(() => {
         card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 60);
+      }, 80);
     }
   } else {
     content.classList.toggle('expanded');
