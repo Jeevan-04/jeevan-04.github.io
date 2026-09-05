@@ -627,10 +627,15 @@ window.loadLiveIframe = function(button, url) {
 window.toggleCardAbout = function(btn) {
   const content = btn.nextElementSibling;
   const card = btn.closest('.pc');
+  const container = card.parentElement;
   const isDesktop = window.innerWidth > 768;
   
   if (isDesktop) {
-    document.querySelectorAll('.pc.expanded-grid').forEach(el => {
+    const allCards = Array.from(container.querySelectorAll('.pc'));
+    const isCurrentlyExpanded = card.classList.contains('expanded-grid');
+
+    // Close any other open card
+    allCards.forEach(el => {
       if (el !== card) {
         el.classList.remove('expanded-grid', 'open-left', 'open-right');
         const c = el.querySelector('.pc-about-content');
@@ -643,22 +648,48 @@ window.toggleCardAbout = function(btn) {
       }
     });
     
-    if (card.classList.contains('expanded-grid')) {
+    if (isCurrentlyExpanded) {
       card.classList.remove('expanded-grid', 'open-left', 'open-right');
       content.classList.remove('expanded');
       content.scrollTop = 0;
       btn.innerHTML = 'Read About &darr;';
-    } else {
-      const rect = card.getBoundingClientRect();
-      if (window.innerWidth - rect.right < 350) {
-        card.classList.add('open-left');
-      } else {
-        card.classList.add('open-right');
-      }
       
+      // Reset all card orders back to normal
+      allCards.forEach(c => {
+        c.style.order = '';
+      });
+    } else {
+      // Assign base order: 0, 1, 2, ...
+      allCards.forEach((c, idx) => {
+        c.style.order = idx;
+      });
+
+      const cardIndex = allCards.indexOf(card);
+
+      if (cardIndex % 2 === 1) {
+        // Clicked the right-hand card in a pair:
+        // Swap order with the left neighbor so this card stays in its row,
+        // and the left card goes below it!
+        const leftNeighbor = allCards[cardIndex - 1];
+        card.style.order = cardIndex - 1;
+        leftNeighbor.style.order = cardIndex;
+
+        card.classList.remove('open-left');
+        card.classList.add('open-right');
+      } else {
+        // Clicked the left-hand card in a pair:
+        // Already first in its row, right neighbor naturally flows below it!
+        card.classList.remove('open-right');
+        card.classList.add('open-left');
+      }
+
       card.classList.add('expanded-grid');
       content.classList.add('expanded');
       btn.innerHTML = 'Hide Details &uarr;';
+
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
     }
   } else {
     content.classList.toggle('expanded');
