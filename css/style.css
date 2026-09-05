@@ -1328,10 +1328,24 @@
   /* Grid Expansion */
   .pc.expanded-grid {
     grid-column: 1 / span 2;
-    flex-direction: row-reverse; /* Default (open-right): iframe on left, desc on right */
   }
+
+  /* When expanding a RIGHT card (open-left): iframe stays on the right, about section appears on the left */
   .pc.expanded-grid.open-left {
-    flex-direction: row; /* iframe on right, desc on left */
+    flex-direction: row; /* pc-desc on left, pc-chrome on right */
+  }
+  .pc.expanded-grid.open-left .pc-chrome {
+    border-left: 1px solid var(--color-sandstone-light);
+    border-right: none;
+  }
+
+  /* When expanding a LEFT card (open-right): iframe stays on the left, about section appears on the right */
+  .pc.expanded-grid.open-right {
+    flex-direction: row-reverse; /* pc-chrome on left, pc-desc on right */
+  }
+  .pc.expanded-grid.open-right .pc-chrome {
+    border-right: 1px solid var(--color-sandstone-light);
+    border-left: none;
   }
 
   .pc.expanded-grid .pc-chrome {
@@ -1339,12 +1353,6 @@
     height: auto;
     min-height: 320px;
     border-bottom: none;
-    border-right: 1px solid var(--color-sandstone-light);
-  }
-  
-  .pc.expanded-grid.open-left .pc-chrome {
-    border-right: none;
-    border-left: 1px solid var(--color-sandstone-light);
   }
 
   .pc.expanded-grid .pc-desc {

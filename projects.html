@@ -199,13 +199,13 @@
                   container.insertBefore(card, leftNeighbor);
                 }
 
-                card.classList.remove('open-left');
-                card.classList.add('open-right');
-              } else {
-                // Clicked the left-hand card in a pair:
-                // Already first in its row, right neighbor naturally drops below it!
+                // Right-side card: iframe stays on the right, about section appears on the left!
                 card.classList.remove('open-right');
                 card.classList.add('open-left');
+              } else {
+                // Left-side card: iframe stays on the left, about section appears on the right!
+                card.classList.remove('open-left');
+                card.classList.add('open-right');
               }
 
               card.classList.add('expanded-grid');
