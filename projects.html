@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playpen+Sans+Deva:wght@100..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <meta name="description" content="Jeevan Naidu - Computational Systems, Native C++, Machine Learning, and Indian Knowledge Systems (Nirukti, Niruktam).">
   <meta name="keywords" content="jeevan, jeevan naidu, naidu jeevan, nirukti, niruktam, indian knowledge system, bharata, c++, machine learning, computational systems">
   <meta name="author" content="Jeevan Naidu">
@@ -131,146 +131,91 @@
             btnLive.style.opacity = '0.7';
           }
         }
+
+        function toggleCardAbout(btn) {
+          const content = btn.nextElementSibling;
+          const card = btn.closest('.pc');
+          const isDesktop = window.innerWidth > 768;
+          
+          if (isDesktop) {
+            document.querySelectorAll('.pc.expanded-grid').forEach(el => {
+              if (el !== card) {
+                el.classList.remove('expanded-grid', 'open-left', 'open-right');
+                const c = el.querySelector('.pc-about-content');
+                if (c) c.classList.remove('expanded');
+                const t = el.querySelector('.pc-about-toggle');
+                if (t) t.innerHTML = 'Read About &darr;';
+              }
+            });
+            
+            if (card.classList.contains('expanded-grid')) {
+              card.classList.remove('expanded-grid', 'open-left', 'open-right');
+              content.classList.remove('expanded');
+              btn.innerHTML = 'Read About &darr;';
+            } else {
+              const rect = card.getBoundingClientRect();
+              if (window.innerWidth - rect.right < 350) {
+                card.classList.add('open-left');
+              } else {
+                card.classList.add('open-right');
+              }
+              
+              card.classList.add('expanded-grid');
+              content.classList.add('expanded');
+              btn.innerHTML = 'Hide Details &uarr;';
+            }
+          } else {
+            content.classList.toggle('expanded');
+            btn.innerHTML = content.classList.contains('expanded') ? 'Hide Details &uarr;' : 'Read About &darr;';
+          }
+        }
       </script>
 
       <div id="live-section">
 <!-- LIVE PLATFORMS -->
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--spacing-md); justify-content: center; width: 100%; margin-block-end: var(--spacing-xl);">
 
-          <!-- ATITHYA -->
+          <!-- LOKDARPAN -->
           <div class="pc">
             <div class="pc-desc">
               <h3 class="pc-title">
-                <a href="https://jeevan-04.github.io/Atithya/" target="_blank" rel="noopener"><span class="lang-en">ATITHYA</span><span class="lang-sa">आतिथ्यम्</span></a>
-                <span class="pc-tag lang-en">Hotel Booking</span>
+                <a href="https://lokdarpan-web.onrender.com" target="_blank" rel="noopener"><span class="lang-en">LOKDARPAN</span><span class="lang-sa">लोकदर्पणम्</span></a>
+                <span class="pc-tag lang-en">News Intelligence</span>
               </h3>
-              <p><span class="lang-en">A Luxury heritage-hotel booking platform.</span></p>
+              <p><span class="lang-en">Real-time multi-regional news trends across 14 languages of Bharat with an Indian geopolitical lens on global affairs.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> Lokdarpan (लोकदर्पण — Mirror of the Public) was built to observe Bharat's real-time information landscape. Ingesting and analyzing high-velocity news streams across 14 official languages of India, it synthesizes pan-Indian national trends alongside hyper-local regional reporting. Furthermore, it filters global current affairs through a dedicated Indian geopolitical lens—mapping narrative shifts, regional public sentiments, and multi-lingual conversations into an actionable, live intelligence dashboard.</p>
+                </div>
+              </div>
             </div>
             <div class="pc-chrome">
               <div class="pc-bar">
                 <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
-                <div class="pc-url">jeevan-04.github.io/Atithya</div>
-                <a href="https://jeevan-04.github.io/Atithya/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+                <div class="pc-url">lokdarpan-web.onrender.com</div>
+                <a href="https://lokdarpan-web.onrender.com" target="_blank" rel="noopener" class="pc-visit">↗</a>
               </div>
-              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/Atithya/" loading="lazy"></iframe></div>
+              <div class="pc-frame"><iframe src="https://lokdarpan-web.onrender.com" loading="lazy"></iframe></div>
             </div>
           </div>
-          <!-- EURGRID -->
-          <div class="pc">
-            <div class="pc-desc">
-              <h3 class="pc-title">
-                <a href="https://jeevan-04.github.io/EurGrid/" target="_blank" rel="noopener"><span class="lang-en">EURGRID</span><span class="lang-sa">यूरग्रिड्</span></a>
-                <span class="pc-tag lang-en">Real-Time Market Data</span>
-              </h3>
-              <p><span class="lang-en">European Electricity Market Intelligence Platform.</span></p>
-            </div>
-            <div class="pc-chrome">
-              <div class="pc-bar">
-                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
-                <div class="pc-url">jeevan-04.github.io/EurGrid</div>
-                <a href="https://jeevan-04.github.io/EurGrid/" target="_blank" rel="noopener" class="pc-visit">↗</a>
-              </div>
-              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/EurGrid/" loading="lazy"></iframe></div>
-            </div>
-          </div>
-          <!-- FOOD APP -->
-          <div class="pc">
-            <div class="pc-desc">
-              <h3 class="pc-title">
-                <a href="https://jeevan-04.github.io/Flutter_Frontend/" target="_blank" rel="noopener"><span class="lang-en">FOOD APP</span><span class="lang-sa">भोजन-प्रणाली</span></a>
-                <span class="pc-tag lang-en">Flutter Full-Stack</span>
-              </h3>
-              <p><span class="lang-en">A cross-platform food delivery and management application.</span></p>
-            </div>
-            <div class="pc-chrome">
-              <div class="pc-bar">
-                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
-                <div class="pc-url">jeevan-04.github.io/Flutter_Frontend</div>
-                <a href="https://jeevan-04.github.io/Flutter_Frontend/" target="_blank" rel="noopener" class="pc-visit">↗</a>
-              </div>
-              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/Flutter_Frontend/" loading="lazy"></iframe></div>
-            </div>
-          </div>
-          <!-- TRIE SEARCH -->
-          <div class="pc">
-            <div class="pc-desc">
-              <h3 class="pc-title">
-                <a href="https://trie-library.onrender.com" target="_blank" rel="noopener"><span class="lang-en">TRIE SEARCH</span><span class="lang-sa">खोज-तन्त्रम्</span></a>
-                <span class="pc-tag lang-en">Algorithms</span>
-              </h3>
-              <p><span class="lang-en">Interactive visualization of Trie data structures for fast search.</span></p>
-            </div>
-            <div class="pc-chrome">
-              <div class="pc-bar">
-                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
-                <div class="pc-url">trie-library.onrender.com</div>
-                <a href="https://trie-library.onrender.com" target="_blank" rel="noopener" class="pc-visit">↗</a>
-              </div>
-              <div class="pc-frame"><iframe src="https://trie-library.onrender.com" loading="lazy"></iframe></div>
-            </div>
-          </div>
-          <!-- LOOM -->
-          <div class="pc">
-            <div class="pc-desc">
-              <h3 class="pc-title">
-                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener"><span class="lang-en">LOOM</span><span class="lang-sa">तन्तुवायः</span></a>
-                <span class="pc-tag lang-en">Native C++</span>
-              </h3>
-              <p><span class="lang-en">C++ notebook with persistence memory and in pure native C++, now available for Mac or on Web with WASM.</span></p>
-            </div>
-            <div class="pc-chrome">
-              <div class="pc-bar">
-                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
-                <div class="pc-url">loom-snowy-eight.vercel.app</div>
-                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener" class="pc-visit">↗</a>
-              </div>
-              <div class="pc-frame"><iframe src="https://loom-snowy-eight.vercel.app/home" loading="lazy"></iframe></div>
-            </div>
-          </div>
-          <!-- KONVO -->
-          <div class="pc">
-            <div class="pc-desc">
-              <h3 class="pc-title">
-                <a href="https://konvo.in" target="_blank" rel="noopener"><span class="lang-en">KONVO</span><span class="lang-sa">संवादः</span></a>
-                <span class="pc-tag lang-en">Conversation AI</span>
-              </h3>
-              <p><span class="lang-en">A conversation intelligence platform, realtime AI calling system, call center human AI companion and business intelligence.</span></p>
-            </div>
-            <div class="pc-chrome">
-              <div class="pc-bar">
-                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
-                <div class="pc-url">konvo.in</div>
-                <a href="https://konvo.in" target="_blank" rel="noopener" class="pc-visit">↗</a>
-              </div>
-              <div class="pc-frame"><iframe src="https://konvo.in" loading="lazy"></iframe></div>
-            </div>
-          </div>
-          <!-- IQAC -->
-          <div class="pc">
-            <div class="pc-desc">
-              <h3 class="pc-title">
-                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener"><span class="lang-en">IQAC</span><span class="lang-sa">गुणवत्ता-प्रकोष्ठः</span></a>
-                <span class="pc-tag lang-en">Institutional Portal</span>
-              </h3>
-              <p><span class="lang-en">Internal Quality Assurance Cell portal for academic institutions.</span></p>
-            </div>
-            <div class="pc-chrome">
-              <div class="pc-bar">
-                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
-                <div class="pc-url">iqac-nine.vercel.app</div>
-                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener" class="pc-visit">↗</a>
-              </div>
-              <div class="pc-frame"><iframe src="https://iqac-nine.vercel.app" loading="lazy"></iframe></div>
-            </div>
-          </div>
+
           <!-- NIRUKTI -->
           <div class="pc">
             <div class="pc-desc">
               <h3 class="pc-title">
                 <a href="https://www.nirukti.org/" target="_blank" rel="noopener"><span class="lang-en">NIRUKTI</span><span class="lang-sa">निरुक्तिः</span></a>
-                <span class="pc-tag lang-en">NLP Model</span>
+                <span class="pc-tag lang-en">Digital Humanities</span>
               </h3>
-              <p><span class="lang-en">A linguistic model for semantic parsing and etymology.</span></p>
+              <p><span class="lang-en">A sacred literature repository, media archive, and spatial historiography platform for classical Indian heritage.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> Nirukti is an expansive digital humanities ecosystem dedicated to classical Indian knowledge systems and civilizational history. It houses an extensive media, audio, and textual library of sacred literature alongside an innovative geospatial lens on history. Through interactive maps, users can experience Sri Rama’s sacred journey kand-by-kand across Bharat as chronicled in the Valmiki Ramayana. Nirukti also brings ancient architectural treatises to life, such as Sage Manasara’s <em>Manasara Shilpa Shastra</em>, featuring town planning, temple architectural canons, and sacred proportions recreated through interactive 3D Blender models and spatial walkthroughs.</p>
+                </div>
+              </div>
             </div>
             <div class="pc-chrome">
               <div class="pc-bar">
@@ -281,6 +226,189 @@
               <div class="pc-frame"><iframe src="https://www.nirukti.org/" loading="lazy"></iframe></div>
             </div>
           </div>
+
+          <!-- LOOM -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener"><span class="lang-en">LOOM</span><span class="lang-sa">तन्तुवायः</span></a>
+                <span class="pc-tag lang-en">Native C++</span>
+              </h3>
+              <p><span class="lang-en">Interactive C++ notebook with persistent execution memory, available natively for macOS and in-browser via WebAssembly.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> Loom was born out of a genuine personal struggle while studying machine learning in C++. Navigating complex linear algebra libraries like Eigen, writing repetitive boilerplate code, and juggling disjointed compilation cycles made exploratory learning tedious and exhausting. Having experienced the elegance of Python notebooks with inline markdown, I decided to engineer a native C++ notebook to bridge that gap. Loom provides persistent execution memory across cells, allowing exploratory C++ development with immediate feedback. The native desktop application is available to download and install for macOS directly from the website, alongside a lightweight WebAssembly-powered browser version for rapid, accessible experimentation.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">loom-snowy-eight.vercel.app</div>
+                <a href="https://loom-snowy-eight.vercel.app/home" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://loom-snowy-eight.vercel.app/home" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- KONVO -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://konvo.in" target="_blank" rel="noopener"><span class="lang-en">KONVO</span><span class="lang-sa">संवादः</span></a>
+                <span class="pc-tag lang-en">Voice AI Infra</span>
+              </h3>
+              <p><span class="lang-en">Open-source voice infrastructure, low-latency AI agents, and accessible real-time conversational pipelines.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> Konvo is an ongoing venture (currently under active development) focused on democratizing foundational voice AI infrastructure. Our mission is to open-source resilient voice technologies—from low-latency AI voice agent frameworks and edge-compatible open-source speech models to real-time audio orchestration pipelines. By driving the cost of voice AI down to make it as accessible and affordable as possible, Konvo aims to empower businesses and independent developers to deploy enterprise-grade conversational AI and accelerate their growth without prohibitive infrastructure costs.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">konvo.in</div>
+                <a href="https://konvo.in" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://konvo.in" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- ATITHYA -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/Atithya/" target="_blank" rel="noopener"><span class="lang-en">ATITHYA</span><span class="lang-sa">आतिथ्यम्</span></a>
+                <span class="pc-tag lang-en">Heritage Hospitality</span>
+              </h3>
+              <p><span class="lang-en">End-to-end luxury heritage-hotel and palace hospitality management ecosystem built with Flutter.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> Atithya (आतिथ्य) was born out of a college assignment to build a hotel management system, but I wanted to take it far beyond conventional hospitality software. Developed while mastering Flutter, the project draws deep inspiration from Indian royalty, historic mahals, and ultra-luxury heritage palaces. I engineered it as a comprehensive, end-to-end journey ecosystem spanning three synchronized tiers: the guest client, the hotel operations, and central administration. From smart digital door locks and valet parking allocations to front-desk reception, concierge amenities, and curated trip planning, the entire guest journey is orchestrated seamlessly within the Flutter application.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/Atithya</div>
+                <a href="https://jeevan-04.github.io/Atithya/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/Atithya/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- TRIE SEARCH -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://trie-library.onrender.com" target="_blank" rel="noopener"><span class="lang-en">TRIE SEARCH</span><span class="lang-sa">खोज-तन्त्रम्</span></a>
+                <span class="pc-tag lang-en">Algorithmic Search</span>
+              </h3>
+              <p><span class="lang-en">Early-2000s retro search engine indexing over 3,066,190 arXiv papers with sub-millisecond prefix retrieval.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> Trie Search is an independent search engine project indexing over 3,066,190 scientific research papers from Cornell University's complete arXiv pre-print snapshot (<code>arxiv-metadata-oai-snapshot.json</code>, spanning from day zero to the present). Wrapped in an intentional retro early-2000s web aesthetic, it demonstrates the power of custom Trie data structures and prefix trees for instantaneous, sub-millisecond retrieval across millions of paper titles and metadata entries without relying on bloated modern search engines.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">trie-library.onrender.com</div>
+                <a href="https://trie-library.onrender.com" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://trie-library.onrender.com" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- EURGRID -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/EurGrid/" target="_blank" rel="noopener"><span class="lang-en">EURGRID</span><span class="lang-sa">यूरग्रिड्</span></a>
+                <span class="pc-tag lang-en">Energy Market Data</span>
+              </h3>
+              <p><span class="lang-en">Real-time European electricity market intelligence, transmission analytics, and dynamic visual telemetry.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> EurGrid was built as a focused project to master real-time data ingestion and analytics. Exploring the European electricity grid and power exchange markets, I implemented streaming pipelines to handle live pricing fluctuations, cross-border power flows, and regional energy production metrics. The project translates complex time-series market datasets into intuitive graphical charts, interactive plots, and visual dashboards for monitoring electrical infrastructure dynamics.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/EurGrid</div>
+                <a href="https://jeevan-04.github.io/EurGrid/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/EurGrid/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- FOOD APP -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://jeevan-04.github.io/Flutter_Frontend/" target="_blank" rel="noopener"><span class="lang-en">FOOD APP</span><span class="lang-sa">भोजन-प्रणाली</span></a>
+                <span class="pc-tag lang-en">Full-Stack Flutter</span>
+              </h3>
+              <p><span class="lang-en">A cross-platform quick-service food delivery, kitchen dispatch, and merchant administration ecosystem.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> Developed as a full-stack college project, Food App is a high-speed food ordering and delivery ecosystem built using Flutter. Designed to provide frictionless quick services, it coordinates three unified perspectives: client/customer ordering, kitchen and delivery operations, and administrative store management. The application covers the complete commercial lifecycle end-to-end—incorporating secure digital payments, real-time order status tracking, interactive restaurant menus, and customer feedback and rating systems.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">jeevan-04.github.io/Flutter_Frontend</div>
+                <a href="https://jeevan-04.github.io/Flutter_Frontend/" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://jeevan-04.github.io/Flutter_Frontend/" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
+          <!-- IQAC -->
+          <div class="pc">
+            <div class="pc-desc">
+              <h3 class="pc-title">
+                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener"><span class="lang-en">IQAC</span><span class="lang-sa">गुणवत्ता-प्रकोष्ठः</span></a>
+                <span class="pc-tag lang-en">Institutional Portal</span>
+              </h3>
+              <p><span class="lang-en">Internal Quality Assurance Cell portal for academic evaluation, audit workflows, and compliance reporting.</span></p>
+              
+              <div class="pc-about-wrapper" style="margin-top: 10px; border-top: 1px dashed var(--color-sandstone-light); padding-top: 10px;">
+                <div class="pc-about-toggle" onclick="toggleCardAbout(this)" style="font-size: 0.8rem; font-family: var(--font-code); color: var(--color-copper); cursor: pointer; text-transform: uppercase; user-select: none;">Read About &darr;</div>
+                <div class="pc-about-content">
+                  <p style="font-size: 0.85rem; margin-top: 10px; margin-bottom: 0; color: var(--color-sandstone);"><strong>About:</strong> IQAC was developed to modernize academic quality assurance and institutional evaluation workflows. Built to assist college administrations in navigating complex quality benchmarks, it transitioned paper-intensive audit methods into a streamlined, role-based digital dashboard for faculty evaluation, data aggregation, and compliance reporting.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pc-chrome">
+              <div class="pc-bar">
+                <div class="pc-dots"><div class="pc-dot r"></div><div class="pc-dot y"></div><div class="pc-dot g"></div></div>
+                <div class="pc-url">iqac-nine.vercel.app</div>
+                <a href="https://iqac-nine.vercel.app" target="_blank" rel="noopener" class="pc-visit">↗</a>
+              </div>
+              <div class="pc-frame"><iframe src="https://iqac-nine.vercel.app" loading="lazy"></iframe></div>
+            </div>
+          </div>
+
       </div>
 
       </div>

@@ -124,6 +124,14 @@
         </h2>
         <p id="p-abstract" style="font-size: 1.1rem; line-height: 1.6; text-indent: 0;"></p>
 
+        <div id="p-about-container" style="display: none; margin-block-start: var(--spacing-lg);">
+          <h2>
+            <span class="lang-en">Origin Story & Context</span>
+            <span class="lang-sa">उद्गमः सन्दर्भश्च</span>
+          </h2>
+          <div id="p-about" style="font-size: 1.1rem; line-height: 1.6;"></div>
+        </div>
+
         <h2>
           <span class="lang-en">Design Principles</span>
           <span class="lang-sa">रचना-सिद्धान्ताः</span>
@@ -171,8 +179,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/projects-data.js?v=2"></script>
-  <script src="js/archive.js?v=2"></script>
+  <script src="js/projects-data.js?v=3"></script>
+  <script src="js/archive.js?v=3"></script>
   
   <script>
     const urlParams = new URLSearchParams(window.location.search);
@@ -203,7 +211,15 @@
       if (projectData.abstract) {
           document.getElementById('p-abstract').innerHTML = `<span class="lang-en">${projectData.abstract.en}</span><span class="lang-sa">${projectData.abstract.sa || ''}</span>`;
       }
-      if (projectData.philosophy) {
+      
+      if (projectData.about) {
+          document.getElementById('p-about-container').style.display = 'block';
+          document.getElementById('p-about').innerHTML = `<span class="lang-en">${projectData.about.en}</span><span class="lang-sa">${projectData.about.sa || ''}</span>`;
+      } else {
+          let container = document.getElementById('p-about-container');
+          if(container) container.style.display = 'none';
+      }
+if (projectData.philosophy) {
           document.getElementById('p-philosophy').innerHTML = `<span class="lang-en">${projectData.philosophy.en}</span><span class="lang-sa">${projectData.philosophy.sa || ''}</span>`;
       }
       

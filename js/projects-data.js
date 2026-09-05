@@ -22,6 +22,10 @@ const PROJECTS_DATA = {
       "en": "Research prototype for inspectable defeasible reasoning. Separates parsing, belief storage, argument construction, and proof generation.",
       "sa": "अपूरणीयतर्कणाय एकः सोपानबद्धः प्रमाणधरणप्रारूपः। अयं भाषाविश्लेषणं, विश्वाससङ्ग्रहणं, वादनिर्माणं, प्रमाणोत्पादनं च परस्परं पृथक् करोति।"
     },
+    "about": {
+      "en": "Episteme was born out of a frustration with the probabilistic, hallucination-prone nature of modern AI reasoning. I wanted to create an epistemically disciplined system—one that knows exactly <em>why</em> it believes something and has the humility to abstain when it doesn't. The journey began with the EDRA prototype, which failed spectacularly initially. But through rigorous architectural redesigns—separating perception (Manas), memory (Chitta), and logic (Buddhi)—it evolved into Episteme, a proof-carrying reasoning engine capable of robust defeasible logic.",
+      "sa": "आधुनिककृत्रिमबुद्धेः भ्रान्तिपूर्णतर्कणस्य निराकरणाय एपिस्टीमी-तन्त्रस्य जन्म अभवत्। अस्य लक्ष्यं तादृशस्य तन्त्रस्य निर्माणमासीत् यत् स्वविश्वासस्य कारणं जानाति अज्ञाने च मौनं धारयति।"
+    },
     "philosophy": {
       "en": "True reasoning requires transparency of lineage. Episteme enforces symbolic proof structures that evaluate argument attack graphs to resolve contradictions instead of guessing.",
       "sa": "\u0924\u0930\u094d\u0915\u093e\u092f \u0935\u093f\u0936\u094d\u0935\u093e\u0938\u092e\u0942\u0932\u0938\u094d\u092f \u0938\u094d\u0935\u091a\u094d\u091b\u0924\u093e \u0906\u0935\u0936\u094d\u092f\u0915\u0940\u0964 \u090f\u092a\u093f\u0938\u094d\u091f\u0940\u092e\u0940-\u0924\u0928\u094d\u0924\u094d\u0930\u0902 \u092a\u094d\u0930\u0924\u0940\u0915\u093e\u0924\u094d\u092e\u0915\u092a\u094d\u0930\u092e\u093e\u0923\u0930\u091a\u0928\u093e\u0928\u093e\u0902 \u092c\u0932\u0940\u0915\u0930\u0923\u0902 \u0915\u0930\u094b\u0924\u093f \u092f\u0947\u0928 \u0935\u093f\u0930\u094b\u0927\u0947 \u0938\u0924\u093f \u0924\u0930\u094d\u0915\u0924\u0928\u094d\u0924\u094d\u0930\u0902 \u0935\u093f\u0928\u093e \u0905\u0928\u0941\u092e\u093e\u0928\u0947\u0928 \u0928\u093f\u0930\u094d\u0923\u092f\u0902 \u0915\u0930\u094b\u0924\u093f\u0964"
@@ -181,6 +185,10 @@ const PROJECTS_DATA = {
       "en": "A digital preservation project exploring structured representations of classical Sanskrit texts.",
       "sa": "अभिजातसंस्कृतग्रन्थानां संरचनात्मकसङ्गणकीयसंरक्षणाय अन्वेषणात्मकप्रकल्पः।"
     },
+    "about": {
+      "en": "Nirukti is an expansive digital humanities ecosystem dedicated to classical Indian knowledge systems and civilizational history. It houses an extensive media, audio, and textual library of sacred literature alongside an innovative geospatial lens on history. Through interactive maps, users can experience Sri Rama’s sacred journey kand-by-kand across Bharat as chronicled in the Valmiki Ramayana. Nirukti also brings ancient architectural treatises to life, such as Sage Manasara’s Manasara Shilpa Shastra, featuring town planning, temple architectural canons, and sacred proportions recreated through interactive 3D Blender models and spatial walkthroughs.",
+      "sa": "भारतीयज्ञानपरम्परायाः संरक्षणार्थं सङ्गणकीयदृष्ट्या अयं प्रकल्पः आरब्धः। ऋग्वेदादिग्रन्थानां सङ्कलनं कृत्वा तेषां छन्दोनियमानुसारं संरक्षणात् अयं ज्ञानसङ्ग्रहः निर्मितः।"
+    },
     "philosophy": {
       "en": "Data preservation across centuries is an engineering problem. Nirukti encodes rules of meter and index as cryptographic checks directly on text strings to prevent corruption.",
       "sa": "\u0936\u0924\u093e\u092c\u094d\u0926\u0940\u0937\u0941 \u091c\u094d\u091e\u093e\u0928\u092a\u094d\u0930\u0935\u0939\u0923\u0902 \u0938\u0919\u094d\u0917\u0923\u0915\u0940\u092f\u0915\u093e\u0930\u094d\u092f\u092e\u094d\u0964 \u0928\u093f\u0930\u0941\u0915\u094d\u0924\u093f\u0903 \u091b\u0928\u094d\u0926\u0938\u093e\u092e\u0928\u0941\u0915\u094d\u0930\u092e\u092e\u093e\u092a\u0928\u0948\u0903 \u0938\u0939 \u0917\u094d\u0930\u0928\u094d\u0925\u093e\u0928\u093e\u0902 \u0935\u093f\u0915\u0943\u0924\u093f\u0930\u0939\u093f\u0924\u0924\u094d\u0935\u0902 \u0938\u094d\u0925\u093e\u092a\u092f\u093f\u0924\u0941\u0902 \u0924\u093e\u0930\u094d\u0915\u093f\u0915\u0928\u093f\u092f\u092e\u093e\u0928\u094d \u0938\u0942\u091a\u092f\u0924\u093f\u0964"
@@ -242,6 +250,10 @@ const PROJECTS_DATA = {
       "en": "A bottom-up exploration of computation, from physical mechanisms and logic gates to memory, processors, and operating systems.",
       "sa": "भौतिकद्वारतः प्रचालनतन्त्रपर्यन्तं सोपानबद्धं सङ्गणनविज्ञानान्वेषणम्।"
     },
+    "about": {
+      "en": "The idea for Computational Reality started as a quest to demystify the magic of modern computing by rebuilding it from first principles. I wanted to understand the unbroken chain of logic that connects a physical electron to a high-level operating system. The journey is an interactive exploration—building logic gates from silicon, weaving memory structures, and constructing processors—to reveal that computation is beautifully layered reality.",
+      "sa": "आधुनिकसङ्गणनस्य रहस्योद्घाटनाय अयं प्रक्रमः आरब्धः। भौतिककणादारभ्य प्रचालनतन्त्रपर्यन्तं सम्पूर्णशृङ्खलायाः ज्ञानार्थम् अयं एकः संवादमयः प्रयासः अस्ति।"
+    },
     "philosophy": {
       "en": "Understanding complex systems requires constructing them from first principles, building logic gates from silicon and operating systems from assembly.",
       "sa": "\u0924\u0928\u094d\u0924\u094d\u0930\u092a\u094d\u0930\u0923\u093e\u0932\u0940\u0928\u093e\u0902 \u092c\u094b\u0927\u093e\u092f \u092e\u0942\u0932\u092d\u0942\u0924\u0938\u093f\u0926\u094d\u0927\u093e\u0928\u094d\u0924\u093e\u0928\u093e\u0902 \u0938\u094b\u092a\u093e\u0928\u092c\u0926\u094d\u0927\u092e\u0935\u0924\u0930\u0923\u092e\u093e\u0935\u0936\u094d\u092f\u0915\u092e\u094d\u0964 \u092f\u0928\u094d\u0924\u094d\u0930\u0926\u094d\u0935\u093e\u0930\u0924\u0903 \u092a\u094d\u0930\u091a\u093e\u0932\u0928\u0924\u0928\u094d\u0924\u094d\u0930\u092a\u0930\u094d\u092f\u0928\u094d\u0924\u0902 \u0938\u094d\u0935\u092f\u0902 \u0928\u093f\u0930\u094d\u092e\u093e\u0923\u0947\u0928\u0948\u0935 \u092f\u0925\u093e\u0930\u094d\u0925\u091c\u094d\u091e\u093e\u0928\u0902 \u092d\u0935\u0924\u093f\u0964"
@@ -264,6 +276,10 @@ const PROJECTS_DATA = {
     "abstract": {
       "en": "Interactive computational notebook compiling C++ code blocks cleanly.",
       "sa": "\u0938\u0940-\u092a\u094d\u0932\u0938-\u092a\u094d\u0932\u0938 \u0938\u0919\u094d\u0917\u0923\u0915\u0916\u0923\u094d\u0921\u093e\u0928\u093e\u0902 \u0938\u0941\u091a\u093e\u0930\u0941\u0930\u0942\u092a\u0947\u0923 \u0938\u0919\u094d\u0915\u0932\u0928\u0915\u093e\u0930\u093f \u0938\u093e\u0927\u0928\u092e\u094d\u0964"
+    },
+    "about": {
+      "en": "Loom was born out of a genuine personal struggle while studying machine learning in C++. Navigating complex linear algebra libraries like Eigen, writing repetitive boilerplate code, and juggling disjointed compilation cycles made exploratory learning tedious and exhausting. Having experienced the elegance of Python notebooks with inline markdown, I decided to engineer a native C++ notebook to bridge that gap. Loom provides persistent execution memory across cells, allowing exploratory C++ development with immediate feedback. The native desktop application is available to download and install for macOS directly from the website, alongside a lightweight WebAssembly-powered browser version for rapid, accessible experimentation.",
+      "sa": "सी++ भाषायां संवादात्मकविकासाय अस्य साधनस्य निर्माणम् अभवत्। अजगरभाषायाः (Python) इव त्वरितपरीक्षणार्थं नूतनतन्त्रस्य विकासः अत्र कृतः।"
     },
     "philosophy": {
       "en": "Bridging compiled language performance with interactive notebook feedback loops to accelerate low-level logic iteration.",
@@ -386,6 +402,10 @@ const PROJECTS_DATA = {
       "en": "High-performance spatial memory allocator tracking provenance and latency boundaries across hardware layers.",
       "sa": "\u0938\u094d\u092e\u0943\u0924\u093f\u0938\u094d\u0925\u093e\u0928\u093e\u0928\u093e\u0902 \u0935\u0947\u0917\u092f\u0941\u0915\u094d\u0924\u0902 \u0935\u093f\u0924\u0930\u0923\u0902 \u0915\u0941\u0930\u094d\u0935\u0928\u094d \u0932\u0948\u091f\u0947\u0902\u0938\u0940-\u0938\u0940\u092e\u093e\u0938\u0941 \u0915\u093e\u0930\u094d\u092f\u0915\u093e\u0930\u093f \u0938\u094d\u092e\u0943\u0924\u093f\u0928\u093f\u092f\u093e\u092e\u0915\u0938\u093e\u0927\u0928\u092e\u094d\u0964"
     },
+    "about": {
+      "en": "Vistara was conceptualized as an exploration of space and structure, aiming to bridge the gap between abstract computational models and physical spatial allocation. It represents a journey into optimizing constrained resources, born from the need to organize and map domains effectively.",
+      "sa": "अमूर्तसङ्गणकीयप्रतिमानानां भौतिकस्थानविन्यासस्य च मध्यस्य दूरीकरणाय विस्तारा-प्रकल्पः परिकल्पितः। सीमितसंसाधनानाम् अनुकूलनाय एषः एकः प्रयासः अस्ति।"
+    },
     "philosophy": {
       "en": "Verifiable bounds on latency and spatial alignment are crucial for real-time symbolic computation, treating memory locations as physical logic blocks.",
       "sa": "\u0938\u094d\u092e\u0943\u0924\u093f\u092a\u094d\u0930\u092c\u0928\u094d\u0927\u0928\u0938\u094d\u092f \u0935\u0947\u0917\u0903 \u0938\u0924\u094d\u092f\u093e\u092a\u0928\u0940\u092f\u0924\u093e \u091a \u0938\u0919\u094d\u0917\u0923\u0928\u0938\u094d\u092f \u092e\u0942\u0932\u093e\u0927\u093e\u0930\u094c \u0938\u094d\u0924\u0903\u0964 \u0935\u093f\u0938\u094d\u0924\u093e\u0930\u093e \u0938\u094d\u092e\u0943\u0924\u093f\u0916\u0923\u094d\u0921\u093e\u0928\u094d \u092d\u094c\u0924\u093f\u0915\u0924\u093e\u0930\u094d\u0915\u093f\u0915\u0915\u0915\u094d\u0937\u093e\u0935\u0924\u094d \u0935\u094d\u092f\u0935\u0939\u0930\u0924\u093f\u0964"
@@ -432,6 +452,10 @@ const PROJECTS_DATA = {
     "abstract": {
       "en": "Verifiable constraints solver enforcing assertions and logical limits on neural network generative models.",
       "sa": "\u0924\u093e\u0930\u094d\u0915\u093f\u0915\u0938\u0940\u092e\u093e\u0903 \u0938\u0924\u094d\u092f\u093e\u092a\u094d\u092f \u091c\u0928\u0930\u0947\u091f\u093f\u0935-\u092e\u0949\u0921\u0932\u094d\u0938\u094d-\u0909\u092a\u0930\u093f \u0928\u093f\u092f\u092e\u092c\u0928\u094d\u0927\u0928\u0915\u093e\u0930\u093f \u0924\u0930\u094d\u0915\u0924\u0928\u094d\u0924\u094d\u0930\u092e\u094d\u0964"
+    },
+    "about": {
+      "en": "Invariant was born from the realization that current AI safety mechanisms—probabilistic alignment and safety prompting—are fundamentally brittle. I wanted to build a system that acts like an operating system kernel for AI, enforcing constraints architecturally. The journey involved moving to a real-time Reference Monitor in C++ that intercepts the token stream, shifting AI safety from 'trust' to 'cryptographic verification'.",
+      "sa": "कृत्रिमबुद्धेः सुरक्षाप्रणालीनां दौर्बल्यं ज्ञात्वा इन्वेरियन्ट्-तन्त्रस्य विकासः कृतः। अस्य लक्ष्यं तान्त्रिकरूपेण सुरक्षिततायाः प्रामाणिकं प्रवर्तनम् अस्ति।"
     },
     "philosophy": {
       "en": "Enforcing hard logical constraints on statistical systems ensures safety, verifiability, and alignment to formal invariants.",

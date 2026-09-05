@@ -623,3 +623,42 @@ window.loadLiveIframe = function(button, url) {
     placeholder.classList.add('loaded');
   };
 };
+
+window.toggleCardAbout = function(btn) {
+  const content = btn.nextElementSibling;
+  const card = btn.closest('.pc');
+  const isDesktop = window.innerWidth > 768;
+  
+  if (isDesktop) {
+    document.querySelectorAll('.pc.expanded-grid').forEach(el => {
+      if (el !== card) {
+        el.classList.remove('expanded-grid', 'open-left', 'open-right');
+        const c = el.querySelector('.pc-about-content');
+        if (c) c.classList.remove('expanded');
+        const t = el.querySelector('.pc-about-toggle');
+        if (t) t.innerHTML = 'Read About &darr;';
+      }
+    });
+    
+    if (card.classList.contains('expanded-grid')) {
+      card.classList.remove('expanded-grid', 'open-left', 'open-right');
+      content.classList.remove('expanded');
+      btn.innerHTML = 'Read About &darr;';
+    } else {
+      const rect = card.getBoundingClientRect();
+      if (window.innerWidth - rect.right < 350) {
+        card.classList.add('open-left');
+      } else {
+        card.classList.add('open-right');
+      }
+      
+      card.classList.add('expanded-grid');
+      content.classList.add('expanded');
+      btn.innerHTML = 'Hide Details &uarr;';
+    }
+  } else {
+    content.classList.toggle('expanded');
+    btn.innerHTML = content.classList.contains('expanded') ? 'Hide Details &uarr;' : 'Read About &darr;';
+  }
+};
+

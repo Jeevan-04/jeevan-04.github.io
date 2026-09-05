@@ -1028,13 +1028,12 @@
 
           /* Description strip — always exactly 80px */
           .pc-desc {
-            height: 80px;
             min-height: 80px;
-            max-height: 80px;
-            overflow: hidden;
+            height: auto;
             padding: 6px 10px;
             border-top: 1px solid var(--color-sandstone-light);
             box-sizing: border-box;
+            transition: all 0.4s ease;
           }
           .pc-title {
             font-family: var(--font-display);
@@ -1259,5 +1258,94 @@
 @media (max-width: 800px) {
   .home-projects-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+/* About Responsive Grid Expansion */
+@media (max-width: 768px) {
+  /* Mobile: Accordion (expands down) */
+  .pc-about-content {
+    max-height: 0px;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+  }
+  .pc-about-content.expanded {
+    max-height: 800px;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 769px) {
+  .pc {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease; /* Let grid handle width smoothly */
+  }
+  .pc-about-content {
+    max-height: 0px;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease;
+  }
+  
+  .pc-about-content p {
+    font-size: 0.95rem !important;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Grid Expansion */
+  .pc.expanded-grid {
+    grid-column: span 2;
+    flex-direction: row-reverse; /* Default (open-right): iframe on left, desc on right */
+  }
+  .pc.expanded-grid.open-left {
+    flex-direction: row; /* iframe on right, desc on left */
+  }
+
+  .pc.expanded-grid .pc-chrome {
+    width: 50%;
+    height: auto; /* Allow it to match the description height */
+    min-height: 320px;
+    border-bottom: none;
+    border-right: 1px solid var(--color-sandstone-light); /* For open-right */
+  }
+  
+  .pc.expanded-grid.open-left .pc-chrome {
+    border-right: none;
+    border-left: 1px solid var(--color-sandstone-light); /* For open-left */
+  }
+
+  .pc.expanded-grid .pc-desc {
+    width: 50%;
+    border-top: none; /* Override standard mode */
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md);
+  }
+
+  /* Keep toggle at the bottom of the content easily visible */
+  .pc.expanded-grid .pc-about-wrapper {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--color-sandstone-light);
+    display: flex;
+    flex-direction: column-reverse; /* Push toggle button to the bottom visually */
+  }
+
+  .pc.expanded-grid .pc-about-content {
+    max-height: 1000px;
+    opacity: 1;
+    overflow: visible;
+    flex: 1;
+    margin-bottom: 10px; /* Space between text and toggle button */
+  }
+  
+  /* Make the iframe fill its parent nicely */
+  .pc.expanded-grid .pc-frame {
+    height: 100%;
   }
 }
