@@ -639,9 +639,19 @@ function restoreCardDOM(card) {
   }
 }
 
+window.closeCardAbout = function(closeBtn) {
+  const card = closeBtn.closest('.pc');
+  if (!card) return;
+  const toggleBtn = card.querySelector('.pc-about-toggle');
+  if (toggleBtn) {
+    toggleCardAbout(toggleBtn);
+  }
+};
+
 window.toggleCardAbout = function(btn) {
-  const content = btn.nextElementSibling;
   const card = btn.closest('.pc');
+  if (!card) return;
+  const content = card.querySelector('.pc-about-content');
   const container = card.parentElement;
   const isDesktop = window.innerWidth > 768;
   
@@ -667,8 +677,10 @@ window.toggleCardAbout = function(btn) {
     
     if (isCurrentlyExpanded) {
       card.classList.remove('expanded-grid', 'open-left', 'open-right');
-      content.classList.remove('expanded');
-      content.scrollTop = 0;
+      if (content) {
+        content.classList.remove('expanded');
+        content.scrollTop = 0;
+      }
       btn.innerHTML = 'Read About &darr;';
       
       restoreCardDOM(card);
@@ -680,7 +692,7 @@ window.toggleCardAbout = function(btn) {
       if (cardIndex % 2 === 1) {
         // Clicked the right-hand card in a pair:
         // Move this card BEFORE its left neighbor in the DOM so that this card
-        // stays at the top of this row, and the left neighbor drops below it!
+        // stays in this row, and the left neighbor drops below it!
         const leftNeighbor = currentCards[cardIndex - 1];
         card._originalNextSibling = card.nextElementSibling;
         card._isMoved = true;
@@ -691,17 +703,19 @@ window.toggleCardAbout = function(btn) {
           container.insertBefore(card, leftNeighbor);
         }
 
-        // Right-side card: iframe stays on the right, about section appears on the left!
+        // Right-side card: actual box stays on the right, about section appears on the left!
         card.classList.remove('open-right');
         card.classList.add('open-left');
       } else {
-        // Left-side card: iframe stays on the left, about section appears on the right!
+        // Left-side card: actual box stays on the left, about section appears on the right!
         card.classList.remove('open-left');
         card.classList.add('open-right');
       }
 
       card.classList.add('expanded-grid');
-      content.classList.add('expanded');
+      if (content) {
+        content.classList.add('expanded');
+      }
       btn.innerHTML = 'Hide Details &uarr;';
 
       setTimeout(() => {
@@ -709,11 +723,74 @@ window.toggleCardAbout = function(btn) {
       }, 80);
     }
   } else {
-    content.classList.toggle('expanded');
-    if (!content.classList.contains('expanded')) {
-      content.scrollTop = 0;
+    // Mobile: toggle accordion
+    card.classList.toggle('expanded-grid');
+    if (content) {
+      content.classList.toggle('expanded');
+      if (!content.classList.contains('expanded')) {
+        content.scrollTop = 0;
+      }
+      btn.innerHTML = content.classList.contains('expanded') ? 'Hide Details &uarr;' : 'Read About &darr;';
     }
-    btn.innerHTML = content.classList.contains('expanded') ? 'Hide Details &uarr;' : 'Read About &darr;';
   }
 };
+
+function setupProjectCards() {
+  document.querySelectorAll('.pc').forEach(card => {
+    if (card.querySelector('.pc-box')) return;
+    const desc = card.querySelector('.pc-desc');
+    const chrome = card.querySelector('.pc-chrome');
+    const content = card.querySelector('.pc-about-content');
+    const toggle = card.querySelector('.pc-about-toggle');
+    const wrapper = card.querySelector('.pc-about-wrapper');
+    if (!desc || !chrome) return;
+
+    if (toggle) {
+      toggle.style.marginTop = '10px';
+      toggle.style.borderTop = '1px dashed var(--color-sandstone-light)';
+      toggle.style.paddingTop = '10px';
+      desc.appendChild(toggle);
+    }
+    if (wrapper) wrapper.remove();
+
+    const box = document.createElement('div');
+    box.className = 'pc-box';
+    box.appendChild(chrome);
+    box.appendChild(desc);
+
+    const pane = document.createElement('div');
+    pane.className = 'pc-about-pane';
+
+    const header = document.createElement('div');
+    header.className = 'pc-about-header';
+    header.innerHTML = '<span class="pc-about-label">PROJECT DOSSIER</span><button type="button" class="pc-about-close" onclick="closeCardAbout(this)" title="Close">&times;</button>';
+    pane.appendChild(header);
+
+    if (content) {
+      pane.appendChild(content);
+    }
+
+    card.innerHTML = '';
+    card.appendChild(box);
+    card.appendChild(pane);
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupProjectCards);
+} else {
+  setupProjectCards();
+}
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth <= 768) {
+    document.querySelectorAll('.pc').forEach(c => {
+      c.classList.remove('expanded-grid', 'open-left', 'open-right');
+      const t = c.querySelector('.pc-about-toggle');
+      if (t) t.innerHTML = 'Read About &darr;';
+      const cnt = c.querySelector('.pc-about-content');
+      if (cnt) cnt.classList.remove('expanded');
+      restoreCardDOM(c);
+    });
+  }
+});
 

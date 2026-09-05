@@ -1014,7 +1014,7 @@
           /* Every card: fixed total height, no exceptions */
           .pc {
             display: flex;
-            flex-direction: column-reverse;
+            flex-direction: column;
             border: 1.5px solid var(--color-sandstone);
             background: #fff;
             overflow: hidden;
@@ -1024,6 +1024,61 @@
           .pc:hover {
             border-color: var(--color-indigo);
             box-shadow: 0 4px 16px rgba(60, 79, 118, 0.13);
+          }
+
+          /* The actual card box: contains chrome (top) and desc (bottom) */
+          .pc-box {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            background: #fff;
+            box-sizing: border-box;
+          }
+
+          /* The about dossier pane: hidden when collapsed */
+          .pc-about-pane {
+            display: none;
+            background: #faf8f5;
+            box-sizing: border-box;
+            flex-direction: column;
+          }
+
+          .pc-about-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 12px;
+            background: var(--color-sandstone-light);
+            border-bottom: 1px solid rgba(112, 101, 91, 0.12);
+            flex-shrink: 0;
+            height: 28px;
+            box-sizing: border-box;
+          }
+
+          .pc-about-label {
+            font-family: var(--font-code);
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            color: var(--color-sandstone);
+            text-transform: uppercase;
+            font-weight: 500;
+          }
+
+          .pc-about-close {
+            background: none;
+            border: none;
+            font-size: 1.15rem;
+            line-height: 1;
+            color: var(--color-sandstone);
+            cursor: pointer;
+            padding: 0 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+          }
+          .pc-about-close:hover {
+            color: var(--color-copper);
           }
 
           /* Description strip — always exactly 80px */
@@ -1304,20 +1359,11 @@
 
 /* Expanded state with scrollbar */
 .pc-about-content.expanded {
-  max-height: 165px !important;
-  opacity: 1 !important;
-  overflow-y: auto !important;
+  max-height: 165px;
+  opacity: 1;
+  overflow-y: auto;
   padding-right: 6px;
   margin-top: 8px;
-}
-
-@media (max-width: 768px) {
-  /* Mobile: Accordion with scroll */
-  .pc-about-content.expanded {
-    max-height: 180px !important;
-    opacity: 1 !important;
-    overflow-y: auto !important;
-  }
 }
 
 @media (min-width: 769px) {
@@ -1325,62 +1371,102 @@
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
-  /* Grid Expansion */
+  /* Desktop Grid Expansion */
   .pc.expanded-grid {
     grid-column: 1 / span 2;
+    display: flex;
   }
 
-  /* When expanding a RIGHT card (open-left): iframe stays on the right, about section appears on the left */
-  .pc.expanded-grid.open-left {
-    flex-direction: row; /* pc-desc on left, pc-chrome on right */
-  }
-  .pc.expanded-grid.open-left .pc-chrome {
-    border-left: 1px solid var(--color-sandstone-light);
-    border-right: none;
-  }
-
-  /* When expanding a LEFT card (open-right): iframe stays on the left, about section appears on the right */
+  /* When expanding a LEFT card (open-right):
+     The actual box stays on the LEFT (itself), and ONLY the about section appears on the RIGHT (other side) */
   .pc.expanded-grid.open-right {
-    flex-direction: row-reverse; /* pc-chrome on left, pc-desc on right */
+    flex-direction: row;
   }
-  .pc.expanded-grid.open-right .pc-chrome {
+  .pc.expanded-grid.open-right .pc-box {
     border-right: 1px solid var(--color-sandstone-light);
     border-left: none;
   }
 
-  .pc.expanded-grid .pc-chrome {
+  /* When expanding a RIGHT card (open-left):
+     The actual box stays on the RIGHT (itself), and ONLY the about section appears on the LEFT (other side) */
+  .pc.expanded-grid.open-left {
+    flex-direction: row-reverse;
+  }
+  .pc.expanded-grid.open-left .pc-box {
+    border-left: 1px solid var(--color-sandstone-light);
+    border-right: none;
+  }
+
+  /* Actual card box: keeps full chrome and desc intact at 50% width */
+  .pc.expanded-grid .pc-box {
     width: 50%;
-    height: auto;
-    min-height: 320px;
-    border-bottom: none;
+    flex: 0 0 50%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pc.expanded-grid .pc-chrome {
+    height: 280px;
+    flex-shrink: 0;
+    width: 100%;
+    border-bottom: 1px solid var(--color-sandstone-light);
   }
 
   .pc.expanded-grid .pc-desc {
-    width: 50%;
-    border-top: none;
+    width: 100%;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    padding: var(--spacing-md);
+    justify-content: space-between;
+    box-sizing: border-box;
+    border-top: none;
   }
 
-  .pc.expanded-grid .pc-about-wrapper {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--color-sandstone-light);
+  /* About Dossier Pane in adjacent slot */
+  .pc.expanded-grid .pc-about-pane {
     display: flex;
-    flex-direction: column; /* Keep toggle button at top in clean natural order */
+    flex-direction: column;
+    width: 50%;
+    flex: 0 0 50%;
+    box-sizing: border-box;
+    background: #faf8f5;
   }
 
   .pc.expanded-grid .pc-about-content {
-    max-height: 165px !important;
+    display: block !important;
     opacity: 1 !important;
+    max-height: 330px !important;
     overflow-y: auto !important;
-    padding-right: 6px;
-    margin-bottom: 0;
+    flex: 1;
+    padding: 16px 20px;
+    box-sizing: border-box;
   }
   
-  /* Make the iframe fill its parent nicely */
   .pc.expanded-grid .pc-frame {
     height: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mobile: Accordion with vertical stack */
+  .pc.expanded-grid {
+    flex-direction: column !important;
+  }
+  .pc.expanded-grid .pc-box {
+    width: 100% !important;
+    border: none !important;
+  }
+  .pc.expanded-grid .pc-about-pane {
+    display: flex !important;
+    width: 100% !important;
+    border-top: 1px dashed var(--color-sandstone-light);
+  }
+  .pc.expanded-grid .pc-about-content {
+    max-height: 220px !important;
+    opacity: 1 !important;
+    overflow-y: auto !important;
+    padding: 12px 14px;
+    display: block !important;
   }
 }
