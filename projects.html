@@ -132,21 +132,6 @@
           }
         }
 
-        function restoreCardDOM(card) {
-          if (card && card._isMoved && card._originalNextSibling !== undefined) {
-            const parent = card.parentElement;
-            if (parent) {
-              if (typeof parent.moveBefore === 'function') {
-                parent.moveBefore(card, card._originalNextSibling);
-              } else {
-                parent.insertBefore(card, card._originalNextSibling);
-              }
-            }
-            card._isMoved = false;
-            delete card._originalNextSibling;
-          }
-        }
-
         function closeCardAbout(closeBtn) {
           const card = closeBtn.closest('.pc');
           if (!card) return;
@@ -167,10 +152,11 @@
             const allCards = Array.from(container.children).filter(c => c.classList.contains('pc'));
             const isCurrentlyExpanded = card.classList.contains('expanded-grid');
 
-            // Close any other open card and restore its DOM position
+            // Close any other open card without DOM mutations (preserves iframe states)
             allCards.forEach(el => {
               if (el !== card && el.classList.contains('expanded-grid')) {
                 el.classList.remove('expanded-grid', 'open-left', 'open-right');
+                el.style.gridRowStart = '';
                 const c = el.querySelector('.pc-about-content');
                 if (c) {
                   c.classList.remove('expanded');
@@ -178,39 +164,26 @@
                 }
                 const t = el.querySelector('.pc-about-toggle');
                 if (t) t.innerHTML = 'Read About &darr;';
-                
-                restoreCardDOM(el);
               }
             });
             
             if (isCurrentlyExpanded) {
               card.classList.remove('expanded-grid', 'open-left', 'open-right');
+              card.style.gridRowStart = '';
               if (content) {
                 content.classList.remove('expanded');
                 content.scrollTop = 0;
               }
               btn.innerHTML = 'Read About &darr;';
-              
-              restoreCardDOM(card);
             } else {
-              // Re-fetch current card list
-              const currentCards = Array.from(container.children).filter(c => c.classList.contains('pc'));
-              const cardIndex = currentCards.indexOf(card);
+              const cardIndex = allCards.indexOf(card);
+              const row = Math.floor(cardIndex / 2) + 1;
+
+              // Lock to current row in CSS Grid so neighboring cards naturally drop below
+              // without detaching/re-inserting DOM nodes (which causes iframes to refresh)
+              card.style.gridRowStart = String(row);
 
               if (cardIndex % 2 === 1) {
-                // Clicked the right-hand card in a pair:
-                // Move this card BEFORE its left neighbor in the DOM so that this card
-                // stays in this row, and the left neighbor drops below it!
-                const leftNeighbor = currentCards[cardIndex - 1];
-                card._originalNextSibling = card.nextElementSibling;
-                card._isMoved = true;
-
-                if (typeof container.moveBefore === 'function') {
-                  container.moveBefore(card, leftNeighbor);
-                } else {
-                  container.insertBefore(card, leftNeighbor);
-                }
-
                 // Right-side card: actual box stays on the right, about section appears on the left!
                 card.classList.remove('open-right');
                 card.classList.add('open-left');
@@ -233,6 +206,7 @@
           } else {
             // Mobile: toggle accordion
             card.classList.toggle('expanded-grid');
+            card.style.gridRowStart = '';
             if (content) {
               content.classList.toggle('expanded');
               if (!content.classList.contains('expanded')) {
@@ -247,11 +221,11 @@
           if (window.innerWidth <= 768) {
             document.querySelectorAll('.pc').forEach(c => {
               c.classList.remove('expanded-grid', 'open-left', 'open-right');
+              c.style.gridRowStart = '';
               const t = c.querySelector('.pc-about-toggle');
               if (t) t.innerHTML = 'Read About &darr;';
               const cnt = c.querySelector('.pc-about-content');
               if (cnt) cnt.classList.remove('expanded');
-              restoreCardDOM(c);
             });
           }
         });
