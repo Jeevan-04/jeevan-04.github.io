@@ -5,7 +5,7 @@ const puppeteer = require('puppeteer');
   const page = await browser.newPage();
   await page.setViewport({ width: 375, height: 812 });
   
-  await page.goto('http://localhost:8081/episteme-lab.html', { waitUntil: 'networkidle2' });
+  // await page.goto('http://localhost:8081/episteme-lab.html', { waitUntil: 'networkidle2' });
   
   const wideElements = await page.evaluate(() => {
     const elements = document.querySelectorAll('*');

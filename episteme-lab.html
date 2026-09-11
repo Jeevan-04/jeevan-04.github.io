@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Episteme Logic Engine — Jeevan Naidu</title>
+  <!-- <title>Episteme Logic Engine — Jeevan Naidu</title> -->
+  <title>Jeevan Naidu</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,6 +74,8 @@
   <link rel="apple-touch-icon" href="favicon.png">
 </head>
 <body>
+  <!--
+
   <div class="site-container">
     
     <header class="site-header">
@@ -146,9 +149,9 @@
           <div class="paper-content">
             
               
-              <!-- Paper Header -->
+              <!- - Paper Header - ->
               <div>
-                <!-- Project Dashboard -->
+                <!- - Project Dashboard - ->
                 <section class="mb-lg" style="border: 1px solid var(--color-sandstone-light); padding: var(--spacing-md); background: #ffffff; margin-block-end: var(--spacing-lg); font-family: var(--font-body);">
                   <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--color-sandstone-light); padding-bottom: var(--spacing-xs); margin-bottom: var(--spacing-sm);">
                     <h2 style="margin: 0; font-family: var(--font-display); font-size: 1.8rem; border-bottom: none;">
@@ -228,7 +231,7 @@
                 <div >May 2026</div>
               </div>
               
-              <!-- Abstract -->
+              <!- - Abstract - ->
               <div >
                 <div id="abstract" style="font-weight: bold; text-align: center; margin-bottom: 6px;">Abstract</div>
                 <p >
@@ -236,7 +239,7 @@
                 </p>
               </div>
               
-              <!-- Section 1 -->
+              <!- - Section 1 - ->
               <h2 id="intro">1. Introduction</h2>
               <p >
                 Modern systems that answer questions from text typically entangle three responsibilities: parsing the input, mapping language to canonical symbols (grounding), and performing logical or defeasible inference. When such systems fail, it is often unclear where the failure originates. This ambiguity undermines reproducibility, scientific claims, and the ability to diagnose and fix errors.
@@ -248,7 +251,7 @@
                 The contribution of this paper is practical and methodological. We show how a small, auditable prototype can be used to (1) separate parser vs reasoner evaluation, (2) produce replayable proofs suitable for inspection and verification, and (3) generate stage-level metrics that localize failures. We do not claim advances in statistical NLP or comprehensive defeasible logic; instead our emphasis is transparent evaluation and reproducibility.
               </p>
 
-              <!-- Section 2 -->
+              <!- - Section 2 - ->
               <h2 id="theory">2. Related Work and Positioning</h2>
               <p >
                 Episteme sits at the intersection of argumentation theory, symbolic reasoning, and explainable AI. The key distinction is not that these areas are new, but that Episteme tries to combine them into a single implementation where every answer is paired with a replayable proof object.
@@ -268,7 +271,7 @@
                 Unlike formal structured-argumentation frameworks which focus on meta-theoretic properties, Episteme prioritizes a compact, serializable runtime representation (proof objects) and deterministic replayability as first-class software products. This makes the architecture useful as a stable benchmark substrate: researchers can swap front-end language models while holding the reasoning and evaluation semantics constant.
               </p>
 
-              <!-- Section 3 -->
+              <!- - Section 3 - ->
               <h2 >3. Design Principles</h2>
               <ol >
                 <li><strong>Modularity and clear interfaces:</strong> Parser, memory, and reasoner are decoupled behind stable, small APIs so components can be tested, replaced, or examined in isolation.</li>
@@ -276,7 +279,7 @@
                 <li><strong>Deterministic, auditable traces:</strong> The system emits canonicalized traces (with signature checks) so replay and determinism checks are straightforward.</li>
               </ol>
 
-              <!-- Section 4 -->
+              <!- - Section 4 - ->
               <h2 >4. System Architecture and Semantics</h2>
               <p >
                 Episteme implements three main modules:
@@ -293,13 +296,13 @@ angle$ where $\ell$ is a literal, $r$ is rank, $a$ is activation, $c$ is confide
                 Defeat is resolved by the lexicographic order on attribute vectors. If neither $A\succ_{\mathrm{lex}} B$ nor $B\succ_{\mathrm{lex}} A$, the reasoner declares a <code>CONFLICT</code> and abstains.
               </p>
 
-              <!-- Section 5 -->
+              <!- - Section 5 - ->
               <h2 id="implementation">5. Implementation Overview</h2>
               <p >
                 The prototype is implemented in Python. Component interfaces (Parser, Memory, and Reasoner APIs) communicate via standard JSON-serializable structures. The proof canonicalization process normalizes field ordering, predicate casing, and spacing before hashing, ensuring that identical runs produce mathematically identical SHA-256 signatures.
               </p>
 
-              <!-- Section 6 -->
+              <!- - Section 6 - ->
               <h2 >6. Formal Properties and Complexity</h2>
               <p >
                 We analyze the algorithmic guarantees of the Reasoner:
@@ -313,7 +316,7 @@ angle$ where $\ell$ is a literal, $r$ is rank, $a$ is activation, $c$ is confide
                 Under a coarse-grained analysis, where $n = |\mathcal{B}|$ and rule arity is bounded by $s$, the worst-case complexity of argument construction and pairwise comparison scales as $O(R^2 n^{2s})$, where $R$ is the number of rule schemas. In practice, search pruning and caching reduce the cost to linear scaling under ordinary rules.
               </p>
 
-              <!-- Section 7 -->
+              <!- - Section 7 - ->
               <h2 id="evaluation">7. Evaluation and Failure Localization</h2>
               <p >
                 We evaluate Episteme against a suite of classical and modern baselines across six formally defined metrics: Verdict Accuracy ($VA$), Artifact Replayability ($AR$), Trace Audit Coverage ($TAC$), Failure Localization ($FL$), Determinism ($D$), and Cryptographic Auditability ($CA$).
@@ -804,7 +807,7 @@ angle$ where $\ell$ is a literal, $r$ is rank, $a$ is activation, $c$ is confide
                 <li><strong>Cryptographic Key Rotations:</strong> Valid logical traces will fail replay verification (triggering <code>replay.signature_mismatch</code>) if the validation keys are rotated or certificates expire, even if the logic data is unaltered.</li>
               </ul>
 
-              <!-- Section 8 -->
+              <!- - Section 8 - ->
               <h2 id="conclusion">8. Conclusion</h2>
               <p >
                 Episteme demonstrates that decoupling semantic grounding from core preference games reduces reasoning hallucination and yields traceable, replayable proofs. The serialization format and trace signatures guarantee audit completeness, supporting transparent verification of defeasible logic systems.
@@ -824,5 +827,7 @@ angle$ where $\ell$ is a literal, $r$ is rank, $a$ is activation, $c$ is confide
   
   <script src="js/archive.js"></script>
   
+
+  -->
 </body>
 </html>
