@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Epistemic Laboratory — Systems &amp; Research Experiments by Jeevan Naidu</title>
+  <title>Research — Jeevan Naidu</title>
   
   <link rel="canonical" href="https://jeevan-04.github.io/lab.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,21 +12,21 @@
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playpen+Sans+Deva:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <meta name="description" content="Epistemic Laboratory - Interactive reasoning sandboxes, constraint solvers, and low-level computational experiments by Jeevan Naidu.">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <meta name="description" content="Research - Interactive reasoning sandboxes, constraint solvers, and low-level computational experiments by Jeevan Naidu.">
   <meta name="keywords" content="Jeevan Naidu, Jeevan-04, Jeevan Naidu ITM Skills University, Jeevan Naidu BTech CSE, Jeevan Naidu undergraduate researcher, Jeevan Naidu research internship, Jeevan Naidu IIT Bombay, Jeevan Naidu research projects, Jeevan Naidu technical projects, Jeevan Naidu academic profile, Jeevan Naidu computer science student, Jeevan Naidu Mumbai researcher, Jeevan Naidu Episteme, Epistemic Reasoning Core, Tarka cognitive AI, Jeevan Naidu Invariant, Invariant AI systems, Jeevan Naidu Loom, C++ notebook Jeevan Naidu, Jeevan Naidu Nirukti, Jeevan Naidu Konvo, KONVO Jeevan Naidu, Jeevan Naidu C++, Jeevan Naidu C, Jeevan Naidu systems programming, low level programming, software engineering, distributed systems, APIs, backend development, systems development, developer projects, C++ projects, systems research, programming, GitHub projects, Nirukti Jeevan Naidu, Indian Knowledge Systems, Sanskrit, Indian texts, digital archive, archival research, Shilpashastra, Manasara, Sanskrit research, computational heritage, Indian heritage, knowledge archive, AI research, computer science research, reasoning systems, epistemology, knowledge representation, verifiable AI, constrained AI, cognitive AI, knowledge systems, AI security, LLM security, RAG, machine learning, symbolic AI, computational reasoning, AI systems, Jeevan Naidu Mumbai, Jeevan Naidu India, Jeevan Naidu computer science, Jeevan Naidu researcher, Jeevan Naidu student researcher, Jeevan Naidu software developer, Jeevan Naidu AI researcher, Jeevan Naidu portfolio, Jeevan Naidu personal website, Jeevan Naidu GitHub, Jeevan Naidu LinkedIn, Jeevan Naidu resume, Jeevan Naidu projects">
   <meta name="author" content="Jeevan Naidu">
   <meta name="robots" content="index, follow">
   
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jeevan-04.github.io/lab.html">
-  <meta property="og:title" content="Epistemic Laboratory — Systems &amp; Research Experiments">
+  <meta property="og:title" content="Research — Jeevan Naidu">
   <meta property="og:description" content="Interactive reasoning sandboxes, constraint solvers, and low-level computational experiments.">
   <meta property="og:image" content="https://jeevan-04.github.io/favicon.png">
   
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://jeevan-04.github.io/lab.html">
-  <meta property="twitter:title" content="Epistemic Laboratory — Systems &amp; Research Experiments">
+  <meta property="twitter:title" content="Research — Jeevan Naidu">
   <meta property="twitter:description" content="Interactive reasoning sandboxes, constraint solvers, and low-level computational experiments.">
   <meta property="twitter:image" content="https://jeevan-04.github.io/favicon.png">
   
@@ -42,9 +42,15 @@
           <span class="lang-en">Jeevan Naidu</span>
           <span class="lang-sa">जीवन नायडु</span>
         </div>
-        <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;" aria-label="Toggle Sanskrit language display">सं</button>
+        <div class="header-actions">
+          <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;" aria-label="Toggle Sanskrit language display">सं</button>
+          <button id="mobile-menu-btn" class="btn mobile-menu-btn" onclick="toggleMobileNav(); return false;" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg class="menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <svg class="menu-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
       </div>
-      <nav class="site-nav" aria-label="Main Navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
         <a href="index.html" class="nav-link">
           <span class="lang-en">Home</span>
           <span class="lang-sa">गृहम्</span>
@@ -82,17 +88,17 @@
         <span class="lang-en hindu-calendar-en"></span>
         <span class="lang-sa hindu-calendar-sa"></span>
       </div>
-      <div class="text-right">
-        <span class="lang-en">UPDATE: 2026-10-03</span>
-        <span class="lang-sa">शोधनकालः: २०२६-१०-०३</span>
+            <div class="text-right">
+        <span class="lang-en">UPDATE: 3 OCT 2026</span>
+        <span class="lang-sa">शोधनकालः: ३ अक्टोबर् २०२६</span>
       </div>
     </div>
 
     <main>
       <section class="mb-lg">
         <h1>
-          <span class="lang-en">Research &amp; Laboratory</span>
-          <span class="lang-sa">गवेषणा प्रयोगशाला च</span>
+          <span class="lang-en">Research</span>
+          <span class="lang-sa">गवेषणा</span>
         </h1>
         <p class="marginal-note">
           <span class="lang-en">A working space for research prototypes, formal theory, computational experiments, and technical investigations.</span>

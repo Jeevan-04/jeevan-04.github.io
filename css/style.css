@@ -1488,10 +1488,66 @@
   padding-block: 8px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--color-sandstone-light);
+  color: var(--color-ink);
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1;
+  min-width: 36px;
+  min-height: 36px;
+  transition: background 0.2s, border-color 0.2s;
+}
 
+.mobile-menu-btn:hover {
+  background: var(--color-sandstone-light);
+  border-color: var(--color-copper);
+}
 
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
 
+  .site-nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-block-start: var(--spacing-xs);
+    padding-block-start: var(--spacing-xs);
+    border-top: 1px dashed var(--color-sandstone-light);
+    gap: 2px;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav .nav-link {
+    padding: 10px 12px;
+    font-size: 1rem;
+    border-radius: 4px;
+    display: block;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .site-nav .nav-link:hover,
+  .site-nav .nav-link.active {
+    background: rgba(184, 93, 67, 0.08);
+  }
+}
 /* Lazy iframe loader placeholder */
 .pc-frame.is-loading::before {
   content: "Loading preview...";

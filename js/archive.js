@@ -620,10 +620,36 @@ function drawSignatureKolam(canvas) {
 
 function getHinduCalendarString() {
   return {
-    en: `21 Shravana • Shukla Paksha, Shashthi • 2083`,
-    sa: `२१ श्रावण • शुक्लपक्षः षष्ठी • २०८३`
+    en: `07, Ashwina • Krishna Paksha, Saptami • 2083 Siddharthi, Vikrama Samvata`,
+    sa: `०७ आश्विन • कृष्णपक्षः सप्तमी • २०८३ सिद्धार्थी, विक्रम संवत्`
   };
 }
+
+// Mobile Menu Navigation Toggle
+window.toggleMobileNav = function() {
+  const nav = document.getElementById('site-nav') || document.querySelector('.site-nav');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (!nav) return;
+  const isOpen = nav.classList.toggle('is-open');
+  if (btn) {
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    const openIcon = btn.querySelector('.menu-icon-open');
+    const closeIcon = btn.querySelector('.menu-icon-close');
+    if (openIcon && closeIcon) {
+      openIcon.style.display = isOpen ? 'none' : 'block';
+      closeIcon.style.display = isOpen ? 'block' : 'none';
+    }
+  }
+};
+
+document.addEventListener('click', (e) => {
+  const nav = document.getElementById('site-nav') || document.querySelector('.site-nav');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (!nav || !nav.classList.contains('is-open')) return;
+  if (!nav.contains(e.target) && !btn?.contains(e.target)) {
+    window.toggleMobileNav();
+  }
+});
 
 // Language Toggle Logic
 function updateLangButton() {
