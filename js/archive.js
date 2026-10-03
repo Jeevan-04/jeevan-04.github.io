@@ -620,8 +620,8 @@ function drawSignatureKolam(canvas) {
 
 function getHinduCalendarString() {
   return {
-    en: `07, Ashwina • Krishna Paksha, Saptami • 2083 Siddharthi, Vikrama Samvata`,
-    sa: `०७ आश्विन • कृष्णपक्षः सप्तमी • २०८३ सिद्धार्थी, विक्रम संवत्`
+    en: `07, Ashwina, 2083 Vikrama Samvata`,
+    sa: `०७ आश्विन, २०८३ विक्रम संवत्`
   };
 }
 
