@@ -1488,21 +1488,7 @@
   padding-block: 8px;
 }
 
-.nav-sub {
-  font-size: 0.72rem;
-  color: var(--color-sandstone);
-  opacity: 0.75;
-  font-family: var(--font-code);
-  font-weight: normal;
-  letter-spacing: 0.02em;
-  transition: color 0.2s, opacity 0.2s;
-}
 
-.nav-link:hover .nav-sub,
-.nav-link.active .nav-sub {
-  opacity: 1;
-  color: var(--color-copper);
-}
 
 
 

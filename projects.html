@@ -51,23 +51,23 @@
           <span class="lang-sa">गृहम्</span>
         </a>
         <a href="about.html" class="nav-link">
-          <span class="lang-en">About <span class="nav-sub">/ Context</span></span>
+          <span class="lang-en">About</span>
           <span class="lang-sa">सन्दर्भः</span>
         </a>
         <a href="projects.html" class="nav-link active">
-          <span class="lang-en">Projects <span class="nav-sub">/ Registry</span></span>
+          <span class="lang-en">Projects</span>
           <span class="lang-sa">पञ्जिका</span>
         </a>
         <a href="garden.html" class="nav-link">
-          <span class="lang-en">Garden <span class="nav-sub">/ Essays</span></span>
+          <span class="lang-en">Garden</span>
           <span class="lang-sa">उद्यानम्</span>
         </a>
         <a href="lab.html" class="nav-link">
-          <span class="lang-en">Lab <span class="nav-sub">/ Research</span></span>
-          <span class="lang-sa">प्रयोगशाला</span>
+          <span class="lang-en">Research</span>
+          <span class="lang-sa">गवेषणा</span>
         </a>
         <a href="connect.html" class="nav-link">
-          <span class="lang-en">Contact <span class="nav-sub">/ Connect</span></span>
+          <span class="lang-en">Contact</span>
           <span class="lang-sa">सम्पर्कः</span>
         </a>
       </nav>
@@ -93,52 +93,18 @@
     <main>
       <section class="mb-lg">
         <h1>
-          <span class="lang-en">Projects &amp; Systems Registry</span>
-          <span class="lang-sa">तन्त्रप्रणालीनां पञ्जिका</span>
+          <span class="lang-en">Projects</span>
+          <span class="lang-sa">पञ्जिका</span>
         </h1>
         <p class="marginal-note">
-          <span class="lang-en">A working record of software projects, research prototypes, experiments, and digital archives.</span>
-          <span class="lang-sa">तन्त्रांशप्रकल्पानां, गवेषणाप्रारूपाणां, प्रयोगाणां, सङ्गणकीयसङ्ग्रहाणां च सक्रियविवरणम्।</span>
+          <span class="lang-en">A working record of live software projects and interactive systems.</span>
+          <span class="lang-sa">सक्रिय-तन्त्रांशप्रकल्पानां सङ्गणकीयप्रणालीनां च पञ्जिका।</span>
         </p>
-
       </section>
 
-      
       <div class="preview-grid" style="display: block;">
-      
-      <!-- Category Tabs -->
-      <div style="display: flex; gap: var(--spacing-sm); margin-block-end: var(--spacing-lg); border-bottom: 1px solid var(--color-sandstone-light); padding-bottom: var(--spacing-xs);">
-        <button onclick="switchTab('live')" id="btn-live" style="background: none; border: none; font-family: var(--font-code); font-size: 0.85rem; color: var(--color-copper); padding: var(--spacing-xs) var(--spacing-sm); cursor: pointer; border-bottom: 2px solid var(--color-copper); text-transform: uppercase; letter-spacing: 0.05em;">Live Software</button>
-        <button onclick="switchTab('theory')" id="btn-theory" style="background: none; border: none; font-family: var(--font-code); font-size: 0.85rem; color: var(--color-ink); padding: var(--spacing-xs) var(--spacing-sm); cursor: pointer; border-bottom: 2px solid transparent; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em;">Research & Theory</button>
-      </div>
 
       <script>
-        function switchTab(tab) {
-          const liveSection = document.getElementById('live-section');
-          const theorySection = document.getElementById('theory-section');
-          const btnLive = document.getElementById('btn-live');
-          const btnTheory = document.getElementById('btn-theory');
-
-          if (tab === 'live') {
-            liveSection.style.display = 'block';
-            theorySection.style.display = 'none';
-            btnLive.style.color = 'var(--color-copper)';
-            btnLive.style.borderBottom = '2px solid var(--color-copper)';
-            btnLive.style.opacity = '1';
-            btnTheory.style.color = 'var(--color-ink)';
-            btnTheory.style.borderBottom = '2px solid transparent';
-            btnTheory.style.opacity = '0.7';
-          } else {
-            liveSection.style.display = 'none';
-            theorySection.style.display = 'block';
-            btnTheory.style.color = 'var(--color-copper)';
-            btnTheory.style.borderBottom = '2px solid var(--color-copper)';
-            btnTheory.style.opacity = '1';
-            btnLive.style.color = 'var(--color-ink)';
-            btnLive.style.borderBottom = '2px solid transparent';
-            btnLive.style.opacity = '0.7';
-          }
-        }
 
         function closeCardAbout(closeBtn) {
           const card = closeBtn.closest('.pc');
@@ -415,95 +381,8 @@
 </div></div></div>
 
       </div>
-
       </div>
-      <div id="theory-section" style="display: none;">
-<!-- RESEARCH & THEORY -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--spacing-md); justify-content: center; width: 100%; margin-block-end: var(--spacing-xl);">
-          <!-- EPISTEME ENGINE
-          <a href="episteme-lab.html" class="project-card" style="border-inline-start: 4px solid var(--color-copper); padding: var(--spacing-md); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span class="font-mono text-copper" style="font-family: var(--font-code); color: var(--color-copper); font-size: 0.75rem; text-transform: uppercase; font-weight: 500;">THEORY</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-block-start: var(--spacing-xs); color: var(--color-ink); font-weight: normal;">
-                <span class="lang-en">EPISTEME ENGINE</span>
-                <span class="lang-sa">ज्ञान-तन्त्रम्</span>
-              </h3>
-              <p style="margin-block-start: var(--spacing-xs); color: var(--color-sandstone); font-size: 0.95rem; line-height: 1.5; text-indent: 0;">
-                <span class="lang-en">An ontological framework modeling the structure of knowledge, philosophical representations, and computational semantics. It explores how meaning is derived, reasoned about, and stored programmatically. The engine provides a robust foundation for building autonomous reasoning systems capable of resolving contradictions through formal logic and hierarchical belief state management.</span>
-              </p>
-            </div>
-            <div style="font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); margin-block-start: var(--spacing-sm);">
-                <span class="lang-en">View Research &rarr;</span>
-            </div>
-          </a>
-          -->
-          <!-- NIRUKTI ARCHIVE -->
-          <a href="project.html?id=nirukti" class="project-card" style="border-inline-start: 4px solid var(--color-copper); padding: var(--spacing-md); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span class="font-mono text-copper" style="font-family: var(--font-code); color: var(--color-copper); font-size: 0.75rem; text-transform: uppercase; font-weight: 500;">RESEARCH</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-block-start: var(--spacing-xs); color: var(--color-ink); font-weight: normal;">
-                <span class="lang-en">Nirukti Archive</span>
-                <span class="lang-sa">निरुक्ति-सङ्ग्रहः</span>
-              </h3>
-              <p style="margin-block-start: var(--spacing-xs); color: var(--color-sandstone); font-size: 0.95rem; line-height: 1.5; text-indent: 0;">
-                <span class="lang-en">A comprehensive repository of computational linguistics research, focusing on semantic parsing, etymology, and structural morphology for classical languages. The system leverages state-of-the-art tokenization and morphological analysis techniques to decode complex Sanskrit grammar rules. It aims to bridge the gap between ancient linguistic traditions and modern natural language processing architectures.</span>
-              </p>
-            </div>
-            <div style="font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); margin-block-start: var(--spacing-sm);">
-                <span class="lang-en">View Research &rarr;</span>
-            </div>
-          </a>
-          <!-- INVARIANT LOGIC SOLVER -->
-          <a href="project.html?id=invariant" class="project-card" style="border-inline-start: 4px solid var(--color-copper); padding: var(--spacing-md); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span class="font-mono text-copper" style="font-family: var(--font-code); color: var(--color-copper); font-size: 0.75rem; text-transform: uppercase; font-weight: 500;">THEORY</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-block-start: var(--spacing-xs); color: var(--color-ink); font-weight: normal;">
-                <span class="lang-en">Invariant Logic Solver</span>
-                <span class="lang-sa">इन्वेरियण्ट्-सीमाशोधकः</span>
-              </h3>
-              <p style="margin-block-start: var(--spacing-xs); color: var(--color-sandstone); font-size: 0.95rem; line-height: 1.5; text-indent: 0;">
-                <span class="lang-en">A formal verification constraint-solver designed to model and enforce logical invariants across distributed state machines and complex computational boundaries. It introduces novel algorithmic approaches to state space exploration, ensuring that critical safety properties are maintained during concurrent execution. The solver provides mathematical guarantees for high-stakes distributed systems.</span>
-              </p>
-            </div>
-            <div style="font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); margin-block-start: var(--spacing-sm);">
-                <span class="lang-en">View Research &rarr;</span>
-            </div>
-          </a>
-          <!-- VISTARA SPATIAL ALLOCATOR -->
-          <a href="project.html?id=vistara" class="project-card" style="border-inline-start: 4px solid var(--color-copper); padding: var(--spacing-md); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span class="font-mono text-copper" style="font-family: var(--font-code); color: var(--color-copper); font-size: 0.75rem; text-transform: uppercase; font-weight: 500;">SYSTEMS</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-block-start: var(--spacing-xs); color: var(--color-ink); font-weight: normal;">
-                <span class="lang-en">Vistara Spatial Allocator</span>
-                <span class="lang-sa">विस्तारा-स्मृतिनियामकः</span>
-              </h3>
-              <p style="margin-block-start: var(--spacing-xs); color: var(--color-sandstone); font-size: 0.95rem; line-height: 1.5; text-indent: 0;">
-                <span class="lang-en">A systems-level experiment in deterministic memory allocation, addressing the provenance and physical tracking of memory spaces for low-level performance architectures. It bypasses standard virtual memory management layers to provide highly predictable, low-latency memory partitioning. This research is crucial for developing hard real-time systems and ultra-low overhead computational engines.</span>
-              </p>
-            </div>
-            <div style="font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); margin-block-start: var(--spacing-sm);">
-                <span class="lang-en">View Research &rarr;</span>
-            </div>
-          </a>
-          <!-- CPP NOTEBOOK -->
-          <a href="project.html?id=cpp-notebook" class="project-card" style="border-inline-start: 4px solid var(--color-copper); padding: var(--spacing-md); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span class="font-mono text-copper" style="font-family: var(--font-code); color: var(--color-copper); font-size: 0.75rem; text-transform: uppercase; font-weight: 500;">TOOLING</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-block-start: var(--spacing-xs); color: var(--color-ink); font-weight: normal;">
-                <span class="lang-en">Cpp Notebook</span>
-                <span class="lang-sa">सी++ सङ्गणिकापुस्तिका</span>
-              </h3>
-              <p style="margin-block-start: var(--spacing-xs); color: var(--color-sandstone); font-size: 0.95rem; line-height: 1.5; text-indent: 0;">
-                <span class="lang-en">A robust computational environment enabling interactive C++ execution with persistent memory allocation across execution cells. Compiled via WebAssembly, it allows native memory-safe execution directly in the browser without relying on a remote backend. The notebook bridges the gap between systems programming and rapid, iterative research, offering immediate feedback on low-level memory operations.</span>
-              </p>
-            </div>
-            <div style="font-family: var(--font-code); font-size: 0.8rem; color: var(--color-copper); margin-block-start: var(--spacing-sm);">
-                <span class="lang-en">View Research &rarr;</span>
-            </div>
-          </a>
       </div>
-    </div>
-  </div>
       <!-- Scroll triggered self-drawing Pushpika signature divider -->
       <div class="signature-divider">
         <canvas data-motif="kolam-sig" width="320" height="120" style="display: block; margin: 2.5rem auto 1.5rem; max-width: 100%; height: auto;" aria-label="Procedural Pushpika Signature Divider"></canvas>
