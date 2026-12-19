@@ -95,64 +95,105 @@
     </div>
 
     <main>
-      <section class="mb-lg">
-        <h1>
-          <span class="lang-en">Blogs</span>
-          <span class="lang-sa">लेखाः</span>
-        </h1>
-        <p class="marginal-note">
-          <span class="lang-en">A collection of research questions, long-form essays, technical notes, and inquiries into computational reasoning.</span>
-          <span class="lang-sa">प्रश्नानां, लेखानां, तान्त्रिकटिप्पणीनां, अपूर्णविचाराणां च सङ्ग्रहः।</span>
-        </p>
-      </section>
+  <section class="mb-lg">
+    <h1><span class="lang-en">Field Notes &amp; Publications</span><span class="lang-sa">लेखाः</span></h1>
+    <p class="marginal-note"><span class="lang-en">Research notes, engineering investigations, experiments, essays, and questions across the subjects I work on. This is an evolving record of inquiry—not a feed limited to one discipline.</span><span class="lang-sa">विविधेषु विषयेषु मम गवेषणानां, प्रयोगाणां, तान्त्रिकलेखानां, विचाराणां च क्रमबद्धः सङ्ग्रहः।</span></p>
+    <div class="dossier-meta" style="margin-top:var(--spacing-md)">
+      <div><strong>FORMAT</strong><br>Essays · Research notes · Build logs · Experiments</div>
+      <div><strong>EDITORIAL PRINCIPLE</strong><br>Evidence before claims. Limitations included.</div>
+      <div><strong>LANGUAGE</strong><br>English, with Sanskrit where it adds meaning</div>
+    </div>
+  </section>
 
-      <div style="margin-block-start: var(--spacing-xl); display: flex; flex-direction: column; gap: var(--spacing-md);">
-        <style>
-          .essay-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(142, 130, 120, 0.15);
-          }
-        </style>
-        
-        <!-- Essay 1: What Does It Mean to Reason? -->
-        <a href="what-does-it-mean-to-reason.html" style="text-decoration: none; display: block; border: 1px solid var(--color-sandstone-light); background: #ffffff; padding: var(--spacing-md); transition: transform 0.2s ease, box-shadow 0.2s ease;" class="essay-card">
-          <h3 style="font-size: 1.3rem; margin: 0; color: var(--color-ink); font-family: var(--font-display); font-weight: normal;">
-            <span class="lang-en">What Does It Mean to "Reason"?</span>
-            <span class="lang-sa">"तर्कणम्" इत्यस्य कोऽर्थः?</span>
-          </h3>
-          <div style="font-family: var(--font-code); font-size: 0.75rem; color: var(--color-copper); margin-block-start: 4px; margin-block-end: 8px; text-transform: uppercase;">
-            <span class="lang-en">ESSAY &middot; 17 JUL 2026</span>
-            <span class="lang-sa">लेखः &middot; १७ जुलाई २०२६</span>
-          </div>
-          <p style="margin: 0; font-size: 0.95rem; line-height: 1.5; text-indent: 0; color: var(--color-ink);">
-            <span class="lang-en">An attempt to distinguish producing a correct answer from actually performing a reasoning process.</span>
-            <span class="lang-sa">केवलं शुद्धोत्तरप्रदानाद् वास्तविकतर्कप्रक्रियायाः भेदं दर्शयितुं प्रयतमानः लेखः।</span>
-          </p>
-        </a>
+  <section aria-labelledby="subject-index">
+    <h2 id="subject-index">Browse by subject</h2>
+    <p class="marginal-note">The archive is cross-disciplinary. A post can belong to more than one subject; categories describe its main question, not a boundary around it.</p>
+    <div class="filter-bar" id="blog-filters" role="group" aria-label="Filter publications by subject">
+      <button class="tag tag-active" type="button" data-filter="all" aria-pressed="true">All subjects</button>
+      <button class="tag" type="button" data-filter="security" aria-pressed="false">Security research</button>
+      <button class="tag" type="button" data-filter="computation" aria-pressed="false">Computational research</button>
+      <button class="tag" type="button" data-filter="ai-ml" aria-pressed="false">AI &amp; machine learning</button>
+      <button class="tag" type="button" data-filter="systems" aria-pressed="false">Systems &amp; low-level engineering</button>
+      <button class="tag" type="button" data-filter="software" aria-pressed="false">Software &amp; product engineering</button>
+      <button class="tag" type="button" data-filter="networks" aria-pressed="false">Networks &amp; distributed systems</button>
+      <button class="tag" type="button" data-filter="iks" aria-pressed="false">Indian knowledge &amp; digital humanities</button>
+      <button class="tag" type="button" data-filter="science" aria-pressed="false">Science &amp; interdisciplinary studies</button>
+    </div>
+  </section>
 
-        <!-- Essay 2: Every Abstraction Has a Cost -->
-        <a href="every-abstraction-has-a-cost.html" style="text-decoration: none; display: block; border: 1px solid var(--color-sandstone-light); background: #ffffff; padding: var(--spacing-md); transition: transform 0.2s ease, box-shadow 0.2s ease;" class="essay-card">
-          <h3 style="font-size: 1.3rem; margin: 0; color: var(--color-ink); font-family: var(--font-display); font-weight: normal;">
-            <span class="lang-en">Every Abstraction Has a Cost</span>
-            <span class="lang-sa">प्रत्येकममूर्तीकरणस्य मूल्यमस्ति</span>
-          </h3>
-          <div style="font-family: var(--font-code); font-size: 0.75rem; color: var(--color-copper); margin-block-start: 4px; margin-block-end: 8px; text-transform: uppercase;">
-            <span class="lang-en">ESSAY &middot; 28 JUN 2026</span>
-            <span class="lang-sa">लेखः &middot; २८ जून २०२६</span>
-          </div>
-          <p style="margin: 0; font-size: 0.95rem; line-height: 1.5; text-indent: 0; color: var(--color-ink);">
-            <span class="lang-en">On what disappears when a computational system hides the layers beneath an abstraction.</span>
-            <span class="lang-sa">यदा सङ्गणकीयप्रणाली अमूर्तीकरणस्य (abstraction) अधः स्थितान् स्तरान् गोपयति, तदा किमन्तर्हितं भवति इत्यस्मिन् विचारः।</span>
-          </p>
-        </a>
-      </div>
+  <section class="mb-lg" aria-label="Search publications">
+    <label for="blog-search" style="display:block;font-family:var(--font-code);font-size:.75rem;color:var(--color-sandstone);margin-bottom:6px">SEARCH THE ARCHIVE</label>
+    <input id="blog-search" type="search" placeholder="Search titles, subjects, and descriptions…" style="width:100%;padding:12px;border:1px solid var(--color-sandstone-light);background:transparent;color:var(--color-ink);font:inherit;border-radius:2px">
+    <p id="blog-result-count" class="marginal-note" aria-live="polite" style="margin-top:8px">2 publications</p>
+  </section>
 
-      <!-- Scroll triggered self-drawing Pushpika signature divider -->
-      <div class="signature-divider">
-        <canvas data-motif="kolam-sig" width="320" height="120" style="display: block; margin: 2.5rem auto 1.5rem; max-width: 100%; height: auto;" aria-label="Procedural Pushpika Signature Divider"></canvas>
-      </div>
+  <section id="blog-list" style="display:flex;flex-direction:column;gap:var(--spacing-md)" aria-label="Publications">
+    <article class="essay-card dossier-record" data-category="computation" data-search="what does it mean to reason computational research logic defeasible inference knowledge representation essay">
+      <div class="dossier-meta"><div>COMPUTATIONAL RESEARCH</div><div>ESSAY</div><div>17 JUL 2026</div></div>
+      <h3 style="margin-top:0"><a href="what-does-it-mean-to-reason.html" class="text-link">What Does It Mean to “Reason”?</a></h3>
+      <p style="text-indent:0">An attempt to distinguish producing a correct answer from actually performing a reasoning process.</p>
+      <div class="tag-container"><span class="tag">Reasoning systems</span><span class="tag">Knowledge representation</span><span class="tag">Epistemology</span></div>
+      <a href="what-does-it-mean-to-reason.html" class="text-link">Read essay ↗</a>
+    </article>
 
-    </main>
+    <article class="essay-card dossier-record" data-category="computation" data-search="every abstraction has a cost systems programming computational layers abstraction essay">
+      <div class="dossier-meta"><div>SYSTEMS &amp; COMPUTATION</div><div>ESSAY</div><div>28 JUN 2026</div></div>
+      <h3 style="margin-top:0"><a href="every-abstraction-has-a-cost.html" class="text-link">Every Abstraction Has a Cost</a></h3>
+      <p style="text-indent:0">On what disappears when a computational system hides the layers beneath an abstraction.</p>
+      <div class="tag-container"><span class="tag">Abstraction</span><span class="tag">Systems</span><span class="tag">Engineering</span></div>
+      <a href="every-abstraction-has-a-cost.html" class="text-link">Read essay ↗</a>
+    </article>
+  </section>
+  <p id="blog-empty" class="marginal-note" hidden>No published entries match this filter yet. That is intentional: planned topics are not presented as completed research.</p>
+
+  <section class="mb-lg">
+    <h2>Forms of writing</h2>
+    <div class="card-grid">
+      <div class="project-card"><strong>Research notes</strong><p>Question, related work, method, observations, evidence, limitations, references.</p></div>
+      <div class="project-card"><strong>Engineering investigations</strong><p>Problem, system model, implementation, debugging trail, trade-offs, reproducible result.</p></div>
+      <div class="project-card"><strong>Experiment reports</strong><p>Hypothesis, setup, variables, measurements, results, interpretation, threats to validity.</p></div>
+      <div class="project-card"><strong>Essays &amp; field notes</strong><p>Carefully argued ideas, reading reflections, historical context, and open questions.</p></div>
+    </div>
+  </section>
+
+  <div class="signature-divider">
+    <canvas data-motif="kolam-sig" width="320" height="120" style="display:block;margin:2.5rem auto 1.5rem;max-width:100%;height:auto" aria-label="Procedural Pushpika signature divider"></canvas>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const filters = document.querySelectorAll('#blog-filters [data-filter]');
+  const cards = Array.from(document.querySelectorAll('#blog-list [data-category]'));
+  const search = document.getElementById('blog-search');
+  const count = document.getElementById('blog-result-count');
+  const empty = document.getElementById('blog-empty');
+  let active = 'all';
+  function applyFilters() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const categoryMatch = active === 'all' || card.dataset.category.split(/\\s+/).includes(active);
+      const searchMatch = !query || (card.dataset.search + ' ' + card.textContent).toLowerCase().includes(query);
+      const show = categoryMatch && searchMatch;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = visible + (visible === 1 ? ' publication' : ' publications');
+    empty.hidden = visible !== 0;
+  }
+  filters.forEach(button => button.addEventListener('click', () => {
+    active = button.dataset.filter;
+    filters.forEach(item => {
+      const selected = item === button;
+      item.classList.toggle('tag-active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    applyFilters();
+  }));
+  search.addEventListener('input', applyFilters);
+  applyFilters();
+});
+</script>
 
     <footer class="site-footer" style="text-align: center; font-family: var(--font-code); font-size: 0.85rem; padding-block: var(--spacing-md);">
       <div style="color: var(--color-sandstone);">
