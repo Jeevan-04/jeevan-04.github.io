@@ -39,11 +39,10 @@
     <header class="site-header">
       <div style="display: flex; justify-content: space-between; align-items: baseline;">
         <div class="site-title">
-          <span class="lang-en">Jeevan Naidu</span>
-          <span class="lang-sa">जीवन नायडु</span>
+          Jeevan Naidu
+          
         </div>
         <div class="header-actions">
-          <button id="lang-toggle-btn" class="btn" onclick="toggleSanskrit(); return false;" style="font-family: var(--font-code); font-size: 0.75rem;" aria-label="Toggle Sanskrit language display">सं</button>
           <button id="mobile-menu-btn" class="btn mobile-menu-btn" onclick="toggleMobileNav(); return false;" aria-label="Toggle navigation menu" aria-expanded="false">
             <svg class="menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             <svg class="menu-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -52,28 +51,28 @@
       </div>
       <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
         <a href="index.html" class="nav-link">
-          <span class="lang-en">Home</span>
-          <span class="lang-sa">गृहम्</span>
+          Home
+          
         </a>
         <a href="about.html" class="nav-link">
-          <span class="lang-en">About</span>
-          <span class="lang-sa">सन्दर्भः</span>
+          About
+          
         </a>
         <a href="projects.html" class="nav-link">
-          <span class="lang-en">Projects</span>
-          <span class="lang-sa">पञ्जिका</span>
+          Projects
+          
         </a>
         <a href="blogs.html" class="nav-link active">
-          <span class="lang-en">Blogs</span>
-          <span class="lang-sa">लेखाः</span>
+          Blogs
+          
         </a>
         <a href="lab.html" class="nav-link">
-          <span class="lang-en">Research</span>
-          <span class="lang-sa">गवेषणा</span>
+          Research
+          
         </a>
         <a href="connect.html" class="nav-link">
-          <span class="lang-en">Contact</span>
-          <span class="lang-sa">सम्पर्कः</span>
+          Contact
+          
         </a>
       </nav>
     </header>
@@ -81,84 +80,104 @@
     <!-- Archival Metadata Ledger -->
     <div class="archival-header">
       <div>
-        <span class="lang-en">LOC: MUMBAI, IN</span>
-        <span class="lang-sa">स्थानम्: मुम्बई, भारतम्</span>
+        LOC: MUMBAI, IN
+        
       </div>
       <div>
         <span class="lang-en hindu-calendar-en"></span>
         <span class="lang-sa hindu-calendar-sa"></span>
       </div>
             <div class="text-right">
-        <span class="lang-en">UPDATE: 3 OCT 2026</span>
-        <span class="lang-sa">शोधनकालः: ३ अक्टोबर् २०२६</span>
+        UPDATE: 24 DEC 2026
+        
       </div>
     </div>
 
     <main>
   <section class="mb-lg">
-    <h1><span class="lang-en">Field Notes &amp; Publications</span><span class="lang-sa">लेखाः</span></h1>
-    <p class="marginal-note"><span class="lang-en">Research notes, engineering investigations, experiments, essays, and questions across the subjects I work on. This is an evolving record of inquiry—not a feed limited to one discipline.</span><span class="lang-sa">विविधेषु विषयेषु मम गवेषणानां, प्रयोगाणां, तान्त्रिकलेखानां, विचाराणां च क्रमबद्धः सङ्ग्रहः।</span></p>
+    <h1>Field Notes &amp; Publications</h1>
+    <p class="marginal-note">A curated archive of essays and technical writing on computation, systems and the foundations of intelligent systems. Entries are grouped by their primary subject and retain their original publication dates.</p>
     <div class="dossier-meta" style="margin-top:var(--spacing-md)">
-      <div><strong>FORMAT</strong><br>Essays · Research notes · Build logs · Experiments</div>
-      <div><strong>EDITORIAL PRINCIPLE</strong><br>Evidence before claims. Limitations included.</div>
-      <div><strong>LANGUAGE</strong><br>English, with Sanskrit where it adds meaning</div>
+      <div><strong>FORMATS</strong><br>Essays · Research notes · Technical investigations</div>
+      <div><strong>EDITORIAL STANDARD</strong><br>Clear arguments, accurate attribution and stated limitations</div>
+      <div><strong>LANGUAGE</strong><br>English</div>
     </div>
   </section>
-
-  <section aria-labelledby="subject-index">
+  <section class="mb-lg" aria-labelledby="subject-index">
     <h2 id="subject-index">Browse by subject</h2>
-    <p class="marginal-note">The archive is cross-disciplinary. A post can belong to more than one subject; categories describe its main question, not a boundary around it.</p>
     <div class="filter-bar" id="blog-filters" role="group" aria-label="Filter publications by subject">
       <button class="tag tag-active" type="button" data-filter="all" aria-pressed="true">All subjects</button>
-      <button class="tag" type="button" data-filter="security" aria-pressed="false">Security research</button>
       <button class="tag" type="button" data-filter="computation" aria-pressed="false">Computational research</button>
-      <button class="tag" type="button" data-filter="ai-ml" aria-pressed="false">AI &amp; machine learning</button>
-      <button class="tag" type="button" data-filter="systems" aria-pressed="false">Systems &amp; low-level engineering</button>
-      <button class="tag" type="button" data-filter="software" aria-pressed="false">Software &amp; product engineering</button>
-      <button class="tag" type="button" data-filter="networks" aria-pressed="false">Networks &amp; distributed systems</button>
-      <button class="tag" type="button" data-filter="iks" aria-pressed="false">Indian knowledge &amp; digital humanities</button>
-      <button class="tag" type="button" data-filter="science" aria-pressed="false">Science &amp; interdisciplinary studies</button>
+      <button class="tag" type="button" data-filter="systems" aria-pressed="false">Systems &amp; engineering</button>
     </div>
   </section>
-
   <section class="mb-lg" aria-label="Search publications">
     <label for="blog-search" style="display:block;font-family:var(--font-code);font-size:.75rem;color:var(--color-sandstone);margin-bottom:6px">SEARCH THE ARCHIVE</label>
-    <input id="blog-search" type="search" placeholder="Search titles, subjects, and descriptions…" style="width:100%;padding:12px;border:1px solid var(--color-sandstone-light);background:transparent;color:var(--color-ink);font:inherit;border-radius:2px">
+    <input id="blog-search" type="search" placeholder="Search titles, subjects and descriptions…" style="width:100%;padding:12px;border:1px solid var(--color-sandstone-light);background:transparent;color:var(--color-ink);font:inherit;border-radius:2px">
     <p id="blog-result-count" class="marginal-note" aria-live="polite" style="margin-top:8px">2 publications</p>
   </section>
-
-  <section id="blog-list" style="display:flex;flex-direction:column;gap:var(--spacing-md)" aria-label="Publications">
-    <article class="essay-card dossier-record" data-category="computation" data-search="what does it mean to reason computational research logic defeasible inference knowledge representation essay">
-      <div class="dossier-meta"><div>COMPUTATIONAL RESEARCH</div><div>ESSAY</div><div>17 JUL 2026</div></div>
-      <h3 style="margin-top:0"><a href="what-does-it-mean-to-reason.html" class="text-link">What Does It Mean to “Reason”?</a></h3>
-      <p style="text-indent:0">An attempt to distinguish producing a correct answer from actually performing a reasoning process.</p>
-      <div class="tag-container"><span class="tag">Reasoning systems</span><span class="tag">Knowledge representation</span><span class="tag">Epistemology</span></div>
-      <a href="what-does-it-mean-to-reason.html" class="text-link">Read essay ↗</a>
-    </article>
-
-    <article class="essay-card dossier-record" data-category="computation" data-search="every abstraction has a cost systems programming computational layers abstraction essay">
-      <div class="dossier-meta"><div>SYSTEMS &amp; COMPUTATION</div><div>ESSAY</div><div>28 JUN 2026</div></div>
-      <h3 style="margin-top:0"><a href="every-abstraction-has-a-cost.html" class="text-link">Every Abstraction Has a Cost</a></h3>
-      <p style="text-indent:0">On what disappears when a computational system hides the layers beneath an abstraction.</p>
-      <div class="tag-container"><span class="tag">Abstraction</span><span class="tag">Systems</span><span class="tag">Engineering</span></div>
-      <a href="every-abstraction-has-a-cost.html" class="text-link">Read essay ↗</a>
-    </article>
+  <section id="blog-list" aria-label="Publications">
+    <section class="blog-category mb-lg" data-category-section="computation">
+      <h2>Computational Research</h2>
+      <article class="essay-card dossier-record blog-entry" data-category="computation" data-search="reasoning logic defeasible inference knowledge representation epistemology computational research">
+        <div class="dossier-meta"><div>COMPUTATIONAL RESEARCH</div><div>ESSAY</div><div>17 JUL 2026</div></div>
+        <h3 style="margin-top:0"><a href="what-does-it-mean-to-reason.html" class="text-link">What Does It Mean to “Reason”?</a></h3>
+        <p style="text-indent:0">An examination of the distinction between producing a correct output and carrying out a reasoning process, with attention to representation, inference and justification.</p>
+        <div class="tag-container"><span class="tag">Reasoning systems</span><span class="tag">Knowledge representation</span><span class="tag">Epistemology</span></div>
+        <a href="what-does-it-mean-to-reason.html" class="text-link">Read essay ↗</a>
+      </article>
+    </section>
+    <section class="blog-category mb-lg" data-category-section="systems">
+      <h2>Systems &amp; Engineering</h2>
+      <article class="essay-card dossier-record blog-entry" data-category="systems" data-search="abstraction systems programming computational layers engineering software architecture">
+        <div class="dossier-meta"><div>SYSTEMS &amp; ENGINEERING</div><div>ESSAY</div><div>28 JUN 2026</div></div>
+        <h3 style="margin-top:0"><a href="every-abstraction-has-a-cost.html" class="text-link">Every Abstraction Has a Cost</a></h3>
+        <p style="text-indent:0">A discussion of the trade-offs introduced by abstraction in software systems, including the relationship between convenience, performance and understanding.</p>
+        <div class="tag-container"><span class="tag">Abstraction</span><span class="tag">Systems</span><span class="tag">Engineering</span></div>
+        <a href="every-abstraction-has-a-cost.html" class="text-link">Read essay ↗</a>
+      </article>
+    </section>
   </section>
-  <p id="blog-empty" class="marginal-note" hidden>No published entries match this filter yet. That is intentional: planned topics are not presented as completed research.</p>
-
+  <p id="blog-empty" class="marginal-note" hidden>No published entries match the selected subject or search terms.</p>
   <section class="mb-lg">
-    <h2>Forms of writing</h2>
-    <div class="card-grid">
-      <div class="project-card"><strong>Research notes</strong><p>Question, related work, method, observations, evidence, limitations, references.</p></div>
-      <div class="project-card"><strong>Engineering investigations</strong><p>Problem, system model, implementation, debugging trail, trade-offs, reproducible result.</p></div>
-      <div class="project-card"><strong>Experiment reports</strong><p>Hypothesis, setup, variables, measurements, results, interpretation, threats to validity.</p></div>
-      <div class="project-card"><strong>Essays &amp; field notes</strong><p>Carefully argued ideas, reading reflections, historical context, and open questions.</p></div>
-    </div>
+    <h2>Editorial Approach</h2>
+    <p style="text-indent:0">The archive distinguishes essays and personal analysis from empirical research. Research notes and experiment reports will include methods, sources, evidence and limitations appropriate to their scope. Planned topics are not listed as publications.</p>
   </section>
-
-  <div class="signature-divider">
-    <canvas data-motif="kolam-sig" width="320" height="120" style="display:block;margin:2.5rem auto 1.5rem;max-width:100%;height:auto" aria-label="Procedural Pushpika signature divider"></canvas>
-  </div>
+  <div class="signature-divider"><canvas data-motif="kolam-sig" width="320" height="120" style="display:block;margin:2.5rem auto 1.5rem;max-width:100%;height:auto" aria-label="Procedural geometric signature divider"></canvas></div>
+  <script>
+  (function(){
+    const filters=document.querySelectorAll("#blog-filters [data-filter]");
+    const search=document.getElementById("blog-search");
+    const entries=[...document.querySelectorAll(".blog-entry")];
+    const sections=[...document.querySelectorAll("[data-category-section]")];
+    const count=document.getElementById("blog-result-count");
+    const empty=document.getElementById("blog-empty");
+    let active="all";
+    function apply(){
+      const q=(search.value||"").trim().toLowerCase();
+      let visible=0;
+      entries.forEach(entry=>{
+        const category=entry.dataset.category;
+        const hay=(entry.dataset.search+" "+entry.textContent).toLowerCase();
+        const show=(active==="all"||category===active)&&(!q||hay.includes(q));
+        entry.hidden=!show;
+        if(show) visible++;
+      });
+      sections.forEach(section=>{
+        section.hidden=!section.querySelector(".blog-entry:not([hidden])");
+      });
+      count.textContent=visible+" publication"+(visible===1?"":"s");
+      empty.hidden=visible!==0;
+    }
+    filters.forEach(button=>button.addEventListener("click",()=>{
+      active=button.dataset.filter;
+      filters.forEach(b=>{const on=b===button;b.classList.toggle("tag-active",on);b.setAttribute("aria-pressed",String(on));});
+      apply();
+    }));
+    search.addEventListener("input",apply);
+    apply();
+  })();
+  </script>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
