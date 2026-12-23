@@ -651,36 +651,8 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Language Toggle Logic
-function updateLangButton() {
-  const btn = document.getElementById('lang-toggle-btn');
-  if (!btn) return;
-  if (document.body.classList.contains('sanskrit-mode')) {
-    btn.innerText = 'EN';
-  } else {
-    btn.innerText = 'सं';
-  }
-}
-
-window.toggleSanskrit = function() {
-  document.body.classList.toggle('sanskrit-mode');
-  if (document.body.classList.contains('sanskrit-mode')) {
-    localStorage.setItem('lang', 'sa');
-  } else {
-    localStorage.setItem('lang', 'en');
-  }
-  updateLangButton();
-};
-
-// Check local storage on load
-document.addEventListener("DOMContentLoaded", () => {
-  if (localStorage.getItem('lang') === 'sa') {
-    document.body.classList.add('sanskrit-mode');
-  } else if (localStorage.getItem('lang') === 'en') {
-    document.body.classList.remove('sanskrit-mode');
-  }
-  updateLangButton();
-});
+// The site is maintained in English; clear any legacy language preference.
+document.addEventListener("DOMContentLoaded", () => document.body.classList.remove("sanskrit-mode"));
 
 window.loadLiveIframe = function(button, url) {
   const container = button.closest('.browser-mockup');
