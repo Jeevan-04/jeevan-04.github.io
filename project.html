@@ -203,10 +203,7 @@
           document.getElementById('p-title').innerHTML = "Project Not Found";
           return;
       }
-      const isSanskrit = document.body.classList.contains('sanskrit-mode');
-      const lang = isSanskrit ? 'sa' : 'en';
-
-      document.title = "Jeevan Naidu — " + (projectData.title[lang] || projectData.title.en || projectData.title);
+      document.title = "Jeevan Naidu — " + (projectData.title.en || projectData.title);
       
       let titleHtml = `${projectData.title.en || projectData.title}`;
       if (projectData.title.sa) {
@@ -285,12 +282,6 @@ if (projectData.philosophy) {
         renderProject();
     });
 
-    // Re-render when language toggle happens
-    const originalToggle = window.toggleSanskrit;
-    window.toggleSanskrit = function() {
-        if (originalToggle) originalToggle();
-        renderProject();
-    }
   </script>
 </body>
 </html>
